@@ -12,3 +12,4 @@ tests/_test.db
 xray_eval/
 x-ray/*/
 .DS_Store
+.tools/
