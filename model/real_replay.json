@@ -1,0 +1,43 @@
+{
+ "n_sent": 1777,
+ "n_ok": 1777,
+ "n_failed": 0,
+ "first_failures": [],
+ "auc_in_sample": 0.8068865204407372,
+ "tiers": {
+  "A": 21,
+  "A+CAD": 449,
+  "A+CRP": 29,
+  "A+CRP+CAD": 1278
+ },
+ "bands": {
+  "Lower": {
+   "n": 536,
+   "tb_rate": 0.013059701492537313
+  },
+  "Intermediate": {
+   "n": 835,
+   "tb_rate": 0.03592814371257485
+  },
+  "Higher": {
+   "n": 406,
+   "tb_rate": 0.19704433497536947
+  }
+ },
+ "conformal_90": {
+  "tb_not_supported": {
+   "n": 585,
+   "tb_rate": 0.010256410256410256
+  },
+  "tb_possible": {
+   "n": 215,
+   "tb_rate": 0.28837209302325584
+  },
+  "uncertain": {
+   "n": 977,
+   "tb_rate": 0.05015353121801433
+  }
+ },
+ "tb_kept_in_set_among_true_tb": 0.9487179487179487,
+ "max_abs_probability_difference_vs_engine": 4.994676125729888e-05
+}

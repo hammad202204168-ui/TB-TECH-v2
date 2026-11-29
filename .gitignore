@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.db
+*.db-wal
+*.db-shm
+data/backups/
+backups/
+tests/_test.db
+xray_eval/
+x-ray/*/
+.DS_Store

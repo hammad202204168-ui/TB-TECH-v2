@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TB TECH v2</title><link rel="icon" href="/api/mascot/Lower?bg=0" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/aesthetic.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#14213D"></head>
+<body>
+<header class="hero"><div class="w">
+  <div class="bar"><div class="brandmini"><img src="/assets/molecunova_logo_small.png" alt="MolecuNova"><span>MolecuNova</span></div>
+  <div class="lang" role="group" aria-label="Language"><button id="len" class="on" type="button">English</button><button id="lur" type="button">اردو</button></div></div>
+  <div class="heroin"><div><h1 id="appname">TB TECH v2</h1><p data-k="tagline"></p><div class="pills" aria-hidden="true"><span data-k="hp1"></span><span data-k="hp2"></span><span data-k="hp3"></span><span data-k="hp4"></span><span data-k="hp5"></span></div></div><div class="heromas" id="heromas" aria-hidden="true"></div></div>
+</div><svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 l14 0 l10 -16 l12 30 l12 -40 l12 36 l10 -10 H420 H560 l14 0 l10 -16 l12 30 l12 -40 l12 36 l10 -10 H800 H940 l14 0 l10 -16 l12 30 l12 -40 l12 36 l10 -10 H1200"/></svg><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div id="bubs" aria-hidden="true"></div>
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 54" preserveAspectRatio="none"><path d="M0 28 Q150 0 300 28 T600 28 T900 28 T1200 28 V54 H0Z" fill="#F3F6F9"/></svg></div></header>
+<main class="w">
+  <div class="tabs" role="tablist"><button role="tab" id="t_new" aria-selected="true" data-k="tab_new" type="button"></button><button role="tab" id="t_rec" aria-selected="false" data-k="tab_rec" type="button"></button><button role="tab" id="t_dash" aria-selected="false" data-k="tab_dash" type="button"></button><button role="tab" id="t_val" aria-selected="false" data-k="tab_val" type="button"></button><button role="tab" id="t_ins" aria-selected="false" data-k="tab_ins" type="button"></button><button role="tab" id="t_sys" aria-selected="false" data-k="tab_sys" type="button"></button></div>
+  <div class="note" data-k="disclaimer"></div>
+  <section id="v_new">
+  <div class="modes" role="tablist" id="modes">
+    <button role="tab" id="m_clinical" aria-selected="true" data-k="mode_clinical" type="button"></button>
+    <button role="tab" id="m_xray" aria-selected="false" data-k="mode_xray" type="button"></button>
+    <button role="tab" id="m_both" aria-selected="false" data-k="mode_both" type="button"></button>
+    <button role="tab" id="m_child" aria-selected="false" data-k="mode_child" type="button"></button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="grid">
+    <form id="fm" novalidate>
+      <section class="card" id="pc"><h2 data-k="sec_person"></h2><div class="f">
+        <label class="l"><span data-k="age_years"></span><input id="age" type="number" inputmode="numeric" min="15" max="110"></label>
+        <div><span class="l" data-k="sex"></span><div class="seg"><label><input type="radio" name="sex" value="f"><span data-k="female"></span></label><label><input type="radio" name="sex" value="m"><span data-k="male"></span></label></div></div>
+        <label class="l"><span data-k="tbtx"></span><select id="tbh"><option value="never" data-k="tbtx0"></option><option value="past" data-k="tbtx1"></option><option value="current" data-k="tbtx2"></option></select></label>
+      </div></section>
+      <section class="card" id="sc"><h2 data-k="sec_symp"></h2><div class="f">
+        <label class="chk"><input type="checkbox" id="cough"><span data-k="cough"></span></label><label class="chk"><input type="checkbox" id="fever"><span data-k="fever"></span></label>
+        <label class="chk"><input type="checkbox" id="nightsweats"><span data-k="nightsweats"></span></label><label class="chk"><input type="checkbox" id="weightlost"><span data-k="weightlost"></span></label>
+        <label class="chk"><input type="checkbox" id="chestpain"><span data-k="chestpain"></span></label></div>
+        <label class="l" id="durbox" style="display:none;margin-top:12px"><span data-k="cough_dur"></span><select id="dur"></select></label></section>
+      <section class="card" id="tc"><h2 data-k="sec_tests"></h2><div class="f">
+        <label class="l"><span data-k="crp"></span><input id="crp" type="number" step="any" min="0" max="900"></label>
+        <label class="l"><span data-k="cad"></span><input id="cad" type="number" step="any" min="0" max="100"></label></div></section>
+      <section class="card" id="kc" style="display:none"><h2 data-k="sec_child"></h2><div class="f">
+        <label class="l"><span data-k="child_age"></span><input id="kage" type="number" inputmode="decimal" step="any" min="0" max="14.9"></label>
+        <div><span class="l" data-k="sex"></span><div class="seg"><label><input type="radio" name="ksex" value="f"><span data-k="female"></span></label><label><input type="radio" name="ksex" value="m"><span data-k="male"></span></label></div></div>
+        <label class="chk"><input type="checkbox" id="kcough"><span data-k="cough"></span></label><label class="chk"><input type="checkbox" id="kfever"><span data-k="fever"></span></label>
+        <label class="chk"><input type="checkbox" id="kpwg"><span data-k="poor_wg"></span></label><label class="chk"><input type="checkbox" id="kcontact"><span data-k="tb_contact"></span></label>
+        <label class="l"><span data-k="hiv"></span><select id="khiv"><option value="" data-k="hiv_u"></option><option value="neg" data-k="hiv_n"></option><option value="pos" data-k="hiv_p"></option></select></label></div></section>
+      <section class="card" id="up"><h2 data-k="up_title"></h2><p class="mut" style="margin-top:0" data-k="up_hint"></p>
+        <label class="btn" id="upl" style="display:inline-block"><input type="file" id="rep" accept=".pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain" style="display:none"><span data-k="up_btn"></span></label><div id="upres" class="upres" aria-live="polite"></div></section>
+      <section class="card" id="mc"><h2 data-k="sec_more"></h2><div class="f">
+        <label class="chk"><input type="checkbox" id="hemoptysis"><span data-k="hemoptysis"></span></label><label class="chk"><input type="checkbox" id="breathless"><span data-k="breathless"></span></label>
+        <label class="chk"><input type="checkbox" id="fatigue"><span data-k="fatigue"></span></label><label class="chk"><input type="checkbox" id="appetite_loss"><span data-k="appetite_loss"></span></label>
+        <label class="chk"><input type="checkbox" id="diabetes"><span data-k="diabetes"></span></label><label class="chk"><input type="checkbox" id="contact"><span data-k="contact"></span></label><label class="chk"><input type="checkbox" id="smoker"><span data-k="smoker"></span></label>
+        <label class="l"><span data-k="hiv"></span><select id="hiv"><option value="" data-k="hiv_u"></option><option value="neg" data-k="hiv_n"></option><option value="pos" data-k="hiv_p"></option></select></label>
+        <label class="l"><span data-k="bmi"></span><input id="bmi" type="number" step="any" min="8" max="70"></label></div></section>
+      <section class="card" id="lc"><h2 data-k="sec_labs"></h2><div class="f">
+        <label class="l"><span data-k="esr"></span><input id="esr" type="number" step="any" min="0" max="200"></label><label class="l"><span data-k="wbc"></span><input id="wbc" type="number" step="any" min="0" max="500"></label><label class="l"><span data-k="hb"></span><input id="hb" type="number" step="any" min="2" max="25"></label>
+        <label class="l"><span data-k="xpert"></span><select id="xpert"><option value="" data-k="o_none"></option><option value="not_detected" data-k="o_nd"></option><option value="detected" data-k="o_det"></option><option value="rif_resistant" data-k="o_rif"></option></select></label>
+        <label class="l"><span data-k="afb"></span><select id="afb"><option value="" data-k="o_none"></option><option value="neg" data-k="o_neg"></option><option value="pos" data-k="o_pos"></option></select></label><label class="l"><span data-k="culture"></span><select id="culture"><option value="" data-k="o_none"></option><option value="neg" data-k="o_neg"></option><option value="pos" data-k="o_pos"></option></select></label><label class="l"><span data-k="igra"></span><select id="igra"><option value="" data-k="o_none"></option><option value="neg" data-k="o_neg"></option><option value="pos" data-k="o_pos"></option></select></label>
+        <label class="l"><span data-k="mantoux"></span><input id="mantoux_mm" type="number" step="any" min="0" max="40"></label></div></section>
+      <section class="card" id="xc"><h2 data-k="sec_xray"></h2>
+        <label class="drop" id="drop"><input type="file" id="img" accept="image/png,image/jpeg"><b data-k="xray_drop"></b><br><span class="mut" id="xhint"></span></label>
+        <div class="pv" id="pv"><img id="pvimg" alt=""></div></section>
+      <section class="card"><label class="l"><span data-k="ref"></span><input id="ref" type="text" maxlength="40" autocomplete="off"></label><small class="mut" data-k="ref_hint"></small>
+        <label class="chk savebox"><input type="checkbox" id="save"><span data-k="save_visit"></span></label>
+        <div class="shareopt" id="shareopt"><label class="l"><span data-k="wa_num"></span><input id="wa" type="tel" inputmode="tel" autocomplete="off" placeholder="+92 3xx xxxxxxx" maxlength="30"></label>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="wac"><span data-k="wa_consent"></span></label></div></section>
+      <button class="go" id="go" type="submit"></button><p class="err" id="ferr" role="alert"></p>
+    </form>
+    <aside id="aside" class="aside" aria-hidden="true"></aside>
+  </div></section>
+  <section id="v_res" style="display:none"><div class="resbar"><button class="btn" id="rback" type="button">←&nbsp;<span data-k="res_back"></span></button><div class="resttl"><b data-k="res_page"></b><span id="rmeta" class="mut"></span></div>
+    <div class="actions"><button class="btn" id="rprint" type="button" data-k="print"></button><button class="btn main" id="rnew" type="button" data-k="new_check"></button></div></div>
+    <div class="result" id="out" aria-live="polite"></div></section>
+  <section id="v_rec" style="display:none"><div class="card" id="fucard"><h2 data-k="fu_title"></h2><div id="fu"></div><div class="actions" style="margin-top:10px"><a class="btn" id="fuics" href="#" role="button" data-k="fu_ics"></a></div></div><div class="card"><div class="srch"><input id="q" type="search" autocomplete="off"></div><div class="srch"><input id="rn" type="search" autocomplete="off" aria-label="Report number" maxlength="30"><button class="btn" id="rnb" type="button" data-k="rep_find"></button></div><div id="rl"></div><p class="err" id="rerr" role="alert"></p>
+    <div class="actions" style="margin-top:12px"><a class="btn" id="exp" href="#" role="button" data-k="rec_export"></a></div></div><div id="rd"></div></section>
+  <section id="v_dash" style="display:none"><div class="card"><h2 data-k="dash_title"></h2><div id="dash"></div><p class="err" id="derr" role="alert"></p></div><div class="card"><h2 data-k="mon_title"></h2><div id="mon"></div></div><div class="card"><h2 data-k="audit_title"></h2><div id="aud"></div></div></section>
+  <section id="v_ins" style="display:none"><div class="card"><div class="insh"><h2 data-k="ins_title"></h2><select id="insd" aria-label="range"><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option></select></div><div id="ins"></div><p class="mut" data-k="ins_note"></p></div></section>
+  <section id="v_sys" style="display:none"><div class="card"><h2 data-k="sys_title"></h2><div id="sys"></div></div></section>
+  <section id="v_val" style="display:none"><div class="card"><h2 data-k="val_title"></h2><p class="mut" data-k="val_help"></p>
+    <div class="actions"><a class="btn" id="vtpl" href="#" role="button" data-k="val_tpl"></a><label class="btn"><input type="file" id="vfile" accept=".csv,text/csv" style="display:none"><span data-k="val_run"></span></label></div><p class="err" id="verr" role="alert"></p></div><div id="vres"></div></section>
+  <footer data-k="disclaimer"></footer><p class="repl"><a href="/static/TB-TECH-v2-Report.pdf" target="_blank" rel="noopener" data-k="rep_dl"></a> <span class="mut" data-k="kb_hint"></span></p>
+<div class="loading" id="loading" hidden><div class="lbox"><div class="lscan"><div id="lmas"></div><i class="beam"></i></div><p data-k="analysing"></p></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let T={},L="en",INFO={xray_available:false},MODE="clinical",LAST=null,LASTIMG=null,PIN="";
+try{L=localStorage.getItem("lang")||"en";PIN=sessionStorage.getItem("pin")||""}catch(e){}
+const t=(k,v)=>{let s=(T[L]||{})[k]??(T.en||{})[k]??k;for(const a in v||{})s=s.split("{"+a+"}").join(v[a]);return s};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAS={};async function mas(b,bg){const k=b+bg;if(!MAS[k]){try{MAS[k]=await(await fetch(`/api/mascot/${b}?bg=${bg}`)).text()}catch(e){MAS[k]=""}}return MAS[k]}
+const bubs=()=>{$("#bubs").innerHTML=Array.from({length:14},(_,i)=>{const s=10+Math.random()*34;return `<span class="bub" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s"></span>`}).join("")};
+const EMPTY=()=>`<div class="card empty"><div id="emas"></div><p data-k="mode_hint"></p></div>`;
+function hdrs(){const h={};if(PIN)h["X-Pin"]=PIN;return h}
+function apply(){const d=(T[L]||{}).dir||"ltr";document.documentElement.lang=L;document.documentElement.dir=d;document.body.classList.toggle("ur",L==="ur");
+ document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
+ $("#len").classList.toggle("on",L==="en");$("#lur").classList.toggle("on",L==="ur");
+ const cur=$("#dur").value;$("#dur").innerHTML=`<option value="">${t("choose")}</option>`+[1,2,3,4,5].map(i=>`<option value="${i}">${t("d"+i)}</option>`).join("");$("#dur").value=cur;
+ $("#xhint").textContent=INFO.xray_available?t("xray_none"):t("xray_na");$("#go").textContent=t("go");$("#hint").textContent=t("mode_hint");$("#q").placeholder=t("rec_search");
+ document.title=INFO.name||"TB TECH v2";$("#appname").textContent=INFO.name||"TB TECH v2";
+ $("#aside").innerHTML=EMPTY();document.querySelectorAll("#aside [data-k]").forEach(e=>e.textContent=t(e.dataset.k));mas("Lower",0).then(s=>{const e=$("#emas");if(e)e.innerHTML=s});if(LAST)render(LAST);
+ if($("#v_rec").style.display!=="none")loadList();if($("#v_dash").style.display!=="none")loadDash()}
+function setL(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}apply()}
+$("#len").onclick=()=>setL("en");$("#lur").onclick=()=>setL("ur");
+function setMode(m){MODE=m;for(const k of["clinical","xray","both","child"])$("#m_"+k).setAttribute("aria-selected",k===m);
+ const k=m==="child",c=m!=="xray"&&!k,x=m!=="clinical"&&!k;for(const id of["pc","sc","tc","mc","lc"])$("#"+id).style.display=c?"":"none";$("#xc").style.display=x?"":"none";$("#kc").style.display=k?"":"none";$("#hint").textContent=t(k?"mode_hint_child":"mode_hint");$("#ferr").textContent=""}
+for(const k of["clinical","xray","both","child"])$("#m_"+k).onclick=()=>setMode(k);
+function tab(n){for(const v of["new","rec","dash","val","res","ins","sys"]){$("#v_"+v).style.display=v===n?"":"none";const b=$("#t_"+v);if(b)b.setAttribute("aria-selected",v===n)}document.querySelector(".tabs").style.display=n==="res"?"none":"";document.querySelector(".note").style.display=n==="res"?"none":"";if(n==="rec")loadList();if(n==="dash")loadDash();if(n==="ins")loadIns();if(n==="sys")loadSys();{const s=$("#v_"+n);if(s&&n!=="res"){s.classList.remove("swap");void s.offsetWidth;s.classList.add("swap")}}}
+/* the result opens on its own page; the browser's Back button returns to the form */
+function openResult(){const go=()=>{tab("res");window.scrollTo(0,0)};try{history.pushState({v:"res"},"","#result")}catch(e){}if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(go);else go()}
+function closeResult(){const go=()=>{tab("new");window.scrollTo(0,0)};if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(go);else go()}
+window.addEventListener("popstate",()=>{if($("#v_res").style.display!=="none")closeResult()});
+$("#rback").onclick=()=>{if(history.state&&history.state.v==="res")history.back();else closeResult()};
+$("#rprint").onclick=()=>window.print();$("#rnew").onclick=()=>{reset()};
+for(const v of["new","rec","dash","val","ins","sys"])$("#t_"+v).onclick=()=>tab(v);
+function shareF(save){const w=($("#wa").value||"").trim();return save&&w?{whatsapp:w,consent:$("#wac").checked}:{}}
+$("#save").onchange=e=>$("#shareopt").classList.toggle("on",e.target.checked);
+$("#cough").onchange=e=>{$("#durbox").style.display=e.target.checked?"block":"none"};
+$("#img").onchange=e=>{const f=e.target.files[0];if(f){LASTIMG=URL.createObjectURL(f);$("#pvimg").src=LASTIMG;$("#pv").style.display="block"}else{$("#pv").style.display="none";LASTIMG=null}};
+function heatCanvas(h){const g=h.length,S=224,cv=document.createElement("canvas");cv.width=cv.height=S;const x=cv.getContext("2d"),im=x.createImageData(S,S),at=(r,k)=>h[Math.min(g-1,Math.max(0,r))][Math.min(g-1,Math.max(0,k))];
+ const cmap=v=>{const a=Math.min(1,Math.max(0,v));return[Math.round(255*Math.min(1,.2+1.6*a)),Math.round(255*Math.max(0,Math.min(1,1.6-2.4*Math.abs(a-.55)))),Math.round(255*Math.max(0,.6-1.1*a))]};
+ for(let py=0;py<S;py++)for(let px=0;px<S;px++){const fy=(py+.5)/S*g-.5,fx=(px+.5)/S*g-.5,r0=Math.floor(fy),c0=Math.floor(fx),dy=fy-r0,dx=fx-c0,v=(at(r0,c0)*(1-dx)+at(r0,c0+1)*dx)*(1-dy)+(at(r0+1,c0)*(1-dx)+at(r0+1,c0+1)*dx)*dy,i=(py*S+px)*4,k=cmap(v);im.data[i]=k[0];im.data[i+1]=k[1];im.data[i+2]=k[2];im.data[i+3]=Math.round(235*Math.pow(v,.9))}
+ x.putImageData(im,0,0);return cv}
+const ARW={improving:"↘",similar:"→",worsening:"↗"},TCOL={improving:"var(--lo)",similar:"var(--mut)",worsening:"var(--hi)"};
+function chart(vs){if(!vs.length)return"";const W=520,H=190,pl=34,pr=14,pt=12,pb=28,n=vs.length,X=i=>n===1?(W+pl-pr)/2:pl+i*(W-pl-pr)/(n-1),Y=p=>pt+(1-p)*(H-pt-pb);
+ const z=[["#E4F4EE",0,1/3],["#FDF1DC",1/3,2/3],["#FBE7E5",2/3,1]].map(([c,a,b])=>`<rect x="${pl}" y="${Y(b)}" width="${W-pl-pr}" height="${Y(a)-Y(b)}" fill="${c}"/>`).join("");
+ const pts=vs.map((v,i)=>[X(i),Y(Math.max(0,Math.min(1,v.position)))]);const ln=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+ const col={Lower:"#13795B",Intermediate:"#B26A00",Higher:"#B3261E"};
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("chart_title"))}">${z}<path d="${ln}" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${col[vs[i].overall]}" stroke="#fff" stroke-width="2"><title>${esc(vs[i].ts.slice(0,10)+" · "+t("band_"+vs[i].overall))}</title></circle>`).join("")}
+ ${vs.map((v,i)=>`<text x="${X(i)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#586C80">${esc(v.ts.slice(5,10))}</text>`).join("")}
+ <text x="4" y="${Y(.83)+4}" font-size="10" fill="#B3262C">▲</text><text x="4" y="${Y(.17)+4}" font-size="10" fill="#1B7A59">▼</text></svg>`}
+function wf(c){const lg=p=>Math.log(p/(1-p)),b=lg(Math.min(.999,Math.max(.001,c.base_p))),f=lg(Math.min(.999,Math.max(.001,c.p))),st=(c.waterfall||[]).map(w=>({n:t("f_"+w.feature),v:w.effect}));const rest=(f-b)-st.reduce((a,s)=>a+s.v,0);if(Math.abs(rest)>.02)st.push({n:t("wf_other"),v:rest});
+ const rows=[{n:t("wf_start"),a:b,b:b,end:1,p:c.base_p},...st.map((s,i)=>({n:s.n,v:s.v})),{n:t("wf_end"),a:f,b:f,end:1,p:c.p}];let cur=b;const all=[b,f];st.forEach(s=>{cur+=s.v;all.push(cur)});const lo=Math.min(...all)-.3,hi=Math.max(...all)+.3,W=560,rh=30,pl=150,pr=70,H=rows.length*rh+34,X=z=>pl+(z-lo)/(hi-lo)*(W-pl-pr);cur=b;
+ const pr_=z=>Math.round(100/(1+Math.exp(-z)));
+ let g="";rows.forEach((r,i)=>{const y=10+i*rh;if(r.end){g+=`<rect x="${X(r.a)-3}" y="${y+4}" width="6" height="${rh-12}" rx="3" fill="#14213D"/><text x="${X(r.a)+10}" y="${y+rh/2+3}" font-size="12" font-weight="700" fill="#14213D">${pr_(r.a)}%</text>`}else{const x0=X(cur),x1=X(cur+r.v),up=r.v>0;g+=`<rect class="wfb" style="animation-delay:${i*.07}s" x="${Math.min(x0,x1)}" y="${y+4}" width="${Math.max(2,Math.abs(x1-x0))}" height="${rh-12}" rx="4" fill="${up?"#B3261E":"#0092A3"}"/><text x="${Math.max(x0,x1)+6}" y="${y+rh/2+3}" font-size="11" fill="${up?"#B3261E":"#0F7488"}">${up?"+":"−"}${Math.abs(r.v).toFixed(2)}</text>`;cur+=r.v}
+  g+=`<text x="${pl-8}" y="${y+rh/2+3}" font-size="12" text-anchor="end" fill="#33475B">${esc(r.n)}</text>`});
+ return `<svg class="wf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("wf_title"))}"><line x1="${X(b)}" x2="${X(b)}" y1="4" y2="${H-24}" stroke="#9AA9BA" stroke-dasharray="3 3"/>${g}<text x="${pl}" y="${H-6}" font-size="10" fill="#586C80">log-odds</text></svg>`}
+function cfCard(q,ttl){if(!q)return"";const d=q.default,row=s=>`<div class="cfrow ${s.kind}"><b>${esc(t("cf_conf",{c:Math.round(s.confidence*100)}))}</b><span class="cfc ${s.labels.includes("tb")?"on":"off"}">${esc(t(s.labels.includes("tb")?"cf_in_tb":"cf_out_tb"))}</span><span class="cfc ${s.labels.includes("not_tb")?"on":"off"}">${esc(t(s.labels.includes("not_tb")?"cf_in_nt":"cf_out_nt"))}</span></div>`;
+ return `<section class="card cf"><h2>${esc(t(ttl||"cf_title"))}</h2><p class="mut" style="margin-top:0">${esc(t("cf_intro"))}</p>${q.sets.map(row).join("")}<p class="cfk ${d.kind}">${esc(t("cf_k_"+d.kind))}</p>${q.calibrated_probability!=null?`<p>${esc(t("cf_cal",{x:(q.calibrated_probability*100).toFixed(q.calibrated_probability<.1?1:0)}))}</p>`:""}<p class="mut" style="font-size:.85rem">${esc(t("cf_note"))}</p></section>`}
+async function render(j){LAST=j;const O=j.overall,tx=j.text[L],ex=j.extra[L],x=j.xray||{},c=j.clinical;let d=0;const dl=()=>`style="animation-delay:${(d++)*0.1}s"`;
+ const xr=x.band?`<span class="pill ${x.band}">${esc(t("x_"+x.band))}</span>`:`<span class="mut">${x.error&&x.error!=="not_installed"?esc(t("xray_failed",{e:x.error})):x.error==="not_installed"?esc(t("xray_na")):esc(t("not_done"))}</span>`;
+ const mx=c?Math.max(...c.reasons.map(r=>Math.abs(r.effect)),.01):1;
+ const bars=c?c.reasons.map(r=>{const w=Math.abs(r.effect)/mx*50,up=r.effect>0;return `<div class="bar"><span>${esc(t("f_"+r.feature))}</span><div class="bt"><i style="background:${up?"var(--hi)":"#0092A3"};width:${w}%;${up?"left:50%":"right:50%"}"></i></div><em style="color:${up?"var(--hi)":"#0F7488"}">${up?"+":"−"}${Math.abs(r.effect).toFixed(2)}</em></div>`}).join(""):"";
+ const warn=(j.warnings||[]).map(n=>`<div class="warnbox">${esc(n==="cad_scale"?t("cad_scale"):t("oor",{x:t("f_"+n)}))}</div>`).join("");
+ const qn=(x.quality||[]).map(k=>`<div class="warnbox">${esc(t(k))}</div>`).join("")+(x.borderline?`<div class="warnbox">${esc(t("borderline"))}</div>`:"")+(j.site_thresholds?`<p class="mut" style="font-size:.85rem;margin:8px 0 0">${esc(t("site_thr"))}</p>`:""),ev=(j.evidence||{})[L]||[],sn=(j.support_notes||{})[L]||{},ms=await mas(O,1),tt=(j.trend_text||{})[L]||[],tr=j.trend;
+ $("#out").innerHTML=`<section class="card"><h2>${esc(t("res_overall"))}</h2><div class="stage"><div><div class="mascot">${ms}</div><div class="mcap">${esc(t("mas_"+O))}</div></div><div><div class="verdict ${O}"><h3>${esc(t("band_"+O))}</h3>${j.mode==="child"?"":`<div class="ring ${O}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" id="rf" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="score"><span id="sc_n" data-to="${Math.round(j.position*100)}">0</span><small>/100</small></div></div>`}<p>${esc(t("bt_"+O))}</p></div>
+ <div class="meter" aria-hidden="true"><i id="mk" style="left:0"></i></div></div></div>
+ <div class="sub"><div><b>${esc(t("res_clin"))}</b>${c?`<span class="pill ${c.band}">${esc(t("band_"+c.band))}</span>`:`<span class="mut">${esc(t("not_done"))}</span>`}</div><div><b>${esc(t("res_xray"))}</b>${xr}</div></div>${warn}${qn}${(j.x_cautions||[]).length?`<div class="warnbox"><b>${esc(t("xc_title"))}</b><ul class="prec" style="margin-top:4px">${j.x_cautions.map(k=>`<li>${esc(t("xc_"+k))}</li>`).join("")}</ul></div>`:""}${(j.groups||[]).length?`<div class="chips" aria-label="${esc(t("grp_title"))}">${j.groups.map((g,i)=>`<span class="chip" style="animation-delay:${.5+i*.08}s">${esc(t("grp_"+g))}</span>`).join("")}</div>`:""}
+ ${j.report_no?`<p class="rno">✔ ${esc(t("saved_ok",{r:j.ref}))} <b>${esc(t("rep_no"))}: <code>${esc(j.report_no)}</code></b></p>`:`<p class="mut" style="margin:12px 0 0;font-size:.85rem">${esc(t("rep_unsaved"))}</p>`}</section>
+
+ ${j.share?`<section class="card"><h2>${esc(t("wa_title"))}</h2><div class="sharec"><div class="qrbox"><img src="${esc(j.share.qr)}" alt="QR"></div><div><p><b>${esc(t("share_qr"))}</b></p><p class="mut"><code>${esc(j.report_no)}</code></p>
+ <div class="actions">${j.share.wa?`<a class="btn wa" href="${esc(j.share.wa)}" target="_blank" rel="noopener noreferrer">${esc(t("wa_send"))}</a>`:""}<a class="btn main" href="${esc(j.share.pdf_url)}" target="_blank" rel="noopener">${esc(t("share_pdf"))}</a><button class="btn" id="cplink" type="button">${esc(t("share_copy"))}</button>${j.share.sms?`<a class="btn" href="${esc(j.share.sms)}">${esc(t("sms_send"))}</a>`:""}<button class="btn danger" id="rvk" type="button">${esc(t("share_revoke"))}</button></div>${j.share.expires?`<p class="mut" style="margin-top:8px">${esc(t("share_expires",{d:j.share.expires.slice(0,10)}))}</p>`:""}<p class="mut" id="rvm"></p></div></div></section>`:""}
+
+ ${cfCard(c&&c.conformal)}${cfCard(x.conformal,"cf_title_x")}${whatifCard(j)}${tlCard(j)}
+ ${(j.pathway||[]).length?`<section class="card"><h2>${esc(t("path_title"))}</h2><ol class="path">${j.pathway.map((p,i)=>`<li class="${p.status}" style="animation-delay:${.15*i}s"><span class="dot">${p.status==="done"?"✓":i+1}</span><div><b>${esc(t("path_"+p.key))}</b> <em>${esc(t("path_"+p.status))}</em><p>${esc(t("path_"+p.key+"_d"))}</p></div></li>`).join("")}</ol></section>`:""}
+ ${tr?`<section class="card"><h2>${esc(t("res_trend"))}</h2><div class="trend"><span class="arrow" style="color:${TCOL[tr.label]}">${ARW[tr.label]}</span><span class="pill ${tr.label==="improving"?"Lower":tr.label==="worsening"?"Higher":"Intermediate"}">${esc(t("tr_"+tr.label))}</span><span class="mut">${esc(t("visits_n",{n:(j.history||[]).length+1}))}</span></div>${tt.map(s=>`<p style="margin:4px 0">${esc(s)}</p>`).join("")}<div class="chart">${chart((j.history||[]).concat([{position:j.position,overall:O,ts:new Date().toISOString()}]))}</div></section>`:""}
+ ${sn.notes&&sn.notes.length?`<section class="card"><h2>${esc(t("res_support"))}</h2><ul class="prec">${sn.notes.map(n=>`<li class="n-${n.kind}">${esc(n.text)}</li>`).join("")}</ul>${(sn.urgent||[]).map(u=>`<div class="urgent"><b>${esc(u)}</b></div>`).join("")}</section>`:""}
+ <section class="card"><h2>${esc(t("res_imp"))}</h2><ul class="imp">${tx.impression.map(s=>`<li ${dl()}>${esc(s)}</li>`).join("")}</ul></section>
+ ${tx.tests.length?`<section class="card"><h2>${esc(t("res_tests"))}</h2>${tx.tests.map((p,i)=>`<div class="test" ${dl()}><div class="n">${i+1}</div><div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div></div>`).join("")}</section>`:""}
+ ${tx.precautions.length||tx.urgent?`<section class="card"><h2>${esc(t("res_prec"))}</h2><ul class="prec">${tx.precautions.map(s=>`<li ${dl()}>${esc(s)}</li>`).join("")}</ul>${tx.urgent?`<div class="urgent"><b>${esc(tx.urgent)}</b></div>`:""}<div class="fu">${esc(t("res_follow"))}: ${esc(ex.followup)}</div></section>`:""}
+ ${bars?`<section class="card"><h2>${esc(t("why_title"))}</h2>${c&&c.waterfall&&c.p!=null?`<h3 class="wft">${esc(t("wf_title"))}</h3>${wf(c)}`:""}<p class="mut" style="margin-top:0">${esc(t("why_plain"))}</p><div class="legend"><span><b style="background:var(--hi)"></b>${esc(t("raises"))}</span><span><b style="background:#2F8FBF"></b>${esc(t("lowers"))}</span></div>${bars}<p class="mut">${esc(t("why_note"))}</p></section>`:""}
+ ${x.heat&&LASTIMG?`<section class="card"><h2>${esc(t("res_heat"))}</h2><div class="heat" id="ht"><img src="${LASTIMG}" alt=""></div><div class="heatctl"><label>${esc(t("heat_opacity"))} <input type="range" id="hop" min="0" max="100" value="80"></label><button class="btn" type="button" id="hbt">${esc(t("heat_orig"))}</button></div><p class="mut">${esc(t("heat_note"))}</p>${j.saved?`<div class="fb"><b>${esc(t("fb_q"))}</b> ${["agree","disagree","unsure"].map(v=>`<button class="btn" data-fb="${v}" type="button">${esc(t("fb_"+v))}</button>`).join("")}<span class="mut" id="fbm"></span></div>`:""}</section>`:""}
+ ${ev.length?`<section class="card"><h2>${esc(t("res_evid"))}</h2><ul class="prec">${ev.map(e=>`<li>${esc(e.text)} <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.source)}</a></li>`).join("")}</ul></section>`:""}
+ <section class="card"><h2>${esc(t("res_factors"))}</h2><ul class="prec">${ex.factors.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></section>
+ <section class="card about"><h2>${esc(ex.about.title)}</h2>${ex.about.paragraphs.map(s=>`<p>${esc(s)}</p>`).join("")}</section>
+ <div class="actions"><select id="rl2" aria-label="${esc(t("rep_lang"))}"><option value="en">${esc(t("rep_en"))}</option><option value="ur">${esc(t("rep_ur"))}</option><option value="both">${esc(t("rep_both"))}</option></select><button class="btn main" id="pdf" type="button">${esc(t("dl_pdf"))}</button><button class="btn" onclick="window.print()" type="button">${esc(t("print"))}</button><button class="btn" id="nw" type="button">${esc(t("new_check"))}</button></div>`;
+ {wireWhatIf(j)}
+ {const o=$("#out"),act=o.querySelector(":scope > .actions"),m=document.createElement("div");m.className="masonry";[...o.children].slice(1).forEach(c=>{if(c!==act)m.appendChild(c)});o.appendChild(m);if(act)o.appendChild(act);m.querySelectorAll(":scope > *").forEach((c,i)=>c.style.animationDelay=(.08*i)+"s")}
+ $("#rmeta").textContent=(j.report_no||j.ref||"");
+ $("#rl2").value=L==="ur"?"ur":"en";
+ if(x.heat&&LASTIMG){const hc=heatCanvas(x.heat);$("#ht").appendChild(hc);hc.style.opacity=.8;$("#hop").oninput=e=>{hc.style.opacity=e.target.value/100};$("#hbt").onmousedown=$("#hbt").ontouchstart=()=>{hc.style.visibility="hidden"};for(const ev of["mouseup","mouseleave","touchend"])$("#hbt").addEventListener(ev,()=>{hc.style.visibility="visible"});$("#hbt").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){hc.style.visibility=hc.style.visibility==="hidden"?"visible":"hidden"}}}
+ {const rv=$("#rvk");if(rv)rv.onclick=async()=>{if(!askPin())return;try{await api("/api/share/"+j.share.token,{method:"DELETE"});$("#rvm").textContent=t("share_revoked");rv.disabled=true}catch(m){$("#rvm").textContent=typeof m==="string"?m:t("err")}}}
+ {const cp=$("#cplink");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(j.share.url);cp.textContent=t("share_copied")}catch(e){prompt(t("share_copy"),j.share.url)}}}
+ document.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{if(!askPin())return;try{await api("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visit_id:j.saved,value:b.dataset.fb})});$("#fbm").textContent=" "+t("fb_saved")}catch(m){$("#fbm").textContent=" "+(typeof m==="string"?m:t("err"))}});
+ if($("#sc_n")){const e=$("#sc_n"),to=+e.dataset.to,t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1100);e.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const rf=$("#rf");if(rf)rf.style.strokeDasharray=(Math.max(.02,Math.min(1,j.position))*100)+" 100";const m=$("#mk");if(m)m.style.left=(Math.max(.02,Math.min(.98,j.position))*100)+"%"}));
+ $("#pdf").onclick=downloadPdf;$("#nw").onclick=reset}
+function reset(){tab("new");try{if(location.hash==="#result")history.replaceState(null,"",location.pathname)}catch(e){}$("#fm").reset();$("#pv").style.display="none";$("#durbox").style.display="none";LAST=null;LASTIMG=null;$("#ferr").textContent="";apply();window.scrollTo({top:0,behavior:"smooth"})}
+function collectChild(forPdf){const er=$("#ferr");er.textContent="";const age=parseFloat($("#kage").value);if(!(age>=0&&age<15)){er.textContent=t("age_bad_child");return null}
+ const sx=document.querySelector("input[name=ksex]:checked"),ref=$("#ref").value.trim(),save=$("#save").checked&&!forPdf;if(save&&!ref){er.textContent=t("e_ref_required");return null}
+ const child={age,male:sx?sx.value==="m":null,cough:$("#kcough").checked,fever:$("#kfever").checked,poor_weight_gain:$("#kpwg").checked,contact:$("#kcontact").checked,hiv:$("#khiv").value};
+ const fd=new FormData();fd.append("data",JSON.stringify({child,ref,save,...shareF(save),lang:forPdf||"en",visit_id:forPdf&&LAST&&LAST.saved?LAST.saved:null}));return fd}
+function collect(forPdf){if(MODE==="child")return collectChild(forPdf);const er=$("#ferr");er.textContent="";const f=$("#img").files[0];let clinical=null;
+ if(MODE!=="xray"){const age=parseFloat($("#age").value);if(!(age>=15&&age<=110)){er.textContent=t("age_bad");return null}
+  const sx=document.querySelector("input[name=sex]:checked");if(!sx){er.textContent=t("sex_pick");return null}
+  if($("#tbh").value==="current"){er.textContent=t("ontx");return null}
+  const cough=$("#cough").checked;if(cough&&!$("#dur").value){er.textContent=t("need_dur");return null}
+  const num=id=>$(id).value===""?null:parseFloat($(id).value);
+  clinical={age,male:sx.value==="m",tb_history:$("#tbh").value,cough,cough_dur:cough?parseInt($("#dur").value):0,fever:$("#fever").checked,chestpain:$("#chestpain").checked,nightsweats:$("#nightsweats").checked,weightlost:$("#weightlost").checked,crp:num("#crp"),cad:num("#cad")}}
+ if(MODE!=="clinical"&&!f){er.textContent=t("need_one");return null}
+ const ref=$("#ref").value.trim(),save=$("#save").checked&&!forPdf;if(save&&!ref){er.textContent=t("e_ref_required");return null}
+ const fd=new FormData();fd.append("data",JSON.stringify({clinical,ref,save,...shareF(save),lang:forPdf||"en",support:support(),visit_id:forPdf&&LAST&&LAST.saved?LAST.saved:null}));if(MODE!=="clinical"&&f)fd.append("image",f);return fd}
+function support(){const n=id=>$(id).value===""?null:parseFloat($(id).value),b=id=>$(id).checked,v=id=>$(id).value;
+ const o={hemoptysis:b("#hemoptysis"),breathless:b("#breathless"),fatigue:b("#fatigue"),appetite_loss:b("#appetite_loss"),diabetes:b("#diabetes"),contact:b("#contact"),smoker:b("#smoker"),hiv:v("#hiv"),bmi:n("#bmi"),esr:n("#esr"),wbc:n("#wbc"),hb:n("#hb"),xpert:v("#xpert"),afb:v("#afb"),culture:v("#culture"),igra:v("#igra"),mantoux_mm:n("#mantoux_mm")};
+ return Object.values(o).some(x=>x!==false&&x!==""&&x!==null)?o:null}
+const FILL={crp:"#crp",esr:"#esr",wbc:"#wbc",hb:"#hb",mantoux_mm:"#mantoux_mm",xpert:"#xpert",afb:"#afb",culture:"#culture",igra:"#igra",hiv:"#hiv"};
+$("#rep").onchange=async e=>{const f=e.target.files[0],box=$("#upres");if(!f)return;box.textContent=t("analysing");const fd=new FormData();fd.append("file",f);
+ try{const r=await fetch("/api/extract",{method:"POST",body:fd}),j=await r.json();if(!r.ok){box.textContent=T[L]&&T[L]["e_"+j.detail]?t("e_"+j.detail):t("up_fail");return}
+  const v=j.values||{};let n=0;const rows=[];
+  for(const k in v){const val=v[k];let el=FILL[k]?$(FILL[k]):null;if(k==="age"){$("#age").value=val;n++}else if(k==="male"){const rd=document.querySelector(`input[name=sex][value=${val?"m":"f"}]`);if(rd)rd.checked=true;n++}else if(k==="hemoptysis"){$("#hemoptysis").checked=true;n++}
+   else if(el){el.value=val;el.dispatchEvent(new Event("change"));n++;el.classList.add("filled");setTimeout(()=>el.classList.remove("filled"),2600)}
+   if(j.source&&j.source[k])rows.push(`<li><b>${esc(k)}</b> = ${esc(typeof val==="boolean"?"✔":val)} <span class="mut">(${esc(t("up_src"))}: “${esc(j.source[k])}”)</span></li>`)}
+  box.innerHTML=(j.report_no?`<p class="okmsg"><a href="#" id="kn">${esc(t("up_known",{n:j.report_no}))}</a></p>`:"")+(n?`<p class="okmsg">✔ ${esc(t("up_found",{n}))}</p><ul>${rows.join("")}</ul>`:esc(t("up_none")));if(j.report_no)$("#kn").onclick=e=>{e.preventDefault();tab("rec");findReport(j.report_no)}}catch(x){box.textContent=t("up_fail")}};
+function askPin(){if(!INFO.pin_required||PIN)return true;const p=prompt(t("pin_ask"));if(!p)return false;PIN=p;try{sessionStorage.setItem("pin",p)}catch(e){}return true}
+function fail(j){const m=j&&j.detail;if(m==="child_only"||m==="bad_thresholds")return t("e_"+m);if(m==="pin_required"){PIN="";try{sessionStorage.removeItem("pin")}catch(e){}}return m==="on_tb_treatment"?t("ontx"):m==="cough_dur"?t("need_dur"):m==="nothing_to_check"?t("need_one"):m==="xray_not_installed"?t("xray_na"):typeof m==="string"&&m.startsWith("x-ray")?t("xray_failed",{e:m.slice(7)}):typeof m==="string"&&T[L]&&T[L]["e_"+m]?t("e_"+m):t("err")}
+$("#fm").onsubmit=async e=>{e.preventDefault();const fd=collect();if(!fd)return;try{LASTIN=JSON.parse(fd.get("data"))}catch(x){LASTIN=null}const sv=LASTIN&&LASTIN.save;if(sv&&!window.IDK)window.IDK=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));if($("#save").checked&&!askPin())return;const b=$("#go");b.disabled=true;b.textContent=t("wait");mas("Lower",0).then(m=>{$("#lmas").innerHTML=m});$("#loading").hidden=false;
+ try{const r=await fetch("/api/screen",{method:"POST",body:fd,headers:Object.assign(hdrs(),sv&&window.IDK?{"Idempotency-Key":window.IDK}:{})}),j=await r.json();if(!r.ok){if(r.status===429)toast(t("sys_fail"),"bad");$("#ferr").textContent=fail(j);return}window.IDK=null;await render(j);openResult()}catch(x){$("#ferr").textContent=t("err")}finally{$("#loading").hidden=true;b.disabled=false;b.textContent=t("go")}};
+async function downloadPdf(){const lg=$("#rl2").value,fd=collect(lg);if(!fd)return;const b=$("#pdf");b.disabled=true;try{const r=await fetch("/api/report",{method:"POST",body:fd});if(!r.ok){$("#ferr").textContent=t("pdf_fail");return}
+ const u=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=u;a.download="report_"+lg+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(x){$("#ferr").textContent=t("pdf_fail")}finally{b.disabled=false}}
+/* records */
+async function api(url,opt){opt=opt||{};opt.headers=Object.assign(hdrs(),opt.headers||{});const r=await fetch(url,opt);let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw fail(j);return j}
+async function loadFu(){try{const r=await api("/api/followups");$("#fu").innerHTML=r.length?`<table class="t">${r.map(x=>`<tr><td><b>${esc(x.ref)}</b></td><td><span class="pill ${x.overall}">${esc(t("band_"+x.overall))}</span></td><td>${x.overdue_days>0?`<span class="od">${esc(t("fu_overdue",{d:x.overdue_days}))}</span>`:esc(t("fu_due",{d:x.due}))}</td><td><code>${esc(x.report_no)}</code></td></tr>`).join("")}</table>`:`<p class="mut">${esc(t("fu_none"))}</p>`;
+  $("#fuics").onclick=async e=>{e.preventDefault();try{const rr=await fetch("/api/followups.ics",{headers:hdrs()});const b=await rr.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="followups.ics";a.click()}catch(x){}}}catch(m){$("#fu").innerHTML=""}}
+async function loadList(){loadFu();$("#rerr").textContent="";if(!askPin()){$("#rl").innerHTML="";return}
+ try{const rows=await api("/api/patients?q="+encodeURIComponent($("#q").value));$("#exp").onclick=exportCsv;
+  $("#rl").innerHTML=rows.length?`<table class="t"><tr><th>${esc(t("ref"))}</th><th>${esc(t("hist"))}</th><th>${esc(t("rec_last"))}</th><th>${esc(t("col_result"))}</th><th></th></tr>${rows.map(r=>`<tr><td><b>${esc(r.ref)}</b></td><td>${r.visits}</td><td>${esc(r.last_ts.slice(0,10))}</td><td><span class="pill ${r.last_overall}">${esc(t("band_"+r.last_overall))}</span></td><td><button class="btn" data-ref="${esc(r.ref)}" type="button">${esc(t("rec_open"))}</button></td></tr>`).join("")}</table>`:`<p class="mut">${esc(t("rec_empty"))}</p>`;
+  document.querySelectorAll("#rl button[data-ref]").forEach(b=>b.onclick=()=>openPat(b.dataset.ref))}catch(m){$("#rerr").textContent=typeof m==="string"?m:t("err")}}
+async function findReport(no){try{const j=await api("/api/reports/"+encodeURIComponent(no));await openPat(j.visit.ref);$("#rerr").textContent=t("rep_no")+": "+j.report_no}catch(m){$("#rerr").textContent=m===t("err")||!m?t("rep_nf"):m}}
+$("#rn").placeholder="TBL-2026-000001-X";$("#rnb").onclick=()=>{const v=$("#rn").value.trim();if(v){tab("rec");findReport(v)}};$("#rn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#rnb").click()}};
+$("#q").oninput=()=>{clearTimeout(window._qt);window._qt=setTimeout(loadList,250)};
+async function exportCsv(e){e.preventDefault();try{const r=await fetch("/api/patients/export.csv",{headers:hdrs()});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=u;a.download="visits.csv";document.body.appendChild(a);a.click();a.remove()}catch(x){$("#rerr").textContent=t("err")}}
+async function openPat(ref){try{const j=await api("/api/patients/"+encodeURIComponent(ref)),vs=j.visits;
+  $("#rd").innerHTML=`<section class="card"><h2>${esc(ref)} · ${esc(t("visits_n",{n:vs.length}))}</h2><div class="chart">${chart(vs)}</div><p class="mut">${esc(t("chart_title"))}</p>
+  <table class="t"><tr><th>${esc(t("rep_no"))}</th><th>${esc(t("col_date"))}</th><th>${esc(t("col_result"))}</th><th>${esc(t("col_score"))}</th><th>${esc(t("col_lab"))}</th></tr>${vs.slice().reverse().map(v=>`<tr><td><code>${esc(v.report_no||"")}</code></td><td>${esc(v.ts.replace("T"," ").slice(0,16))}</td><td><span class="pill ${v.overall}">${esc(t("band_"+v.overall))}</span></td><td>${Math.round(v.position*100)}</td><td><select data-vid="${v.id}" aria-label="${esc(t("lab_set"))}"><option value="">${esc(t("lab_none"))}</option><option value="tb">${esc(t("lab_tb"))}</option><option value="not_tb">${esc(t("lab_not"))}</option></select></td></tr>`).join("")}</table>
+  <div class="actions" style="margin-top:12px"><button class="btn main" id="again" type="button">${esc(t("follow_prefill"))}</button><button class="btn danger" id="del" type="button">${esc(t("rec_delete"))}</button></div></section>`;
+  vs.forEach(v=>{const s=$(`select[data-vid="${v.id}"]`);s.value=v.outcome||"";s.onchange=async()=>{if(!s.value)return;try{await api("/api/visits/"+v.id+"/outcome",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({outcome:s.value})});$("#rerr").textContent=t("lab_saved")}catch(m){$("#rerr").textContent=typeof m==="string"?m:t("err")}}});
+  $("#again").onclick=()=>{$("#ref").value=ref;$("#save").checked=true;tab("new");$("#age").focus()};
+  $("#del").onclick=async()=>{if(!confirm(t("rec_del_confirm")))return;try{await api("/api/patients/"+encodeURIComponent(ref),{method:"DELETE"});$("#rd").innerHTML="";loadList()}catch(m){$("#rerr").textContent=typeof m==="string"?m:t("err")}};
+  $("#rd").scrollIntoView({behavior:"smooth"})}catch(m){$("#rerr").textContent=typeof m==="string"?m:t("err")}}
+/* dashboard */
+const pct=v=>v==null?"–":Math.round(v*100)+"%";
+async function loadMon(){try{const m=await api("/api/monitor");const sub=Object.entries(m.subgroups||{}).map(([g,d])=>Object.entries(d).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${pct(v.flag_rate)}</td></tr>`).join("")).join("");
+  $("#mon").innerHTML=`<div class="monst ${m.status}"><span class="led"></span><b>${esc(t("mon_"+m.status))}</b></div>`+(m.status==="insufficient"?"":`<div class="kpis"><div class="kpi"><b>${m.psi.toFixed(2)}</b><span>${esc(t("mon_psi"))}</span></div><div class="kpi"><b>${pct(m.flag_rate_base)}</b><span>${esc(t("mon_flag"))} · ${esc(t("mon_first"))}</span></div><div class="kpi"><b>${pct(m.flag_rate_recent)}</b><span>${esc(t("mon_flag"))} · ${esc(t("mon_latest"))}</span></div></div><table class="t"><tr><th></th><th>n</th><th>${esc(t("mon_flag"))}</th></tr>${sub}</table>`)+`<p class="mut">${esc(t("mon_note"))}</p>`;
+  const a=await api("/api/audit");$("#aud").innerHTML=a.length?`<table class="t">${a.slice(0,15).map(x=>`<tr><td>${esc(x.ts.replace("T"," "))}</td><td>${esc(x.action)}</td><td>${esc(x.detail||"")}</td></tr>`).join("")}</table>`:`<p class="mut">—</p>`}catch(m){$("#mon").innerHTML="";$("#aud").innerHTML=""}}
+async function loadDash(){loadMon();$("#derr").textContent="";if(!askPin()){$("#dash").innerHTML="";return}
+ try{const j=await api("/api/stats"),L3=["Lower","Intermediate","Higher"],mx=Math.max(1,...L3.map(b=>j.levels[b]));
+  const card=(a,b)=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`;
+  const bars=L3.map(b=>`<div class="bar"><span><span class="pill ${b}">${esc(t("band_"+b))}</span></span><div class="bt" style="background:#FBF1E1"><i style="left:0;width:${j.levels[b]/mx*100}%;background:var(--${b==="Lower"?"lo":b==="Intermediate"?"mid":"hi"})"></i></div><em>${j.levels[b]}</em></div>`).join("");
+  const lv=L3.map(b=>{const g=j.by_level[b];return `<tr><td><span class="pill ${b}">${esc(t("band_"+b))}</span></td><td>${g.tested}</td><td>${g.tb}</td><td>${pct(g.tb_rate)}</td></tr>`}).join("");
+  const fb=j.feedback||{};
+  $("#dash").innerHTML=`<div class="kpis">${card(j.visits,t("dash_visits"))}${card(j.patients,t("dash_pat"))}${card(j.tested,t("dash_tested"))}${card(j.tb_confirmed,t("dash_tb"))}</div>${bars}
+  <h3 class="h3">${esc(t("dash_by"))}</h3>${j.tested?`<table class="t"><tr><th>${esc(t("val_level"))}</th><th>${esc(t("val_n"))}</th><th>${esc(t("val_tbn"))}</th><th>${esc(t("val_rate"))}</th></tr>${lv}</table><p>${esc(t("dash_sens"))}: <b>${pct(j.flagged_sensitivity)}</b> · ${esc(t("dash_spec"))}: <b>${pct(j.flagged_specificity)}</b></p>`:`<p class="mut">${esc(t("dash_none"))}</p>`}
+  ${Object.keys(fb).length?`<p>${esc(t("dash_fb"))}: ${["agree","disagree","unsure"].map(v=>esc(t("fb_"+v))+" "+(fb[v]||0)).join(" · ")}</p>`:""}<p class="mut">${esc(t("dash_note"))}</p>`}catch(m){$("#derr").textContent=typeof m==="string"?m:t("err")}}
+/* validation */
+const TPL="id,age,male,prior_tb,cough,cough_dur,fever,chestpain,nightsweats,weightlost,crp,cad,xray_prob,tb\nP001,31,1,no,1,4,1,0,1,1,40,70,0.82,1\nP002,42,0,no,0,0,0,0,0,0,,,0.12,0\n";
+$("#vtpl").onclick=e=>{e.preventDefault();const u=URL.createObjectURL(new Blob([TPL],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download="validation_template.csv";document.body.appendChild(a);a.click();a.remove()};
+function roc(pts){const W=260,H=220,p=28,X=v=>p+v*(W-p-8),Y=v=>H-p-v*(H-p-8);const d=pts.map((q,i)=>(i?"L":"M")+X(q[0]).toFixed(1)+" "+Y(q[1]).toFixed(1)).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ROC"><rect x="${p}" y="8" width="${W-p-8}" height="${H-p-8}" fill="#FFFBF2" stroke="#F0E1CC"/><path d="M${X(0)} ${Y(0)}L${X(1)} ${Y(1)}" stroke="#C9B79E" stroke-dasharray="4 4" fill="none"/><path d="${d}" fill="none" stroke="#C9782B" stroke-width="2.5"/><text x="${W/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="#586C80">1 − ${esc(t("val_spec"))}</text><text x="8" y="${H/2}" font-size="10" fill="#586C80" transform="rotate(-90 8 ${H/2})" text-anchor="middle">${esc(t("val_sens"))}</text></svg>`}
+const ci=a=>a?` (${a[0].toFixed(2)}–${a[1].toFixed(2)})`:"";
+const mrow=(lbl,m)=>m?`<tr><td>${esc(lbl)}</td><td>${m.flagged_pct}%</td><td>${pct(m.sensitivity)}</td><td>${pct(m.specificity)}</td><td>${pct(m.ppv)}</td><td>${pct(m.npv)}</td></tr>`:"";
+function vblock(title,d,kind){if(!d)return"";const sg=d.suggested;
+ return `<div class="card"><h2>${esc(title)}</h2><div class="vgrid"><div>${roc(d.roc)}</div><div><p class="kpi big"><b>${d.auc.toFixed(3)}</b><span>${esc(t("val_auc"))}${esc(ci(d.auc_ci))}</span></p>
+ ${kind==="clin"?`<table class="t"><tr><th></th><th>${esc(t("val_pct"))}</th><th>${esc(t("val_sens"))}</th><th>${esc(t("val_spec"))}</th><th>${esc(t("val_ppv"))}</th><th>${esc(t("val_npv"))}</th></tr>${mrow(t("val_flag"),d.flag_intermediate_up)}${mrow(t("val_flagh"),d.flag_higher_only)}</table>`:`<table class="t"><tr><th></th><th>${esc(t("val_pct"))}</th><th>${esc(t("val_sens"))}</th><th>${esc(t("val_spec"))}</th><th>${esc(t("val_ppv"))}</th><th>${esc(t("val_npv"))}</th></tr>${mrow("≥ "+(sg?sg[0]:""),d.at_low)}${mrow("≥ "+(sg?sg[1]:""),d.at_high)}</table>`}${d.tpp?`<p class="tpp ${d.tpp.meets?"ok":"no"}">${esc(t(d.tpp.meets?"val_tpp_yes":"val_tpp_no"))}</p>`:""}${d.burden?`<p class="mut">${esc(t("val_burden",{f:d.burden.flagged,t:d.burden.tb_found,e:d.burden.tb_expected,n:d.burden.nnt??"-"}))}</p>`:""}</div></div>
+ ${kind==="clin"?`<h3 class="h3">${esc(t("val_levels"))}</h3><table class="t"><tr><th>${esc(t("val_level"))}</th><th>${esc(t("val_n"))}</th><th>${esc(t("val_tbn"))}</th><th>${esc(t("val_rate"))}</th></tr>${["Lower","Intermediate","Higher"].map(b=>`<tr><td><span class="pill ${b}">${esc(t("band_"+b))}</span></td><td>${d.levels[b].n}</td><td>${d.levels[b].tb}</td><td>${pct(d.levels[b].tb_rate)}</td></tr>`).join("")}</table>
+ <h3 class="h3">${esc(t("val_calib"))}</h3><table class="t"><tr><th>n</th><th>${esc(t("val_pred"))}</th><th>${esc(t("val_obs"))}</th></tr>${d.calibration.map(c=>`<tr><td>${c.n}</td><td>${pct(c.predicted)}</td><td>${pct(c.observed)}</td></tr>`).join("")}</table>
+ ${Object.keys(d.subgroups).length?`<h3 class="h3">${esc(t("val_sg"))}</h3><table class="t"><tr><th></th><th>n</th><th>AUC</th><th>${esc(t("sens"))}</th><th>${esc(t("spec"))}</th></tr>${Object.entries(d.subgroups).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.auc.toFixed(2)}</td><td>${pct(v.sens)}</td><td>${pct(v.spec)}</td></tr>`).join("")}</table>`:""}`:""}
+ ${sg?`<h3 class="h3">${esc(t("val_sug"))}</h3><p><code>${sg[0]}</code> – <code>${sg[1]}</code></p><div class="actions"><button class="btn main" data-apply="${kind}" type="button">${esc(t("val_apply"))}</button><button class="btn" data-reset="1" type="button">${esc(t("val_reset"))}</button><span class="mut" data-vmsg></span></div>`:""}</div>`}
+$("#vfile").onchange=async e=>{const f=e.target.files[0];$("#verr").textContent="";$("#vres").innerHTML="";if(!f)return;const fd=new FormData();fd.append("file",f);
+ try{const r=await fetch("/api/validate",{method:"POST",body:fd}),d=await r.json();if(!r.ok){$("#verr").textContent=T[L]["e_"+d.detail]?t("e_"+d.detail):t("err");return}
+  const w=d.warnings.map(k=>`<div class="warnbox">${esc(t("val_w_"+k))}</div>`).join("")+(d.clinical_skipped?`<div class="warnbox">${esc(t("val_skipped",{n:d.clinical_skipped}))}</div>`:"");
+  $("#vres").innerHTML=`<div class="card"><b>${esc(t("val_sum",{n:d.n_rows,tb:d.n_tb}))}</b>${w}</div>`+vblock(t("val_clin"),d.clinical,"clin")+vblock(t("val_xr"),d.xray,"xray");
+  document.querySelectorAll("[data-apply]").forEach(b=>b.onclick=async()=>{if(!askPin())return;const k=b.dataset.apply,sg=(k==="clin"?d.clinical:d.xray).suggested,body=k==="clin"?{clin:sg}:{xray:sg};
+   try{await api("/api/settings/thresholds",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});b.parentNode.querySelector("[data-vmsg]").textContent=" "+t("val_applied")}catch(m){b.parentNode.querySelector("[data-vmsg]").textContent=" "+(typeof m==="string"?m:t("err"))}});
+  document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{if(!askPin())return;try{await api("/api/settings/thresholds",{method:"DELETE"});b.parentNode.querySelector("[data-vmsg]").textContent=" "+t("val_resetd")}catch(m){b.parentNode.querySelector("[data-vmsg]").textContent=" "+(typeof m==="string"?m:t("err"))}})
+ }catch(x){$("#verr").textContent=t("err")}};
+(async()=>{bubs();try{T=await(await fetch("/api/i18n")).json();INFO=await(await fetch("/api/info")).json()}catch(e){}
+ mas("Lower",0).then(s=>$("#heromas").innerHTML=s);
+ if(!INFO.xray_available){for(const k of["xray","both"]){$("#m_"+k).disabled=true;$("#m_"+k).title=t("xray_na")}}
+ setMode("clinical");apply()})();
+/* motion: reveal on scroll, button ripple, mascot tilt. All off when the visitor prefers reduced motion. */
+(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.08});
+  const arm=()=>document.querySelectorAll("form .card:not(.rv),#v_rec .card:not(.rv),#v_dash .card:not(.rv),#v_val .card:not(.rv)").forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(i%4)*60+"ms";io.observe(e)});arm();new MutationObserver(arm).observe(document.querySelector("main"),{childList:true,subtree:true})}
+ document.addEventListener("click",e=>{const b=e.target.closest(".btn,.go,.tabs button,.modes button");if(!b)return;const r=b.getBoundingClientRect(),d=document.createElement("i");d.className="rip";d.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;b.appendChild(d);setTimeout(()=>d.remove(),600)});
+ const hm=document.getElementById("heromas");document.querySelector("header.hero").addEventListener("pointermove",e=>{const r=hm.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;hm.style.transform=`translate(${(dx*8).toFixed(1)}px,${(dy*8).toFixed(1)}px)`})})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script><script>
+/* ===== TB TECH v2 module: live what-if, risk timeline, insights, system, toasts, server pulse ===== */
+let LASTIN=null;
+function toast(msg,kind){let h=$("#toasts");if(!h){h=document.createElement("div");h.id="toasts";h.setAttribute("role","status");h.setAttribute("aria-live","polite");document.body.appendChild(h)}const d=document.createElement("div");d.className="toast "+(kind||"ok");d.textContent=msg;h.appendChild(d);setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),400)},3200)}
+function tween(el,to,ms,dec){const from=parseFloat(el.dataset.v||"0")||0;el.dataset.v=to;if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to.toFixed(dec||0);return}const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(dec||0);if(k<1)requestAnimationFrame(f)})(t0)}
+const skel=n=>`<div class="skels">${Array.from({length:n},()=>'<i class="skel"></i>').join("")}</div>`;
+const nf=n=>Number(n).toLocaleString(L==="ur"?"ur-PK":"en-US");
+const BC={Lower:"var(--lo)",Intermediate:"var(--mid)",Higher:"var(--hi)"};
+
+/* ---- what-if: every change calls the real model through /api/whatif ---- */
+function whatifCard(j){const c=j.clinical;if(!c||!LASTIN||!LASTIN.clinical)return"";const o=LASTIN.clinical;
+ const sl=(id,lab,val,on)=>`<label class="wirow"><input type="checkbox" id="${id}_on"${on?" checked":""}><span>${esc(lab)}</span><input type="range" id="${id}" min="0" max="100" step="1" value="${val}" aria-label="${esc(lab)}"><output id="${id}_o">${val}</output></label>`;
+ const tg=k=>`<label class="wichip"><input type="checkbox" id="wi_${k}"${o[k]?" checked":""}><span>${esc(t("f_"+k))}</span></label>`;
+ return `<section class="card wi"><h2>${esc(t("wi_title"))}</h2><p class="mut" style="margin-top:0">${esc(t("wi_intro"))}</p>
+  <div class="wiout"><div class="wip"><b id="wi_p" data-v="${(c.p*100).toFixed(1)}">${(c.p*100).toFixed(1)}</b><small>%</small><em>${esc(t("wi_now"))}</em></div><div class="wir"><span class="pill ${c.band}" id="wi_band">${esc(t("band_"+c.band))}</span><span class="wid" id="wi_d"></span><p class="mut" id="wi_k"></p></div></div>
+  ${sl("wi_crp",t("f_crp"),o.crp!=null?Math.min(100,o.crp):10,o.crp!=null)}${sl("wi_cad",t("f_cad"),o.cad!=null?Math.min(100,o.cad):50,o.cad!=null)}
+  <div class="wichips">${["cough","fever","nightsweats","weightlost","chestpain"].map(tg).join("")}</div></section>`}
+function wireWhatIf(j){const card=$(".wi");if(!card)return;const o=LASTIN.clinical,base=j.clinical.p;let ctl=null,tm=0;
+ const build=()=>{const c=Object.assign({},o);c.crp=$("#wi_crp_on").checked?+$("#wi_crp").value:null;c.cad=$("#wi_cad_on").checked?+$("#wi_cad").value:null;for(const k of["cough","fever","nightsweats","weightlost","chestpain"])c[k]=$("#wi_"+k).checked;c.cough_dur=c.cough?(o.cough?o.cough_dur:3):0;return c};
+ const run=async()=>{for(const k of["crp","cad"])$("#wi_"+k+"_o").textContent=$("#wi_"+k+"_on").checked?$("#wi_"+k).value:"-";if(ctl)ctl.abort();ctl=new AbortController();card.classList.add("busy");
+  try{const r=await fetch("/api/whatif",{method:"POST",headers:Object.assign(hdrs(),{"Content-Type":"application/json"}),body:JSON.stringify({clinical:build(),support:LASTIN.support,lang:"en"}),signal:ctl.signal}),w=await r.json();if(!r.ok)throw 0;
+   const cl=w.clinical;tween($("#wi_p"),cl.p*100,420,1);const b=$("#wi_band");b.className="pill "+cl.band;b.textContent=t("band_"+cl.band);const dd=(cl.p-base)*100,d=$("#wi_d");d.textContent=Math.abs(dd)<.05?"":(dd>0?"▲ +":"▼ −")+t("wi_pts",{d:Math.abs(dd).toFixed(1)});d.className="wid "+(dd>.05?"up":dd<-.05?"down":"");
+   const q=cl.conformal&&cl.conformal.default;$("#wi_k").textContent=q?t("cf_k_"+q.kind):"";if(!$("#wi_crp_on").checked&&!$("#wi_cad_on").checked&&o.cough&&!$("#wi_cough").checked)$("#wi_k").textContent=$("#wi_k").textContent}
+  catch(e){if(e&&e.name==="AbortError")return}finally{card.classList.remove("busy")}};
+ card.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,160)});run()}
+
+/* ---- timeline of earlier visits for the same reference ---- */
+function tlCard(j){const h=(j.history||[]).filter(v=>v.position!=null);if(!h.length||j.position==null)return"";const pts=[...h.map(v=>({y:v.position,b:v.overall,l:(v.ts||"").slice(0,10)})),{y:j.position,b:j.overall,l:t("tl_now")}],W=560,H=190,pl=34,pr=16,pt=14,pb=34,X=i=>pts.length===1?W/2:pl+i*(W-pl-pr)/(pts.length-1),Y=v=>pt+(1-v)*(H-pt-pb);
+ const path=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.y).toFixed(1)).join(" ");
+ return `<section class="card tl"><h2>${esc(t("tl_title"))}</h2><svg class="tls" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("tl_title"))}"><rect x="${pl}" y="${Y(1)}" width="${W-pl-pr}" height="${Y(.66)-Y(1)}" fill="var(--hi)" opacity=".08"/><rect x="${pl}" y="${Y(.66)}" width="${W-pl-pr}" height="${Y(.33)-Y(.66)}" fill="var(--mid)" opacity=".1"/><rect x="${pl}" y="${Y(.33)}" width="${W-pl-pr}" height="${Y(0)-Y(.33)}" fill="var(--lo)" opacity=".08"/>
+  <text x="4" y="${Y(.83)+4}" font-size="10" fill="var(--hi)">${esc(t("band_Higher"))}</text><text x="4" y="${Y(.5)+4}" font-size="10" fill="#8A5A00">${esc(t("band_Intermediate").slice(0,5))}</text><text x="4" y="${Y(.16)+4}" font-size="10" fill="var(--lo)">${esc(t("band_Lower"))}</text>
+  <path class="tlp" pathLength="1" d="${path}" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle class="tld" style="animation-delay:${.5+i*.12}s" cx="${X(i)}" cy="${Y(p.y)}" r="${i===pts.length-1?7:5}" fill="${BC[p.b]||"#14213D"}" stroke="#fff" stroke-width="2"><title>${esc(p.l)} ${esc(t("band_"+p.b))}</title></circle><text x="${X(i)}" y="${H-10}" font-size="10" text-anchor="middle" fill="#586C80">${esc(p.l)}</text>`).join("")}</svg><p class="mut" style="font-size:.85rem">${esc(t("tl_hint"))}</p></section>`}
+
+/* ---- insights: live numbers from the prediction log ---- */
+const kpi=(n,lab,dec,suf)=>`<div class="kpi"><b data-to="${n}" data-dec="${dec||0}" data-suf="${suf||""}">0</b><span>${esc(lab)}</span></div>`;
+function hbars(obj,labelFn){const m=Math.max(1,...Object.values(obj));return Object.entries(obj).map(([k,v])=>`<div class="hb"><span>${esc(labelFn?labelFn(k):k)}</span><div><i style="width:${v/m*100}%"></i></div><em>${nf(v)}</em></div>`).join("")||`<p class="mut">-</p>`}
+function insHtml(d){if(!d.total)return `<p class="empty">${esc(t("ins_none"))}</p>`;const days=Object.entries(d.by_day),mx=Math.max(1,...days.map(x=>x[1])),W=640,H=150,bw=(W-20)/days.length;
+ const bars=days.map(([k,v],i)=>`<rect class="grow" style="animation-delay:${i*12}ms" x="${10+i*bw+1}" y="${H-24-(v/mx)*(H-40)}" width="${Math.max(2,bw-2)}" height="${(v/mx)*(H-40)}" rx="2" fill="#0092A3"><title>${k}: ${v}</title></rect>`).join("");
+ const tot=Object.values(d.overall).reduce((a,b)=>a+b,0)||1,stack=["Lower","Intermediate","Higher"].filter(k=>d.overall[k]).map(k=>`<i class="stk" style="flex:${d.overall[k]};background:${BC[k]}" title="${k}"><b>${nf(d.overall[k])}</b></i>`).join("");
+ const leg=["Lower","Intermediate","Higher"].map(k=>`<span class="lg"><i style="background:${BC[k]}"></i>${esc(t("band_"+k))} ${d.overall[k]?Math.round(d.overall[k]/tot*100)+"%":"0%"}</span>`).join("");
+ const hm=Math.max(1,...d.probability_histogram),hist=d.probability_histogram.map((v,i)=>`<rect class="grow" style="animation-delay:${i*40}ms" x="${12+i*62}" y="${110-(v/hm)*96}" width="54" height="${(v/hm)*96}" rx="3" fill="#4B63D6"><title>${i*10}-${i*10+10}%: ${v}</title></rect>`).join("");
+ return `<div class="kpis">${kpi(d.total,t("ins_total"))}${kpi(d.saved,t("ins_saved"))}${kpi(Math.round((d.uncertain_share||0)*100),t("ins_unc"),0,"%")}${kpi(d.latency_ms.p50||0,t("ins_lat"),0)}${kpi(d.records.patients,t("ins_rec"))}${kpi(d.records.tb_confirmed,t("ins_tb"))}${kpi(d.with_xray,t("ins_xr"))}</div>
+ <div class="insg"><section class="insc wide"><h3>${esc(t("ins_daily"))} <small>${esc(t("ins_days",{n:d.days}))}</small></h3><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(t("ins_daily"))}"><line x1="10" x2="${W-10}" y1="${H-24}" y2="${H-24}" stroke="#C9D3DF"/>${bars}<text x="10" y="${H-5}" font-size="13" fill="#586C80">${days[0][0]}</text><text x="${W-10}" y="${H-5}" font-size="13" text-anchor="end" fill="#586C80">${days[days.length-1][0]}</text><text x="${W-10}" y="13" font-size="13" text-anchor="end" fill="#586C80">max ${mx}</text></svg></section>
+ <section class="insc"><h3>${esc(t("ins_mix"))}</h3><div class="stack">${stack}</div><div class="lgs">${leg}</div></section>
+ <section class="insc"><h3>${esc(t("ins_hist"))}</h3><svg viewBox="0 0 640 140" class="chart" role="img" aria-label="${esc(t("ins_hist"))}"><line x1="10" x2="630" y1="110" y2="110" stroke="#C9D3DF"/>${hist}<text x="12" y="132" font-size="17" fill="#586C80">0%</text><text x="320" y="132" font-size="17" text-anchor="middle" fill="#586C80">50%</text><text x="630" y="132" font-size="17" text-anchor="end" fill="#586C80">100%</text></svg></section>
+ <section class="insc"><h3>${esc(t("ins_tiers"))}</h3>${hbars(d.tiers)}</section><section class="insc"><h3>${esc(t("ins_conf"))}</h3>${hbars(d.conformal,k=>t("cf_s_"+k))}</section></div>`}
+function countUps(root){root.querySelectorAll("[data-to]").forEach(e=>{const dec=+e.dataset.dec,suf=e.dataset.suf||"";tween(e,+e.dataset.to,900,dec);if(suf){const f=()=>{if(!e.textContent.endsWith(suf))e.textContent=e.textContent.replace(/%$/,"")+suf};e.dataset.suf=suf;new MutationObserver(f).observe(e,{childList:true});}})}
+async function loadIns(){const box=$("#ins");if(!askPin()){box.innerHTML="";return}box.innerHTML=skel(4);try{const d=await api("/api/analytics?days="+$("#insd").value);box.innerHTML=insHtml(d);countUps(box)}catch(e){box.innerHTML=`<p class="err">${esc(String(e))}</p>`}}
+$("#insd").onchange=loadIns;
+
+/* ---- system (admin) ---- */
+async function adminGet(u){const r=await fetch(u,{headers:hdrs()});let j=null;try{j=await r.json()}catch(e){}if(r.status===401||r.status===403){if(r.status===401){PIN="";try{sessionStorage.removeItem("pin")}catch(e){}}throw new Error(t("sys_admin_needed"))}if(!r.ok)throw new Error(t("sys_fail"));return j}
+async function adminPost(u,body){const r=await fetch(u,{method:"POST",headers:Object.assign(hdrs(),{"Content-Type":"application/json"}),body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j&&j.detail&&T[L]["e_"+j.detail]?t("e_"+j.detail):t("sys_fail"));return j}
+async function dlFile(u,name){const r=await fetch(u,{headers:hdrs()});if(!r.ok)throw new Error(t("sys_fail"));const url=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const mb=n=>(n/1048576).toFixed(n<1048576?2:1)+" MB";
+function sysHtml(s){const up=s.uptime_s,upt=up>3600?Math.floor(up/3600)+" h "+Math.floor(up%3600/60)+" m":Math.floor(up/60)+" m "+up%60+" s";
+ return `<div class="sysg"><section class="insc"><h3>${esc(t("sys_status"))}</h3><p class="st"><i class="dot ok"></i> ${esc(t("sys_ready"))} · v${esc(s.version)} · schema ${s.schema}</p><p class="mut">${esc(t("sys_up"))} ${upt} · ${esc(t("sys_db"))} ${mb(s.db_bytes)} (+${mb(s.wal_bytes)} WAL) · ${s.disk.free_mb!=null?nf(s.disk.free_mb)+" MB free":""}</p>
+  <p class="mut">${esc(t("sys_roles"))}: admin PIN ${s.roles.admin_pin?"✔":"–"} · staff PIN ${s.roles.staff_pin?"✔":"–"} · ${s.rate_per_min==="0"?"rate limit off":s.rate_per_min+" req/min"} · X-ray ${s.xray_module?"✔":"–"}</p></section>
+  <section class="insc"><h3>${esc(t("sys_counts"))}</h3>${hbars(s.counts)}</section>
+  <section class="insc"><h3>${esc(t("sys_jobs"))}</h3><p>${nf(s.jobs.pending)} ${esc(t("sys_pending"))} · ${nf(s.jobs.done)} ${esc(t("sys_doneJ"))} · ${nf(s.jobs.failed)} ${esc(t("sys_failed"))}</p></section>
+  <section class="insc"><h3>${esc(t("sys_backups"))}</h3><button class="btn" id="bk" type="button">${esc(t("sys_backup_now"))}</button><div id="bkl">${s.backups.length?s.backups.map(b=>`<div class="bkrow"><span>${esc(b.created.replace("T"," "))}</span><span>${mb(b.bytes)}</span><button class="btn sm" data-bk="${esc(b.name)}" type="button">${esc(t("sys_dl"))}</button></div>`).join(""):`<p class="mut">${esc(t("sys_none"))}</p>`}</div></section>
+  <section class="insc"><h3>${esc(t("sys_export"))}</h3><div class="exr"><button class="btn" data-ex="csv" type="button">CSV</button><button class="btn" data-ex="fhir" type="button">FHIR</button><button class="btn" data-ex="ndjson" type="button">NDJSON</button></div></section>
+  <section class="insc wide"><h3>${esc(t("sys_webhook"))}</h3><p class="mut">${esc(t("sys_webhook_hint"))}</p><div class="whr"><input id="whu" type="url" placeholder="https://" inputmode="url" autocomplete="off"><button class="btn" id="whs" type="button">${esc(t("sys_save"))}</button><button class="btn" id="wht" type="button">${esc(t("sys_test"))}</button></div><p class="mut">${s.webhook?"✔":"–"} ${s.webhook_signed?"signed (HMAC-SHA256)":"unsigned"}</p></section></div>`}
+async function loadSys(){const box=$("#sys");if(!askPin()){box.innerHTML="";return}box.innerHTML=skel(4);try{const s=await adminGet("/api/admin/system");box.innerHTML=sysHtml(s);
+  $("#bk").onclick=async()=>{try{await adminPost("/api/admin/backup");toast(t("sys_done"));loadSys()}catch(e){toast(e.message,"bad")}};
+  box.querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>dlFile("/api/admin/backups/"+b.dataset.bk,b.dataset.bk).catch(e=>toast(e.message,"bad")));
+  box.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const f=b.dataset.ex;dlFile("/api/admin/export?format="+f,"tbtech-visits."+(f==="fhir"?"json":f)).then(()=>toast(t("sys_done"))).catch(e=>toast(e.message,"bad"))});
+  $("#whs").onclick=async()=>{try{await adminPost("/api/admin/webhook",{url:$("#whu").value.trim()});toast(t("sys_done"))}catch(e){toast(e.message,"bad")}};
+  $("#wht").onclick=async()=>{try{await adminPost("/api/admin/webhook/test");await adminPost("/api/admin/jobs/run");toast(t("sys_done"));setTimeout(loadSys,600)}catch(e){toast(e.message,"bad")}}}
+ catch(e){box.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+
+/* ---- server pulse in the footer ---- */
+(function(){const p=document.createElement("span");p.id="pulse";p.className="pulse";p.setAttribute("role","status");document.querySelector(".tabs").appendChild(p);
+ async function chk(){let ok=false,v="";try{const r=await fetch("/api/ready",{cache:"no-store"});ok=r.ok;v=(await r.json()).version||""}catch(e){}p.className="pulse "+(ok?"ok":"down");p.textContent=" "+(ok?t("srv_ok"):t("srv_down"))+(v?" · v"+v:"");}
+ chk();setInterval(chk,30000);window.addEventListener("online",chk);window.addEventListener("offline",chk)})();
+</script>
+<script src="/static/aesthetic.js"></script></body></html>

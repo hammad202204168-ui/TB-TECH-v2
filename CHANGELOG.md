@@ -1,0 +1,86 @@
+# Changelog
+
+## 7.0.0 - TB TECH v2
+- **Public link:** `SHARE=1 bash run_all.sh` (Cloudflare quick tunnel, PINs required) and `docs/PUBLIC.md`.
+- **Brighter palette** for every section.
+- **Aesthetic theme.** Each section has its own colour that glides as you move (`aesthetic.css/js`), light and dark themes, sliding tab indicator, scroll progress bar, back-to-top, card reveal, button ripple, hero parallax, keys 1-6 switch sections.
+- **Project report (PDF)** in `docs/` and served at `/static/TB-TECH-v2-Report.pdf`.
+- **Fix:** the Sex selector was broken by a CSS class clash with the Insights bar (`.seg` vs `.stk`).
+- **New name: TB TECH v2.**
+- Ships with the trained X-ray model in `model/xray/` (small 4-layer CNN, 224 px, 1 channel, cut-offs 0.035 / 0.384) and runs a start-up self-check on it.
+- `bash run_all.sh`: one command that installs, trains the X-ray model on `./x-ray` when no model exists, and starts the app.
+- **What-if predictor** on the result page: change an answer or add CRP / CAD and the real model recalculates live (`POST /api/whatif`, nothing saved). **Risk timeline** across a patient's visits.
+- **Insights tab** (live analytics from the prediction log) and **System tab** (status, backups, export, webhook, jobs).
+- **Backend platform:** versioned all-or-nothing migrations, pooled WAL connections, JSON logs with request ids, `/api/health` `/api/ready` `/api/metrics`, rate limiting, idempotent saves, durable job queue with webhook outbox (signed, retried), automatic verified backups, CSV / NDJSON / FHIR export, admin and staff roles, gzip and cache headers.
+- UI: toasts, skeleton loaders, animated charts, page swap animation, server pulse; charts stay left-to-right in Urdu.
+
+## 6.0.0
+- **Conformal prediction** on every clinical result: at 95 / 90 / 80% confidence the page shows which answers the model can still support ("TB possible", "No TB possible"), flags patients the model cannot separate (uncertain) and patients unlike the reference data (unusual). Class-conditional (Mondrian) cross-conformal, calibration scores stored in the model file, no ML library needed at run time. It never says "no TB".
+- **Calibrated probability** (isotonic) next to the score: "about X in 100 people with this score had TB in the reference data".
+- **SHAP waterfall**: average person -> this person, one step per answer, in the Why-this-result card (exact linear SHAP, other answers grouped).
+- **Better X-ray heat map**: 12x12 occlusion grid, smooth colour map, strength slider and a hold-to-see-original button. X-ray conformal sets appear when `model/xray/xray_conformal.json` exists (made by `evaluate_xray.py --write-conformal` from labelled pictures the model never trained on).
+- **Real-data run, not simulated**: `scripts/conformal_real.py` (coverage on random splits, on a new country and after own-site calibration, calibration metrics, decision curve) and `scripts/replay_real.py` (all 1777 real TREATS patients through the running app). Results in `docs/REAL_RUN.md`.
+- Fixed: `segno` (QR codes) was missing from `requirements.txt`, so a fresh install failed at start-up.
+
+## 5.0.0
+- **Result opens on its own page.** After "Check" the answer opens as a separate screen (own address `#result`, browser Back returns to the form, Print and New patient buttons on top). Smooth page transition, scanning loading screen while the model works.
+- New publication-style look: indigo / cyan palette, aurora hero, accent rules on headings, animated score ring that fills to the result, staggered card entrance, view transitions. All motion is switched off for people who ask for reduced motion.
+- `train_xray.py --refit-all`: after the normal validated run, trains the chosen design again on ALL pictures and exports that final model (cut-offs stay those found on validation pictures).
+- `docs/DATA_USAGE.md` says exactly which data trains which model and why PROSPECT cannot be used. `docs/RUN.md` is the run guide.
+
+## 4.1.1
+- `train_xray.py --split-only` rebuilds the train / validation / test split of a model you already trained and writes `xray_split.csv`; `evaluate_xray.py --split-csv ... --part test` then evaluates only the untouched test pictures (no need to upload the model or pictures anywhere).
+
+## 4.1.0
+- Fixed: an X-ray picture flagged as colour, odd shape or unusual could crash the result page (missing text for three picture-quality notes). Found by testing with a real ONNX model in place; test added for every quality key in both languages.
+- New `scripts/evaluate_xray.py`: external evaluation of an installed model (per-source accuracy, WHO target, shortcut probe, robustness to brightness / contrast / blur / noise / JPEG / rotation / crop, suggested thresholds, saturation warning) and a CSV for the Validation tab.
+- X-ray path now tested end to end with a small stand-in ONNX model (`tests/xray_fixture.py`): upload, heat map, quality checks, site thresholds, borderline, cautions, PDF, scripts. 250+ tests.
+- 1000-user simulation re-run with the X-ray path active: 0 failures.
+- `docs/XRAY_MODEL_CARD.md` from your own training report, with the points to check before relying on it.
+
+## 4.0.0
+- WHO-style next-step pathway on every result (four-symptom screen, CRP, X-ray, laboratory test); laboratory confirmation is never marked done.
+- Risk-group chips and X-ray cautions (age 65+, earlier TB, HIV); new evidence entries (WHO target not met in a meta-analysis, software updates, household contacts, undernutrition).
+- Validation: WHO triage target check (90% sensitivity / 70% specificity) and referral burden per 1000 screened.
+- Drift monitor with noise-corrected change index and subgroup flag rates; audit log for threshold changes and revoked links.
+- Follow-up due list with overdue days and a calendar (.ics) file.
+- Report links expire (SHARE_DAYS, default 90) and can be turned off; SMS link next to WhatsApp; PDF is built after the answer is sent.
+- Symptom-only tier: chest pain without any of the four WHO symptoms is capped at Intermediate (found by the simulation).
+- More motion: scroll reveal, button ripple, mascot tilt, step-by-step path animation, chip pop-in, status light.
+- Tests: 250 automated tests including a 150-user server run; `scripts/simulate_users.py` runs 1000 users (docs/SIMULATION_1000.md).
+
+## 3.2.0
+- QR code on every saved report (and on the PDF) that opens a public page showing only the report number, date and result level; the full PDF (English and Urdu) is kept for that link.
+- Optional WhatsApp number with a consent tick: stored in its own table, kept out of CSV export, deleted with the record; the app builds the WhatsApp message with the report number and link.
+- New navy/teal interface, ECG header trace, lens ring, scan-line QR card; offline app shell that never caches patient data.
+- Validation: warning for enriched samples; subgroup sensitivity/specificity by sex, age, HIV and prior TB with a gap warning.
+- docs/LITERATURE_GAPS.md.
+
+## 3.1.0
+- Validation tab: upload a CSV with a laboratory outcome column (tb = 1/0, optional xray_prob) and see AUC with confidence interval, sensitivity/specificity with Wilson intervals, calibration, subgroups and suggested local cut-offs. Nothing is stored.
+- Site thresholds: apply the suggested cut-offs for this site (PIN needed if set); results are marked as using site thresholds; reset any time.
+- X-ray picture checks: out-of-distribution warning against `xray_ref.json` (made once with `scripts/make_xray_ref.py`), colour and odd-shape checks, borderline flag; `scripts/validate_xray.py` for a folder of labelled images.
+- WHO-based extras: CRP above 5 mg/L in a person with HIV is treated as a supporting finding; an Evidence panel lists short paraphrased WHO / review statements with source links.
+- Radiologist feedback (agree / disagree) on the heat map, stored without the image.
+- Child mode (under 15): rule-based symptom and contact screen with a bilingual PDF; no model, no X-ray.
+- Outcome dashboard: visits, tested, confirmed, flagged-sensitivity (with a verification-bias note).
+
+## 3.0.0
+- New name: TBTech Lens (set another with the APP_NAME environment variable).
+- Every saved visit gets a report number (TBL-year-id-check letter) printed on the PDF; typing it in Records, or uploading the PDF again, finds the saved record.
+- Patient records: visits saved under a reference code (age, sex, symptoms, results; never names, phone or ID numbers, never the X-ray picture); trend against the last visit (improving / similar / worsening score), follow-up date, laboratory outcome entry, delete and CSV export, optional PIN (TBSCREEN_PIN).
+- Baby-lungs mascot that changes with the result, in the page and in the PDF; brighter theme, animated header and result motion.
+- PDF report in English, Urdu or both; cause and spread of TB, patient-specific points, SHAP chart in plain language, trend chart, follow-up.
+- Upload a lab or clinic report (PDF, photo, text): values are read, filled into the form and shown with the line they came from; nothing is stored.
+- More inputs as transparent rules (not model-trained): extra symptoms, HIV, diabetes, contact, smoking, BMI, ESR, WBC, Hb, Xpert, smear, culture, IGRA, skin test. They can raise the level, never lower it.
+- Clinical model retrained with sign constraints (symptoms, CRP, CAD cannot lower risk).
+## 1.0.0
+- Four model tiers (symptoms; +CRP; +CAD; +CRP+CAD), exact linear SHAP explanations, FastAPI backend, SQLite log, local validation, English/Urdu Streamlit app, X-ray module slot, `add_tier.py` retraining.
+- Break-it test round (see docs/BREAK_REPORT.md): strict yes/no parsing, input clipping, CAD-scale warning, model-file validation, API field/size limits, CSV formula neutralisation, age in years for batch files.
+
+## 1.1.0
+- New web page (brown/gold theme, animated 3D result dial, English/Urdu) with three modes: clinical, chest X-ray, both.
+- Result-specific impression, suggested tests and precautions; PDF report with SHAP chart, X-ray map and advice.
+- X-ray module: occlusion map, picture-quality check, gauge position. `train_xray.py`: activation sweep, ResNet-18, held-out sources/clusters.
+- Symptom-free people with only demographics are reported as Lower (no symptom, nothing to screen on).
+- Neutral wording: no country or training-data statements on screen. Streamlit UI retired.

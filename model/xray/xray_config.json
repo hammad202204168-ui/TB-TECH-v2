@@ -1,0 +1,10 @@
+{
+ "size": 224,
+ "channels": 1,
+ "mean": 0.5,
+ "std": 0.25,
+ "per_image_norm": true,
+ "logits": true,
+ "thr_low": 0.035465821623802185,
+ "thr_high": 0.384335458278656
+}
