@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np, pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tests")); os.environ.setdefault("TBSCREEN_DB", str(ROOT / "tests" / "_xe.db"))
+pytest.importorskip("torch", reason="needs torch + onnx"); pytest.importorskip("onnx")
 import xray_fixture as F
 from fastapi.testclient import TestClient
 from tbscreen import patients, settings, validation as V
