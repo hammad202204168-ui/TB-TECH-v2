@@ -4,7 +4,7 @@
 
 **TB screening with honest statistics.** Clinical and chest X-ray screening for tuberculosis in adults and children, a cited guidelines assistant, accounts, background jobs and a deployable stack. English and Urdu. Maintainer: Hammad Anwar, MolecuNova.
 
-![version](https://img.shields.io/badge/version-8.1.0-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
+![version](https://img.shields.io/badge/version-8.1.0-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![cite](https://img.shields.io/badge/cite-CITATION.cff-38A6E0) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
 
 ![Home](docs/screenshots/01_home.png)
 
@@ -78,6 +78,24 @@ Class comes from folder or file names (Tuberculosis / TB, Normal). The script tr
 
 ## Tests
 `pip install -r requirements-dev.txt && python -m pytest tests -q`
+
+## Cite this project
+GitHub shows a **Cite this repository** button (right-hand side of the repo page) from [`CITATION.cff`](CITATION.cff). Or copy:
+
+```bibtex
+@software{anwar_tbtech_2026,
+  author  = {Anwar, Hammad},
+  title   = {{TB TECH v2: TB screening, guideline assistant and follow-up tracking}},
+  year    = {2026},
+  version = {8.1.0},
+  url     = {https://github.com/hammad202204168-ui/TB-TECH-v2},
+  license = {MIT}
+}
+```
+
+APA: Anwar, H. (2026). *TB TECH v2: TB screening, guideline assistant and follow-up tracking* (Version 8.1.0) [Computer software]. MolecuNova. https://github.com/hammad202204168-ui/TB-TECH-v2
+
+Please also cite the training dataset (doi:10.17037/DATA.00005150).
 
 ## Data and licences
 See [DATA_LICENSES.md](DATA_LICENSES.md) and [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Code: MIT.
