@@ -4,7 +4,7 @@
 
 **TB screening with honest statistics.** Clinical and chest X-ray screening for tuberculosis in adults and children, a cited guidelines assistant, accounts, background jobs and a deployable stack. English and Urdu. Maintainer: Hammad Anwar, MolecuNova.
 
-![version](https://img.shields.io/badge/version-8.0.0-8b2fff) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-ff2fa6) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-ff8a2b)
+![version](https://img.shields.io/badge/version-8.1.0-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
 
 ![Home](docs/screenshots/01_home.png)
 

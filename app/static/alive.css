@@ -1,0 +1,25 @@
+/* alive layer: styles for the extra motion (alive.js) */
+.lungs.rigged *,.lungs.rigged{animation:none!important}
+.lungs.rigged .lg-spark path,.lungs.rigged .lg-L,.lungs.rigged .lg-R,.lungs.rigged .lg-blink,.lungs.rigged .lg-float{transform-box:fill-box}
+.lungs.rigged{cursor:pointer;overflow:visible}
+.swap{animation:none!important}
+.glowdot{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(246,196,79,.28),rgba(56,166,224,.08) 55%,transparent 70%);filter:blur(8px);opacity:0;transition:opacity .4s}
+.glowdot.on{opacity:1}
+.ticker{width:min(1320px,calc(100% - 24px));margin:16px auto 0;overflow:hidden;border:1px solid var(--line);border-radius:60px;background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--sh);direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker .track{display:flex;width:max-content;padding:11px 0;will-change:transform}
+.ticker span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font-weight:650;font-size:.9rem;color:var(--ink);white-space:nowrap}
+.ticker span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 3px rgba(246,196,79,.3)}
+.ticker span:nth-child(3n)::before{background:var(--sky);box-shadow:0 0 0 3px rgba(56,166,224,.28)}
+.ticker span:nth-child(3n+1)::before{background:var(--black)}
+.cross{position:absolute;z-index:0;font-weight:800;color:rgba(255,255,255,.5);pointer-events:none;line-height:1;user-select:none}
+.cross.g{color:rgba(246,196,79,.7)}.cross.s{color:rgba(130,205,245,.75)}
+main .card>h2{display:inline-block;padding-bottom:5px;background:linear-gradient(90deg,var(--gold),var(--sky)) no-repeat 0 100%/var(--u,100%) 3px}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.pop{will-change:transform}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.shine.go::after{animation:shn 1.1s ease}
+@keyframes shn{to{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.glowdot,.cross{display:none}}
+#heromas svg.lungs{width:clamp(220px,26vw,360px)!important;height:auto!important;filter:drop-shadow(0 18px 30px rgba(20,17,13,.35))}
+body:not([data-view=new]) .ticker{display:none}

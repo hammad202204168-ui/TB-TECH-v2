@@ -48,7 +48,7 @@
       for (var i = 0; i < P.length; i++) {
         var p = P[i]; if (run) { p.x += p.vx; p.y += p.vy; p.a += p.va; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20; if (mouse) { var dx = p.x - mouse.x, dy = p.y - mouse.y, d = dx * dx + dy * dy; if (d < 14000) { p.x += dx / 60; p.y += dy / 60 } } }
         for (var j = i + 1; j < P.length; j++) { var q = P[j], ax = p.x - q.x, ay = p.y - q.y, dd = ax * ax + ay * ay; if (dd < 9000) { x.strokeStyle = "rgba(255,255,255," + (.22 * (1 - dd / 9000)) + ")"; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() } }
-        x.fillStyle = "rgba(255,255,255," + p.o + ")";
+        x.fillStyle = "rgba(255,"+(p.rod?232:255)+","+(p.rod?170:255)+"," + p.o + ")";
         if (p.rod) { x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.beginPath(); x.roundRect ? x.roundRect(-p.r * 2.2, -p.r * .8, p.r * 4.4, p.r * 1.6, p.r * .8) : x.rect(-p.r * 2.2, -p.r * .8, p.r * 4.4, p.r * 1.6); x.fill(); x.restore() }
         else { x.beginPath(); x.arc(p.x, p.y, p.r * .55, 0, 6.28); x.fill() }
       }
