@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.1.0 - gold edition
+- **Palette:** bright caramel brown, gold, black, white and sky blue replace the violet/pink/orange look (`effector.css`, last block). Black text on gold buttons and the active tab, black-to-caramel-to-gold hero, new app icon and `theme-color`. Risk colours (green / amber / red) and the mascot's per-level colours keep their meaning.
+- **More motion (`alive.js`, `alive.css`):** the lungs mascot is rigged on every screen (breathing lobes with GSAP, floating, lub-dub heartbeat, random blinking, pupils that follow the pointer, sparkles twinkling with anime.js, squish on click); facts ticker; floating crosses; cursor glow; magnetic buttons; tilting stat cards; headings that draw their underline on scroll; staggered entrance of cards when a tab or the result page opens; ripple and spring on checkboxes; button shine. Everything is skipped under `prefers-reduced-motion`.
+
 ## 8.0.0 - platform release
 - **Assistant (new tab).** Retrieval-augmented answers about TB from 34 open-licence documents (971 passages), with a source and licence under every answer. Claude (tool-use agent: `search_guidelines`, `screen_patient`, `model_facts`) when `ANTHROPIC_API_KEY` is set; quotes from the sources when it is not. Phone numbers, e-mail addresses, CNIC numbers and links are removed before anything leaves the server (names are not detected: the page warns not to type them). Retrieval: BM25 + bge-small embeddings, fused with RRF, in Qdrant (embedded, or a server via `QDRANT_URL`). Measured on 30 questions: hybrid hit@5 = 1.00, MRR 0.94 (`docs/RAG_EVAL.md`).
 - **MCP server** (`python -m tbscreen.mcp_server`, stdio or `--http`) exposing the same three tools and the source documents, for Claude Desktop and other MCP clients.

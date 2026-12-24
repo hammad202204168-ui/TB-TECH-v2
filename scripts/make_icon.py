@@ -1,5 +1,5 @@
 """Draws the TB TECH app icon (assets/tbtech.ico for Windows, assets/tbtech.png for the browser / shortcuts).  python scripts/make_icon.py
-Original artwork: a violet-to-pink rounded square, a white lung pair and an orange heartbeat line."""
+Original artwork: a caramel-to-gold rounded square, a white lung pair and a black heartbeat line."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 S = 1024
@@ -15,7 +15,7 @@ def gradient(size, top, bottom):
 
 
 def build():
-    bg = gradient(S, (139, 47, 255), (255, 47, 166)).convert("RGBA")
+    bg = gradient(S, (200, 131, 44), (246, 196, 79)).convert("RGBA")
     mask = Image.new("L", (S, S), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, S - 1, S - 1), radius=230, fill=255)
     icon = Image.new("RGBA", (S, S), (0, 0, 0, 0)); icon.paste(bg, (0, 0), mask)
     d = ImageDraw.Draw(icon)
@@ -27,11 +27,11 @@ def build():
     ld.line((512, 500, 360, 590), fill=w, width=44); ld.line((512, 500, 664, 590), fill=w, width=44)  # bronchi
     ld.rounded_rectangle((196, 300, 480, 790), radius=150, fill=w)                                 # left lung
     ld.rounded_rectangle((544, 300, 828, 790), radius=150, fill=w)                                 # right lung
-    sh = lung.filter(ImageFilter.GaussianBlur(14)); shadow = Image.new("RGBA", (S, S), (60, 10, 120, 0)); shadow.putalpha(sh.split()[3].point(lambda a: int(a * .35)))
+    sh = lung.filter(ImageFilter.GaussianBlur(14)); shadow = Image.new("RGBA", (S, S), (90, 55, 12, 0)); shadow.putalpha(sh.split()[3].point(lambda a: int(a * .35)))
     icon.alpha_composite(shadow, (0, 14)); icon.alpha_composite(lung)
     pts = [(120, 600), (330, 600), (385, 520), (440, 700), (505, 430), (570, 640), (620, 600), (904, 600)]   # heartbeat across the lungs
-    ImageDraw.Draw(icon).line(pts, fill=(255, 138, 43, 255), width=46, joint="curve")
-    for p in (pts[0], pts[-1]): ImageDraw.Draw(icon).ellipse((p[0] - 23, p[1] - 23, p[0] + 23, p[1] + 23), fill=(255, 138, 43, 255))
+    ImageDraw.Draw(icon).line(pts, fill=(20, 17, 13, 255), width=46, joint="curve")
+    for p in (pts[0], pts[-1]): ImageDraw.Draw(icon).ellipse((p[0] - 23, p[1] - 23, p[0] + 23, p[1] + 23), fill=(20, 17, 13, 255))
     return icon
 
 
