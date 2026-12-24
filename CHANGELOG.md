@@ -1,5 +1,22 @@
 # Changelog
 
+## 8.0.0 - platform release
+- **Assistant (new tab).** Retrieval-augmented answers about TB from 34 open-licence documents (971 passages), with a source and licence under every answer. Claude (tool-use agent: `search_guidelines`, `screen_patient`, `model_facts`) when `ANTHROPIC_API_KEY` is set; quotes from the sources when it is not. Phone numbers, e-mail addresses, CNIC numbers and links are removed before anything leaves the server (names are not detected: the page warns not to type them). Retrieval: BM25 + bge-small embeddings, fused with RRF, in Qdrant (embedded, or a server via `QDRANT_URL`). Measured on 30 questions: hybrid hit@5 = 1.00, MRR 0.94 (`docs/RAG_EVAL.md`).
+- **MCP server** (`python -m tbscreen.mcp_server`, stdio or `--http`) exposing the same three tools and the source documents, for Claude Desktop and other MCP clients.
+- **Accounts.** Username + password (scrypt), JWT access tokens (15 min) with rotating refresh tokens and reuse detection, roles admin / staff / viewer, lock-out after 5 failures. The old PINs still work.
+- **Redis** (optional, `REDIS_URL`): shared cache, token-bucket rate limit (Lua, atomic), job queue with retry, back-off, dead-letter and a reaper. Without Redis everything falls back to per-process memory and the SQLite job table.
+- **Background jobs:** bulk screening of a CSV, knowledge-base sync and document upload; run by the API process or a separate `python -m tbscreen.worker`.
+- **Monitoring:** Prometheus alerts, a Grafana dashboard, `redis_up`, knowledge-base and queue gauges.
+- **Deployment:** Dockerfile fixed (OCR tools, non-root, health check, bundled embedding model), full `docker-compose.yml` (nginx load balancer, API replicas, worker, Redis, Qdrant, Prometheus, Grafana), Kubernetes manifests (HPA, PDB, network policy, ingress), CI that runs the tests with a real Redis, lints, validates manifests, builds and pushes the image.
+- **Theme and design:** caramel brown, white and sky blue (`theme.css`); a hairline design layer (`design.css`): 1px borders with a lit top edge, cursor-spotlight cards, dotted-grid header, gradient headline, pill tab control, stat strip (real numbers from the model card), dark mode. Risk colours keep their meaning.
+- **Motion (`motion.js`, libraries bundled in `app/static/vendor/`):** Lenis smooth scroll, GSAP opening timeline and scroll reveals, Motion springs (tab pill, buttons), anime.js (self-drawing ECG line, count-up), AutoAnimate (chat, records, pills). All off under reduced-motion; content is never left hidden if a library fails.
+- **Windows:** `TB-TECH.bat` + `Create-Desktop-Shortcut.ps1` + `assets/tbtech.ico`: double-click, the app starts and opens in the browser. (Written for Windows; see `docs/RUN.md` for what was and was not tested.)
+- **Found and fixed while testing (never released):** the signing key was first stored in the `settings` table, which `GET /api/settings` returns to every signed-in user. It now lives in `internal_kv` (migration 5, which also moves any such row), `settings.get()` returns only the two threshold keys, and a regression test covers it.
+- **Fix:** `tbscreen/obs.py` used a Python 3.12-only f-string and failed to import on 3.10 / 3.11.
+- **Removed:** the unused `.streamlit/` folder; `scipy`, `requests`, `pypdf`, `openpyxl`, `pytest`, `httpx` moved out of the runtime requirements.
+- **Feature audit** (`docs/FEATURE_AUDIT.md`): leave-one-input-out on unseen-country data. The model itself is unchanged.
+- `scripts/build_sft_data.py` and `scripts/finetune_lora.py`: optional LoRA fine-tune of a small open model on the citation format (trainer not run here; Claude itself is not fine-tuned).
+
 ## 7.0.0 - TB TECH v2
 - **Public link:** `SHARE=1 bash run_all.sh` (Cloudflare quick tunnel, PINs required) and `docs/PUBLIC.md`.
 - **Brighter palette** for every section.

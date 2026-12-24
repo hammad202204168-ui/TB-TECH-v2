@@ -1,6 +1,7 @@
 """Platform endpoints: health, readiness, metrics, analytics, system status, backups, export, webhook. Admin routes need the admin PIN; analytics needs staff or admin."""
-import os, shutil
-from fastapi import APIRouter, Depends, HTTPException, Query, Body
+import hmac, os, shutil
+from typing import Optional
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Body
 from fastapi.responses import PlainTextResponse, Response, FileResponse, JSONResponse
 from tbscreen import db, store, backup, export, jobs, obs, analytics, engine as E, __version__
 from tbscreen.modules import xray
@@ -35,13 +36,30 @@ def ready():
     return JSONResponse(dict(status="ready" if ok else "not_ready", version=__version__, **checks), status_code=200 if ok else 503)
 
 
-@router.get("/api/metrics", dependencies=[Depends(admin_ok)])
+def metrics_ok(x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
+    """Admin (PIN or token) or the scraper token TBSCREEN_METRICS_TOKEN (Prometheus: authorization.credentials)."""
+    tok = os.environ.get("TBSCREEN_METRICS_TOKEN", "")
+    if tok and authorization and hmac.compare_digest(authorization.encode(), ("Bearer " + tok).encode()): return
+    admin_ok(x_pin, authorization)
+
+
+@router.get("/api/metrics", dependencies=[Depends(metrics_ok)])
 def metrics():
-    j = jobs.stats(); return PlainTextResponse(obs.render({"jobs_pending": j["pending"], "jobs_failed": j["failed"], "db_schema_version": db.version() or 0}), media_type="text/plain; version=0.0.4")
+    from tbscreen import queueing, kv
+    from tbscreen.ai import kb as kbm
+    j = queueing.stats(); k = kbm.get().stats()
+    return PlainTextResponse(obs.render({"jobs_pending": j.get("pending", 0), "jobs_failed": j.get("failed", j.get("dead", 0)), "jobs_running": j.get("running", 0), "db_schema_version": db.version() or 0,
+                                         "redis_up": int(kv.backend() == "redis"), "kb_passages": k["passages"], "kb_vectors": k.get("vectors") or 0}), media_type="text/plain; version=0.0.4")
 
 
 @router.get("/api/analytics", dependencies=[Depends(pin_ok)])
 def analytics_(days: int = Query(30, ge=1, le=365)): return analytics.summary(days)
+
+
+def _infra():
+    from tbscreen import queueing, kv
+    from tbscreen.ai import kb as kbm, llm
+    return dict(cache=kv.status(), queue=queueing.stats(), knowledge_base=kbm.get().stats(), llm="claude" if llm.available() else "none")
 
 
 @router.get("/api/admin/system", dependencies=[Depends(admin_ok)])
@@ -49,7 +67,7 @@ def system():
     f = store.DB; wal = f.with_name(f.name + "-wal")
     return dict(version=__version__, schema=db.version(), db_bytes=f.stat().st_size if f.exists() else 0, wal_bytes=wal.stat().st_size if wal.exists() else 0, counts=_counts(), jobs=jobs.stats(), disk=_disk(),
                 backups=backup.listing()[:5], backup_hours_ago=backup.age_hours(), webhook=bool(jobs.webhook_url()), webhook_signed=bool(os.environ.get("TBSCREEN_WEBHOOK_SECRET")),
-                roles=dict(admin_pin=bool(os.environ.get("TBSCREEN_PIN")), staff_pin=bool(os.environ.get("TBSCREEN_STAFF_PIN"))), rate_per_min=os.environ.get("TBSCREEN_RATE", "600"), xray_module=xray.available(), uptime_s=int(__import__("time").time() - obs.START))
+                roles=dict(admin_pin=bool(os.environ.get("TBSCREEN_PIN")), staff_pin=bool(os.environ.get("TBSCREEN_STAFF_PIN")), users=len(__import__("tbscreen.auth", fromlist=["x"]).list_users())), infrastructure=_infra(), rate_per_min=os.environ.get("TBSCREEN_RATE", "600"), xray_module=xray.available(), uptime_s=int(__import__("time").time() - obs.START))
 
 
 @router.post("/api/admin/backup", dependencies=[Depends(admin_ok)])

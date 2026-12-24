@@ -1,22 +1,26 @@
+# --- runtime (what `pip install -r requirements.txt` needs to run the app) ---
 pandas>=2.0
 numpy>=1.26
-scipy>=1.11
 scikit-learn>=1.4
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+onnxruntime>=1.17
+matplotlib>=3.7
 reportlab>=4.0
 svglib>=1.5
 arabic-reshaper>=3.0
 python-bidi>=0.4.2
 pdfplumber>=0.10
 pytesseract>=0.3.10
-pypdf>=4.0
-fastapi>=0.110
-uvicorn>=0.29
-python-multipart>=0.0.9
-requests>=2.31
-pillow>=10.0
-onnxruntime>=1.17
-matplotlib>=3.7
-pytest>=8.0
-httpx>=0.27
-openpyxl>=3.1
 segno>=1.6
+# --- accounts and tokens ---
+PyJWT>=2.8
+# --- shared cache, rate limit and job queue (used only when REDIS_URL is set) ---
+redis>=5.0
+# --- assistant: Claude API, embeddings (ONNX, no PyTorch), vector database, MCP server ---
+anthropic>=0.40
+fastembed>=0.4
+qdrant-client>=1.9
+mcp>=1.2

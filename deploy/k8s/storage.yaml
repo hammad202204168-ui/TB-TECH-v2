@@ -1,0 +1,22 @@
+# SQLite needs a filesystem that supports locks and is shared by every API pod and the worker: ReadWriteMany (NFS, EFS, CephFS, Azure Files).
+# On a block-storage (ReadWriteOnce) cluster keep api replicas=1 and run the worker in the same node, or move to Postgres (see docs/DEPLOYMENT.md).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: tbtech-data, namespace: tbtech}
+spec:
+  accessModes: [ReadWriteMany]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: redis-data, namespace: tbtech}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: qdrant-data, namespace: tbtech}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}

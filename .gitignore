@@ -13,3 +13,14 @@ xray_eval/
 x-ray/*/
 .DS_Store
 .tools/
+data/kb/
+data/sft/
+data/lora-*/
+data/launcher.log
+tests/_*.db
+tests/_*.db-*
+.sandbox-ca.crt
+.env
+dist/
+build/
+*.spec

@@ -16,12 +16,17 @@ Maintainer: Hammad Anwar, MolecuNova.
 
 Every result comes with **suggested tests and precautions that depend on that patient's result** (level, symptoms, TB history, X-ray finding and picture quality), and a **PDF report** with the SHAP chart and the X-ray map.
 
+## New in 8.0
+**Assistant** tab (RAG over 34 open-licence TB documents, citations, Claude tool-use agent, MCP server) · accounts with roles and refresh tokens · optional Redis (cache, shared rate limit, job queue) · background jobs and worker · Prometheus + Grafana · Docker Compose, Kubernetes and CI · caramel / white / sky-blue theme · Windows double-click launcher. See [CHANGELOG](CHANGELOG.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/ASSISTANT.md](docs/ASSISTANT.md).
+
 ## Run
+**Windows:** double-click `TB-TECH.bat`.  **Everyone else:**
 ```bash
 pip install -r requirements.txt
 python -m uvicorn app.main:app --port 8000        # open http://localhost:8000   (or ./run.sh, or docker compose up --build)
 ```
-Use `app.main:app` (not `app:app`). Interactive API docs: `/docs`. Set `TBSCREEN_API_KEY` to require an `X-API-Key` header on the API.
+Use `app.main:app` (not `app:app`). Interactive API docs: `/docs`. For a server others can reach, set `TBSCREEN_ADMIN_USER` + `TBSCREEN_ADMIN_PASSWORD` first (see docs/DEPLOYMENT.md).
+Full stack: `cp .env.example .env && docker compose up --build -d`.
 
 ## Add your X-ray model (train on your own computer)
 ```bash

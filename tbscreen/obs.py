@@ -41,7 +41,8 @@ def render(extra=None):
             for i, ub in enumerate(BUCKETS): out.append(f'tbtech_http_request_seconds_bucket{{method="{m}",route="{r}",le="{ub}"}} {b[i]}')
             out += [f'tbtech_http_request_seconds_bucket{{method="{m}",route="{r}",le="+Inf"}} {b[-1]}', f'tbtech_http_request_seconds_sum{{method="{m}",route="{r}"}} {tot:.6f}', f'tbtech_http_request_seconds_count{{method="{m}",route="{r}"}} {n}']
         for (name, labels), n in sorted(_count.items()):
-            out.append(f'tbtech_{name}_total{{{",".join(f"{k}=\"{v}\"" for k, v in labels)}}} {n}')
+            lab = ",".join('%s="%s"' % (k, v) for k, v in labels)
+            out.append("tbtech_%s_total{%s} %d" % (name, lab, n))
     out += ["# TYPE tbtech_uptime_seconds gauge", f"tbtech_uptime_seconds {time.time() - START:.0f}"]
     for k, v in (extra or {}).items(): out += [f"# TYPE tbtech_{k} gauge", f"tbtech_{k} {v}"]
     return "\n".join(out) + "\n"

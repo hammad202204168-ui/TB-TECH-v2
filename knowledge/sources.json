@@ -1,0 +1,157 @@
+{
+  "_note": "Every entry is downloaded by scripts/fetch_knowledge.py. europepmc = open-access papers under a CC BY licence (commercial use allowed with attribution). cdc = US government pages (public domain). who = WHO documents under CC BY-NC-SA 3.0 IGO (non-commercial only): they are NOT committed to the repository and are downloaded only with --who.",
+  "europepmc": [
+    {
+      "id": "PMC13714600",
+      "topic": "AI chest X-ray: subgroup performance and threshold calibration"
+    },
+    {
+      "id": "PMC12904126",
+      "topic": "Local development of CAD for TB"
+    },
+    {
+      "id": "PMC13114820",
+      "topic": "AI for TB screening: evidence to policy"
+    },
+    {
+      "id": "PMC13020908",
+      "topic": "AI-assisted chest X-ray case finding in LMIC"
+    },
+    {
+      "id": "PMC6802077",
+      "topic": "AI reading chest radiographs for TB: multi-site evaluation"
+    },
+    {
+      "id": "PMC12699962",
+      "topic": "Global status of systematic TB screening policies"
+    },
+    {
+      "id": "PMC13318374",
+      "topic": "Chest radiograph screening public-private partnership"
+    },
+    {
+      "id": "PMC13785893",
+      "topic": "Sputum pooling and automated chest X-ray algorithms"
+    },
+    {
+      "id": "PMC12872367",
+      "topic": "CRP for TB screening in children"
+    },
+    {
+      "id": "PMC11586587",
+      "topic": "Prediction model for community TB screening"
+    },
+    {
+      "id": "PMC12574901",
+      "topic": "Active case finding for TB in India"
+    },
+    {
+      "id": "PMC13727701",
+      "topic": "Asymptomatic TB in a national prevalence survey"
+    },
+    {
+      "id": "PMC11963461",
+      "topic": "Sex differences in TB screening in people with HIV"
+    },
+    {
+      "id": "PMC13723798",
+      "topic": "TB preventive treatment cascade among household contacts"
+    },
+    {
+      "id": "PMC13525531",
+      "topic": "TB preventive treatment in Pakistan"
+    },
+    {
+      "id": "PMC13674191",
+      "topic": "Safety of TB preventive treatment under 5 years"
+    },
+    {
+      "id": "PMC13819314",
+      "topic": "Child household contacts: screening and preventive therapy"
+    },
+    {
+      "id": "PMC13774736",
+      "topic": "Personalised risk predictions and preventive treatment"
+    },
+    {
+      "id": "PMC13502497",
+      "topic": "Treatment outcomes after mobile chest X-ray case finding (Pakistan)"
+    },
+    {
+      "id": "PMC13748932",
+      "topic": "Integrating diabetes care into TB services in Pakistan"
+    },
+    {
+      "id": "PMC13880929",
+      "topic": "Diabetes among people with TB"
+    },
+    {
+      "id": "PMC13630226",
+      "topic": "Rapid diagnosis of TB in children by induced sputum"
+    },
+    {
+      "id": "PMC13724530",
+      "topic": "Advances in childhood TB diagnosis and treatment"
+    },
+    {
+      "id": "PMC12854055",
+      "topic": "Recent advances in TB treatment"
+    },
+    {
+      "id": "PMC8176349",
+      "topic": "WHO recommendations on drug-resistant TB treatment 2020 update"
+    },
+    {
+      "id": "PMC9538507",
+      "topic": "Drug-resistant TB: transmission, diagnosis, management"
+    },
+    {
+      "id": "PMC7616323",
+      "topic": "Classification of early TB states"
+    },
+    {
+      "id": "PMC13337634",
+      "topic": "AI cough sounds for TB detection"
+    }
+  ],
+  "cdc": [
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-overview/tuberculosis-disease.html",
+      "topic": "Clinical overview of TB disease"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-overview/latent-tuberculosis-infection.html",
+      "topic": "Clinical overview of latent TB infection"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-overview/drug-resistant-tuberculosis-disease.html",
+      "topic": "Clinical overview of drug-resistant TB"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html",
+      "topic": "Treatment of TB disease"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html",
+      "topic": "Treatment of latent TB infection"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/treatment/drug-resistant-tuberculosis-disease.html",
+      "topic": "Treatment of drug-resistant TB"
+    }
+  ],
+  "who": [
+    {
+      "id": "who-screening-2021",
+      "url": "https://iris.who.int/bitstream/handle/10665/340255/9789240022676-eng.pdf",
+      "topic": "WHO consolidated guidelines on TB, Module 2: screening (2021)",
+      "licence": "CC BY-NC-SA 3.0 IGO"
+    },
+    {
+      "id": "who-diagnosis-2025",
+      "url": "https://iris.who.int/bitstream/handle/10665/380275/9789240107243-eng.pdf",
+      "topic": "WHO consolidated guidelines on TB, Module 3: diagnosis (2025)",
+      "licence": "CC BY-NC-SA 3.0 IGO"
+    }
+  ]
+}

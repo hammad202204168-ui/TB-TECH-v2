@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tbtech
+  namespace: tbtech
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 20m
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/limit-rps: "30"
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [tb.example.org], secretName: tbtech-tls}]
+  rules:
+    - host: tb.example.org
+      http:
+        paths: [{path: /, pathType: Prefix, backend: {service: {name: api, port: {name: http}}}}]

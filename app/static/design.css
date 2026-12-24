@@ -1,0 +1,94 @@
+/* TB TECH 8 - "hairline" design layer. Loaded after theme.css.
+   Ideas: 1px hairline borders with a lit top edge, soft cards that catch a cursor spotlight, a dotted-grid header, gradient-ink headline,
+   a pill segmented control for the tabs. Colours stay caramel / white / sky blue; risk colours are untouched. */
+:root{--hair:rgba(122,74,30,.15);--hair-2:rgba(122,74,30,.26);--lit:rgba(255,255,255,.95);--glow:56,166,224;--ease:cubic-bezier(.22,1,.36,1)}
+html[data-theme=dark]{--hair:rgba(246,231,211,.13);--hair-2:rgba(246,231,211,.24);--lit:rgba(255,255,255,.06)}
+html{scrollbar-width:thin;scrollbar-color:var(--caramel-l) transparent}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}[data-lenis-prevent]{overscroll-behavior:contain}
+::selection{background:var(--sky-l);color:var(--caramel-d)}
+body{letter-spacing:-.003em}
+
+/* header */
+header.hero{isolation:isolate}
+header.hero::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(122,74,30,.22) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(60% 90% at 24% 38%,#000,transparent 75%);mask-image:radial-gradient(60% 90% at 24% 38%,#000,transparent 75%);pointer-events:none}
+header.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;background:linear-gradient(100deg,var(--caramel-d) 8%,var(--caramel) 48%,var(--sky-d) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;width:fit-content;max-width:100%}
+header.hero h1 .w1{display:inline-block;will-change:transform}
+body.ur header.hero h1{letter-spacing:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--caramel-d);background:rgba(255,255,255,.7);border:1px solid var(--hair-2);border-radius:99px;padding:5px 12px 5px 8px;margin:0 0 14px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 var(--lit)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 3px rgba(var(--glow),.22)}
+body.ur .eyebrow{letter-spacing:0;text-transform:none}
+header.hero .pills span{font-weight:500;backdrop-filter:blur(6px);border-color:var(--hair-2);box-shadow:inset 0 1px 0 var(--lit)}
+header.hero .lang{border:1px solid var(--hair-2);background:rgba(255,255,255,.6);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 var(--lit)}
+header.hero .lang button,header.hero .lang button.on{border:0}
+header.hero .ecg path{stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+
+/* stat strip (numbers are the real ones from the model card / data) */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:-46px auto 22px;position:relative;z-index:3;border:1px solid var(--hair);border-radius:18px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 var(--lit),0 18px 40px -22px rgba(122,74,30,.35);overflow:hidden}
+html[data-theme=dark] .stats{background:rgba(42,31,22,.8)}
+.stats div{padding:16px 20px;border-inline-end:1px solid var(--hair)}.stats div:last-child{border-inline-end:0}
+.stats b{display:block;font:700 clamp(1.4rem,3vw,2rem)/1.1 var(--serif);color:var(--caramel-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:.82rem;color:var(--mut);margin-top:2px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-inline-end:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--hair)}}
+
+/* tabs: pill segmented control */
+.tabs{position:relative;display:inline-flex;gap:2px;padding:4px;border:1px solid var(--hair);border-radius:14px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 var(--lit);max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+html[data-theme=dark] .tabs{background:rgba(42,31,22,.7)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;border:0!important;border-radius:10px;padding:8px 16px;margin:0;white-space:nowrap;font-weight:600;font-size:.94rem;background:transparent}
+.tabs button[aria-selected=true]{color:var(--caramel-d);border:0}
+.tabs .ind{display:none!important}
+.tabs .pillbg{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:10px;background:#fff;border:1px solid var(--hair-2);box-shadow:0 1px 2px rgba(122,74,30,.12),0 6px 14px -6px rgba(122,74,30,.25),inset 0 1px 0 var(--lit);pointer-events:none}
+html[data-theme=dark] .tabs .pillbg{background:#3a2c20}
+
+/* cards: hairline, lit top edge, cursor spotlight, gradient hairline on hover */
+.card,.insc,.kpi{position:relative;border:1px solid var(--hair);border-radius:18px;background:var(--card);box-shadow:inset 0 1px 0 var(--lit),0 1px 2px rgba(122,74,30,.05),0 18px 36px -24px rgba(122,74,30,.28);transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(var(--glow),.10),transparent 62%);opacity:0;transition:opacity .35s}
+.card:hover::before{opacity:1}
+.card:hover{border-color:var(--hair-2)}
+.card h2{letter-spacing:-.02em}
+.rv{opacity:1!important;transform:none!important}                     /* reveals are handled by GSAP ScrollTrigger now */
+
+/* buttons and fields */
+.btn{border:1px solid var(--hair-2);background:linear-gradient(180deg,#fff,var(--cream));color:var(--caramel-d);border-radius:11px;box-shadow:inset 0 1px 0 var(--lit),0 1px 2px rgba(122,74,30,.1);will-change:transform}
+.btn:hover{background:linear-gradient(180deg,#fff,var(--sand))}
+.btn.main,button.main,#go,#aigo,#lgo{background:linear-gradient(180deg,#BD7C3A,var(--caramel) 60%,#96591F);border:1px solid #84501C;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(168,103,42,.7)}
+.btn.main:hover,button.main:hover,#go:hover,#aigo:hover{background:linear-gradient(180deg,#C7863F,#B0702F 60%,#8E5420)}
+input,select,textarea{border:1px solid var(--hair-2)!important;border-radius:11px!important;background:var(--card);transition:border-color .2s,box-shadow .2s}
+.modes{border:1px solid var(--hair);border-radius:13px;background:rgba(255,255,255,.7);padding:3px;gap:2px}
+.modes button{border:0!important;border-radius:10px}
+.note{border:1px solid rgba(var(--glow),.35);border-radius:13px;background:linear-gradient(180deg,#F4FAFE,var(--sky-t))}
+html[data-theme=dark] .note{background:#1F3340}
+#totop{border:1px solid var(--hair-2);background:#fff;color:var(--caramel-d);box-shadow:inset 0 1px 0 var(--lit),0 8px 20px -8px rgba(122,74,30,.4)}
+#who{border:1px solid var(--hair-2);backdrop-filter:blur(10px);background:rgba(255,255,255,.85)}
+.ai-msg.a{background:linear-gradient(180deg,#F7FBFE,var(--sky-t))}
+.ai-cite details{border-color:var(--hair)}
+.hold{will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#heromas{translate:0 var(--fy,0px)}
+
+/* tabs never wrap: they scroll sideways on narrow screens */
+.tabs{flex-wrap:nowrap}.tabs>*{flex:0 0 auto}
+@media(max-width:720px){.tabs{display:flex;width:100%}header.hero{padding-bottom:70px}.stats{margin-top:-34px}}
+
+/* dark theme: the header and numbers must follow it too */
+html[data-theme=dark] header.hero,html[data-theme=dark] header.hero[class]{background:radial-gradient(760px 300px at 86% 20%,rgba(56,166,224,.25) 0,transparent 70%),radial-gradient(640px 280px at 6% 0,rgba(168,103,42,.35) 0,transparent 70%),linear-gradient(180deg,#2A1F16,#1E1610);border-bottom-color:var(--hair)}
+html[data-theme=dark] header.hero::before{background-image:radial-gradient(rgba(246,231,211,.2) 1px,transparent 1.4px)}
+html[data-theme=dark] header.hero .brandmini,html[data-theme=dark] header.hero .heroin p,html[data-theme=dark] header.hero p{color:var(--ink)}
+html[data-theme=dark] header.hero h1{background:linear-gradient(100deg,#F1D3AD 8%,#E2B27C 48%,#6CC3F0 100%);-webkit-background-clip:text;background-clip:text}
+html[data-theme=dark] header.hero .brandmini span{color:var(--caramel-l)}
+html[data-theme=dark] .eyebrow,html[data-theme=dark] header.hero .pills span,html[data-theme=dark] .pills span,html[data-theme=dark] header.hero .lang{background:rgba(42,31,22,.7);color:var(--caramel-l);border-color:var(--hair-2)}
+html[data-theme=dark] header.hero .lang button{background:transparent;color:var(--ink);border:0}
+html[data-theme=dark] header.hero .lang button.on{background:var(--caramel);color:#fff}
+html[data-theme=dark] .stats b{color:var(--caramel-l)}
+html[data-theme=dark] .card,html[data-theme=dark] .insc,html[data-theme=dark] .kpi{box-shadow:inset 0 1px 0 var(--lit),0 18px 36px -24px rgba(0,0,0,.6)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#1E1610;color:var(--ink)}
+html[data-theme=dark] .btn{background:linear-gradient(180deg,#3a2c20,#2A1F16);color:var(--caramel-l)}
+html[data-theme=dark] .modes{background:rgba(42,31,22,.7)}
+html[data-theme=dark] .tabs button[aria-selected=true]{color:var(--acc-d)}
+html[data-theme=dark] .ai-msg.a{background:#1F3340;border-color:#2c4a5c}
+html[data-theme=dark] .ai-cite details,html[data-theme=dark] #loginbox form,html[data-theme=dark] #who{background:#2A1F16}
+html[data-theme=dark] .orb{opacity:.16!important}
+html[data-theme=dark] .modes button{background:transparent;color:var(--ink)}
+html[data-theme=dark] .modes button[aria-selected=true]{background:var(--acc);color:#14213D}

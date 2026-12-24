@@ -7,8 +7,11 @@ def _c():
     c = store._c(); c.execute("CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)"); return c
 
 
+PUBLIC = ("clin_thr", "xray_thr")           # /api/settings returns this table to every signed-in role: only site thresholds belong in it (secrets live in internal_kv)
+
+
 def get():
-    with _c() as c: return {r["key"]: json.loads(r["value"]) for r in c.execute("SELECT * FROM settings")}
+    with _c() as c: return {r["key"]: json.loads(r["value"]) for r in c.execute("SELECT * FROM settings") if r["key"] in PUBLIC}
 
 
 def set_thresholds(clin=None, xray=None):

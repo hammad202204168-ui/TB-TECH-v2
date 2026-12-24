@@ -1,5 +1,9 @@
 # How to run TB TECH v2
 
+## Windows: double-click
+Install Python 3.10+, then double-click `TB-TECH.bat` (details in `docs/DEPLOYMENT.md`, section A). `launcher.py` also works on Linux and macOS: `python launcher.py`.
+*Tested:* the launcher itself on Linux (start, health wait, already-running detection, clean stop). *Not tested:* the `.bat`, the PowerShell shortcut script and `build_exe.bat` on a real Windows machine. If one fails, `python launcher.py` in a terminal shows the same steps with the error.
+
 ## Everything in one command (Ubuntu / WSL)
 ```bash
 cd TB-TECH-v2

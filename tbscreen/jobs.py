@@ -6,6 +6,12 @@ from . import db, store, backup, analytics, obs
 MAX_ATTEMPTS = 6; _stop = threading.Event(); _thread = None; HANDLERS = {}
 
 
+def handler(kind):
+    """The function for a job kind. The knowledge-base and bulk-screening handlers register themselves when kb_jobs is imported, which happens here on first need (API, worker or tests alike)."""
+    if kind not in HANDLERS: from . import kb_jobs  # noqa: F401
+    return HANDLERS[kind]
+
+
 def now(): return dt.datetime.now().isoformat(timespec="seconds")
 
 
@@ -30,8 +36,8 @@ def run_pending(limit=20):
         if not j: break
         n += 1; c = db.conn()
         try:
-            HANDLERS[j["kind"]](json.loads(j["payload"]))
-            with c: c.execute("UPDATE jobs SET status='done', last_error=NULL WHERE id=?", (j["id"],))
+            res = handler(j["kind"])(json.loads(j["payload"]))
+            with c: c.execute("UPDATE jobs SET status='done', last_error=NULL, result=? WHERE id=?", (json.dumps(res, default=str)[:20000] if res is not None else None, j["id"]))
             obs.count("jobs", kind=j["kind"], result="done")
         except Exception as e:
             final = j["attempts"] >= MAX_ATTEMPTS
@@ -112,8 +118,12 @@ def _every_hours():
 
 def _loop():
     last_sched = 0.0
-    while not _stop.wait(2.0):
+    from . import queueing, kv
+    while not _stop.wait(2.0 if kv.redis() is None else 0.0):
         try:
+            if kv.redis() is not None and os.environ.get("TBSCREEN_WORKER") != "external":
+                while queueing.run_once(0): pass                           # Redis jobs; with TBSCREEN_WORKER=external dedicated workers do this instead
+                _stop.wait(0.5)
             run_pending()
             if time.time() - last_sched > 300:                              # every 5 minutes: is a backup due? is clean-up due?
                 last_sched = time.time(); h = _every_hours(); a = backup.age_hours()
