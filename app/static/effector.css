@@ -1,0 +1,127 @@
+/* TB TECH 8 - "EffectorLens" look: vivid violet > pink > orange gradients, drifting colour blobs, a floating glass pill navigation,
+   a rounded gradient hero with floating particles, glass cards with gradient numbers. Loaded last: it replaces the earlier caramel palette.
+   Result colours (green / amber / red) are NOT recoloured: they carry meaning. */
+:root,body,body[data-sec]{
+ --violet:#8b2fff;--pink:#ff2fa6;--orange:#ff8a2b;--cyan:#06d6e6;--blue:#2f6bff;
+ --grad:linear-gradient(120deg,#8b2fff,#ff2fa6 62%,#ff8a2b);
+ --bg:#f7f4ff;--ink:#17123a;--mut:#655d90;--card:rgba(255,255,255,.82);--line:rgba(139,47,255,.2);--hair:rgba(139,47,255,.16);--hair-2:rgba(139,47,255,.3);--lit:rgba(255,255,255,.9);
+ --acc:#7c3aed;--acc-d:#5b21b6;--acc-t:#f1e8ff;--navy:#17123a;--navy2:#5b21b6;
+ --caramel:#8b2fff;--caramel-d:#5b21b6;--caramel-l:#c4b5fd;--sand:#f1e8ff;--cream:#faf7ff;--sky:#06d6e6;--sky-d:#0e8fa0;--sky-l:#bff4f8;--sky-t:#e6fafc;
+ --glow:139,47,255;--sh:0 14px 48px rgba(88,40,180,.14);--h1:#8b2fff;--h2:#ff2fa6;--h3:#ff8a2b;
+}
+html[data-theme=dark],html[data-theme=dark] body{--bg:#0b0620;--ink:#f3eeff;--mut:#b3abdf;--card:rgba(34,22,74,.6);--line:rgba(180,150,255,.26);--hair:rgba(180,150,255,.2);--hair-2:rgba(180,150,255,.34);--lit:rgba(255,255,255,.06);--acc:#c4b5fd;--acc-d:#e0d4ff;--acc-t:#2a1d5c;--sh:0 16px 54px rgba(0,0,0,.5);--sand:#2a1d5c;--cream:#1a1040;--caramel-l:#c4b5fd;--sky-t:#10304a}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+body.ur{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif}
+a{color:var(--violet)}a:hover{color:var(--pink)}
+body:before,body:after{display:none!important}                                  /* the old section-colour glows */
+
+/* drifting colour blobs */
+.bg-mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(1300px 760px at 8% -12%,rgba(139,47,255,.2),transparent),radial-gradient(1000px 680px at 100% 0,rgba(255,47,166,.16),transparent),radial-gradient(900px 600px at 50% 110%,rgba(255,138,43,.14),transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.5;mix-blend-mode:multiply}
+.b1{width:440px;height:440px;background:#8b2fff;left:-80px;top:8%}.b2{width:500px;height:500px;background:#ff2fa6;right:-120px;top:28%}.b3{width:400px;height:400px;background:#ff8a2b;left:34%;bottom:-130px}.b4{width:320px;height:320px;background:#06d6e6;right:24%;top:-80px}
+html[data-theme=dark] .blob{opacity:.34;mix-blend-mode:screen}
+
+/* floating glass navigation */
+.nav{position:sticky;top:12px;z-index:60;margin:12px auto 0;width:min(1320px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:60px;background:var(--card);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);box-shadow:var(--sh)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--ink);white-space:nowrap;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 4px 12px rgba(139,47,255,.35)}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .tabs{flex:1;display:flex;margin:0;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow-x:auto;min-width:0;border-radius:40px}
+.nav .tabs button{border-radius:30px;padding:8px 14px;color:var(--mut);font-weight:600;font-size:.9rem}
+.nav .tabs button:hover{color:var(--ink);background:rgba(139,47,255,.09)}
+.nav .tabs button[aria-selected=true]{color:#fff}
+.nav .tabs .pillbg{top:0;bottom:0;border:0;background:var(--grad);box-shadow:0 6px 18px rgba(236,72,153,.38)}
+.nav .tabs:not(:has(.pillbg)) button[aria-selected=true]{background:var(--grad);box-shadow:0 6px 18px rgba(236,72,153,.38)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav .rt{display:flex;align-items:center;gap:8px;margin:0}
+.nav .themebtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.nav .lang{border:1px solid var(--line);background:transparent;padding:2px}
+.nav .lang button{color:var(--mut);background:transparent;padding:5px 11px}
+.nav .lang button.on{background:var(--grad);color:#fff}
+.nav .pulse{margin:0;white-space:nowrap}
+@media(max-width:900px){.nav{border-radius:28px;flex-wrap:wrap}.nav .tabs{order:3;flex-basis:100%}.nav .pulse{display:none}}
+
+/* hero card */
+header.hero,header.hero[class]{width:min(1320px,calc(100% - 24px));margin:16px auto 0;border-radius:36px;padding:56px 48px 64px;color:#fff;border:0;overflow:hidden;position:relative;
+ background:linear-gradient(120deg,#8b2fff,#ff2fa6 48%,#ff8a2b 88%);background-size:220% 220%;animation:heroflow 14s ease infinite;box-shadow:0 24px 70px -20px rgba(139,47,255,.55)}
+@keyframes heroflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header.hero::before{background-image:none;-webkit-mask-image:none;mask-image:none;content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.14),transparent 30%);animation:spin 18s linear infinite;pointer-events:none;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+header.hero canvas.parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header.hero .w,header.hero .ecg{position:relative;z-index:1}
+header.hero .bar{margin-bottom:18px}
+header.hero .brandmini,header.hero .brandmini span{color:#fff;opacity:.9;text-shadow:none}
+header.hero .heroin p,header.hero p{color:#fff;opacity:.95;text-shadow:none;font-size:1.12rem;max-width:640px}
+header.hero h1{font-size:clamp(2.3rem,5.4vw,4.4rem);letter-spacing:-.035em;line-height:1.04;background:linear-gradient(90deg,#fff,#fde68a,#a5f3fc,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:300% 0}}
+.eyebrow{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:none}
+.eyebrow i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+header.hero .pills span,.pills span{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+header.hero .ecg{opacity:.5}header.hero .ecg path{stroke:#fff}
+header.hero .orb,header.hero .bub,#bubs{display:none}
+.heromas{filter:drop-shadow(0 12px 28px rgba(60,10,120,.4))}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cta button{font:inherit;font-weight:650;border-radius:40px;padding:13px 24px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff;transition:transform .2s,box-shadow .2s}
+.cta button.white{background:#fff;color:#7c3aed;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cta button:hover{transform:translateY(-2px) scale(1.02)}
+@media(max-width:700px){header.hero{padding:36px 22px 48px;border-radius:28px}}
+
+/* stat cards */
+.statswrap{width:min(1320px,calc(100% - 24px));max-width:none;padding:0;margin:18px auto 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;overflow:visible;border-radius:0}
+.stats div{position:relative;overflow:hidden;padding:22px 24px;border:1px solid var(--line)!important;border-radius:24px;background:var(--card);backdrop-filter:blur(16px);box-shadow:var(--sh)}
+.stats div::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--grad);opacity:.12}
+.stats b{font:800 clamp(1.8rem,3.4vw,2.7rem)/1.1 Inter,system-ui,sans-serif;background:linear-gradient(90deg,#8b2fff,#ff2fa6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.stats div:nth-child(2) b{background:linear-gradient(90deg,#ff2fa6,#ff8a2b);-webkit-background-clip:text;background-clip:text}
+.stats div:nth-child(3) b{background:linear-gradient(90deg,#8b2fff,#2f6bff);-webkit-background-clip:text;background-clip:text}
+.stats div:nth-child(4) b{background:linear-gradient(90deg,#06d6e6,#2f6bff);-webkit-background-clip:text;background-clip:text}
+.stats span{color:var(--mut);margin-top:6px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* content */
+main.w{max-width:1320px;width:calc(100% - 24px);padding:22px 0 60px}
+.card,.insc,.kpi{background:var(--card);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}
+.card::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(139,47,255,.10),transparent 62%)}
+.card h2,h2{font-weight:750;letter-spacing:-.02em}
+h2:before,.card>h2:first-child:before{background:var(--grad)!important}
+.btn{border-radius:40px;border:0;background:rgba(139,47,255,.1);color:var(--violet);font-weight:650;box-shadow:none}
+.btn:hover{background:rgba(139,47,255,.18)}
+.btn.main,button.main,#go,#aigo,#lgo{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 26px rgba(236,72,153,.38)}
+.btn.main:hover,button.main:hover,#go:hover,#aigo:hover{background:var(--grad);filter:brightness(1.07)}
+.btn.wa{background:#128C4A}
+.modes{background:var(--card);border:1px solid var(--line);border-radius:40px;padding:4px}
+.modes button{border-radius:30px}
+.modes button[aria-selected=true]{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 18px rgba(236,72,153,.35)}
+.note{border:1px solid rgba(139,47,255,.25);background:linear-gradient(90deg,rgba(139,47,255,.08),rgba(255,47,166,.06));color:var(--ink);border-radius:18px}
+input,select,textarea{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)}
+input:focus,select:focus,textarea:focus{border-color:var(--violet)!important;box-shadow:0 0 0 3px rgba(139,47,255,.18)!important}
+:focus-visible{outline:3px solid rgba(139,47,255,.5)}
+#prog,#aesbar{background:var(--grad)!important}
+#totop{background:var(--grad);color:#fff;border:0}
+.ai-head h2,#loginbox h2{color:var(--ink)}
+.ai-msg.u{background:var(--grad)}
+.ai-msg.a{background:var(--card);border:1px solid var(--line)}
+.ai-ex button{background:rgba(139,47,255,.1);color:var(--violet);border-color:transparent}
+.ai-badge{color:var(--violet);border-color:rgba(139,47,255,.3)}.ai-badge.ret{color:#0e8fa0;border-color:#06d6e6}
+.ai-cite summary{color:var(--violet)}.ai-cite blockquote{border-left-color:var(--pink)}
+.ai-dots span{background:var(--pink)}
+#loginbox form{border-top:6px solid transparent;border-image:var(--grad) 1;border-radius:0}
+#who{background:var(--card);color:var(--ink)}#who button{color:var(--violet)}
+html[data-theme=dark] .stats b{color:transparent}
+html[data-theme=dark] .btn{background:rgba(196,181,253,.14);color:#e0d4ff}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:rgba(255,255,255,.06);color:var(--ink)}
+html[data-theme=dark] .ai-cite details,html[data-theme=dark] #loginbox form,html[data-theme=dark] #who{background:#1a1040}
+html[data-theme=dark] .modes button{background:transparent}
+html[data-theme=dark] .note{color:var(--ink)}
+html[data-theme=dark] header.hero,html[data-theme=dark] header.hero[class]{background:linear-gradient(120deg,#5b1fc0,#c0207f 45%,#c56a1e 75%,#0aa5b3);background-size:220% 220%}
+
+header.hero::after{display:none!important}
+.wave{display:none!important}
+.nav .tabs{display:flex!important}                                   /* the page's own tab() hides .tabs on the result view: keep the navigation */
+/* the big header belongs to the first screen only; other views start right under the navigation */
+body:not([data-view=new]) header.hero,body:not([data-view=new]) .statswrap{display:none}
+body:not([data-view=new]) main.w{padding-top:26px}
+html[data-theme=dark] header.hero,html[data-theme=dark] header.hero[class]{background:linear-gradient(120deg,#5b1fc0,#c0207f 50%,#c56a1e 90%);background-size:220% 220%}
+html[data-theme=dark] .nav .tabs .pillbg{background:var(--grad);border:0}
+html[data-theme=dark] .nav .tabs button[aria-selected=true]{color:#fff}
+@media(max-width:700px){header.hero .w{padding:0}.cta button{padding:11px 20px}}

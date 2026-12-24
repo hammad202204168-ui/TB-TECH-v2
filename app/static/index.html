@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TB TECH v2</title><link rel="icon" href="/api/mascot/Lower?bg=0" type="image/svg+xml">
-<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/aesthetic.css"><link rel="stylesheet" href="/static/tbtech.css"><link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/design.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#A8672A"></head>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/aesthetic.css"><link rel="stylesheet" href="/static/tbtech.css"><link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/design.css"><link rel="stylesheet" href="/static/effector.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#8b2fff"></head>
 <body>
 <header class="hero"><div class="w">
   <div class="bar"><div class="brandmini"><img src="/assets/molecunova_logo_small.png" alt="MolecuNova"><span>MolecuNova</span></div>
@@ -345,4 +345,4 @@ async function loadSys(){const box=$("#sys");if(!askPin()){box.innerHTML="";retu
  async function chk(){let ok=false,v="";try{const r=await fetch("/api/ready",{cache:"no-store"});ok=r.ok;v=(await r.json()).version||""}catch(e){}p.className="pulse "+(ok?"ok":"down");p.textContent=" "+(ok?t("srv_ok"):t("srv_down"))+(v?" · v"+v:"");}
  chk();setInterval(chk,30000);window.addEventListener("online",chk);window.addEventListener("offline",chk)})();
 </script>
-<script src="/static/aesthetic.js"></script><script src="/static/tbtech.js"></script><script src="/static/vendor/gsap.min.js"></script><script src="/static/vendor/ScrollTrigger.min.js"></script><script src="/static/vendor/lenis.min.js"></script><script src="/static/vendor/motion.min.js"></script><script src="/static/vendor/anime.umd.min.js"></script><script src="/static/motion.js"></script></body></html>
+<script src="/static/aesthetic.js"></script><script src="/static/tbtech.js"></script><script src="/static/vendor/gsap.min.js"></script><script src="/static/vendor/ScrollTrigger.min.js"></script><script src="/static/vendor/lenis.min.js"></script><script src="/static/vendor/motion.min.js"></script><script src="/static/vendor/anime.umd.min.js"></script><script src="/static/effector.js"></script><script src="/static/motion.js"></script></body></html>
