@@ -1,0 +1,38 @@
+/* TB TECH - bright theme: caramel brown, white, sky blue.  Loaded last, so it wins over style.css and aesthetic.css.
+   Risk colours (green / amber / red) are NOT part of the brand palette on purpose: they must keep their meaning. */
+:root,body,body[data-sec]{
+ --caramel:#A8672A; --caramel-d:#7A4A1E; --caramel-l:#E2B27C; --cream:#FFF8EF; --sand:#F6E7D3;
+ --sky:#38A6E0; --sky-d:#1673AB; --sky-l:#BFE5F8; --sky-t:#E9F6FD;
+ --bg:#FFFCF7; --card:#FFFFFF; --ink:#3A2716; --mut:#78604A; --line:#EDDFCE;
+ --acc:#1673AB; --acc-d:#0F5882; --acc-t:#E9F6FD;                         /* sky blue family: links, selected tab, primary actions */
+ --navy:#3A2716; --navy2:#7A4A1E; --amber:#E2B27C; --gold:#F1D3AD; --coral:#A8672A;
+ --h1:#F6E7D3; --h2:#FFFFFF; --h3:#CFEAFA;
+ --sh:0 1px 2px rgba(122,74,30,.07),0 10px 28px rgba(122,74,30,.09);
+}
+html[data-theme=dark],html[data-theme=dark] body{--bg:#1E1610;--card:#2A1F16;--ink:#F6E7D3;--mut:#C7AE92;--line:#4A3828;--acc:#6CC3F0;--acc-d:#9AD7F7;--acc-t:#1F3340;--h1:#2A1F16;--h2:#33261B;--h3:#1F3340}
+body{background:var(--bg);color:var(--ink)}
+/* header: warm sand to white to sky, dark brown type */
+header.hero,header.hero[class]{color:var(--ink);background:radial-gradient(760px 300px at 86% 20%,var(--sky-l) 0,transparent 70%),radial-gradient(640px 280px at 6% 0,var(--sand) 0,transparent 70%),linear-gradient(180deg,#FFFFFF,var(--cream));padding-bottom:84px;border-bottom:1px solid var(--line)}
+header.hero .brandmini,header.hero .heroin p,header.hero h1,header.hero p{color:var(--ink);text-shadow:none}
+header.hero h1{color:var(--caramel-d)}
+header.hero .brandmini span{color:var(--caramel-d);font-weight:700}
+header.hero .pills span,.pills span{background:#fff;color:var(--caramel-d);border:1px solid var(--caramel-l)}
+header.hero .lang button{background:#fff;color:var(--caramel-d);border:1px solid var(--caramel-l)}
+header.hero .lang button.on{background:var(--caramel);color:#fff;border-color:var(--caramel)}
+header.hero .ecg path{stroke:var(--sky)}header.hero .ecg{opacity:.55}
+.orb{opacity:.28}.orb.o1{background:var(--sky)!important;opacity:.2}.orb.o2{background:var(--caramel-l)!important;opacity:.3}.orb.o3{background:var(--sky-l)!important;opacity:.35}
+.bub{background:rgba(56,166,224,.16)!important;border-color:rgba(56,166,224,.35)!important}
+.heromas{filter:drop-shadow(0 8px 18px rgba(122,74,30,.18))}
+/* tabs, buttons, cards */
+.tabs{border-bottom-color:var(--line)}
+.tabs button{color:var(--mut)}.tabs button:hover{color:var(--caramel-d)}
+.tabs button[aria-selected=true]{color:var(--acc-d);border-bottom-color:var(--caramel)}
+.btn{border-color:var(--caramel);color:var(--caramel-d)}.btn:hover{background:var(--sand)}
+.btn.main,button.main,#go{background:var(--caramel);border-color:var(--caramel);color:#fff}
+.btn.main:hover,button.main:hover,#go:hover{background:var(--caramel-d);border-color:var(--caramel-d)}
+.card{border-color:var(--line);box-shadow:var(--sh)}
+.modes button[aria-selected=true]{background:var(--caramel);color:#fff;border-color:var(--caramel)}
+a{color:var(--acc)}a:hover{color:var(--caramel-d)}
+:focus-visible{outline:3px solid var(--sky)}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)!important;box-shadow:0 0 0 3px var(--sky-l)!important;outline:none}
+#aesbar,.progress,#prog{background:linear-gradient(90deg,var(--caramel),var(--sky))!important}

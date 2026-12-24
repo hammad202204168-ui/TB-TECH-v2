@@ -33,6 +33,24 @@ CREATE INDEX IF NOT EXISTS audit_ts ON audit(ts);
 CREATE INDEX IF NOT EXISTS feedback_visit ON feedback(visit_id);
 """),
 ]
+MIGRATIONS.append((4, "users, refresh tokens, job results, knowledge base", """
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE COLLATE NOCASE, pw_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','staff','viewer')),
+  active INTEGER NOT NULL DEFAULT 1, created TEXT NOT NULL, last_login TEXT, failed INTEGER NOT NULL DEFAULT 0, locked_until TEXT);
+CREATE TABLE IF NOT EXISTS refresh_tokens(jti TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS refresh_user ON refresh_tokens(user_id);
+ALTER TABLE jobs ADD COLUMN result TEXT;
+CREATE TABLE IF NOT EXISTS kb_docs(id TEXT PRIMARY KEY, title TEXT NOT NULL, source TEXT, kind TEXT, licence TEXT, year TEXT, sha TEXT NOT NULL, chunks INTEGER NOT NULL DEFAULT 0, added TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS kb_chunks(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL REFERENCES kb_docs(id) ON DELETE CASCADE, ord INTEGER NOT NULL, section TEXT, text TEXT NOT NULL, embedded INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS kb_chunks_doc ON kb_chunks(doc_id, ord);
+CREATE INDEX IF NOT EXISTS kb_chunks_emb ON kb_chunks(embedded);
+CREATE TABLE IF NOT EXISTS assistant_feedback(id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, session TEXT, rating TEXT NOT NULL CHECK(rating IN ('up','down')), note TEXT);
+"""))
+MIGRATIONS.append((5, "private key-value table (signing key, embedder marker) kept out of the public settings", """
+CREATE TABLE IF NOT EXISTS internal_kv(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+INSERT OR IGNORE INTO internal_kv(key,value) SELECT key,value FROM settings WHERE key IN ('jwt_secret','kb_embedder');
+DELETE FROM settings WHERE key IN ('jwt_secret','kb_embedder');
+"""))
 LATEST = MIGRATIONS[-1][0]
 
 

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: tbtech-config, namespace: tbtech}
+data:
+  REDIS_URL: redis://redis:6379/0
+  QDRANT_URL: http://qdrant:6333
+  TBSCREEN_WORKER: external
+  TBSCREEN_TRUST_PROXY: "1"
+  TBSCREEN_DB: /srv/data/screenings.db
+  TBSCREEN_KB_DIR: /srv/data/kb
+  ANTHROPIC_MODEL: claude-sonnet-5-5
+  PUBLIC_URL: https://tb.example.org

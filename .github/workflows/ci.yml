@@ -1,5 +1,11 @@
 name: CI
-on: [push, pull_request]
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -7,8 +13,86 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "${{ matrix.python-version }}"}
+        with: {python-version: "${{ matrix.python-version }}", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils redis-server
       - run: pip install -r requirements-dev.txt
       - run: pip install torch onnx --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
-      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
-      - run: python -m pytest tests -q
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/fastembed, key: fastembed-bge-small-en-v1.5}
+      - name: Tests (real Redis, real embedding model, embedded Qdrant)
+        run: python -m pytest tests -q --maxfail=5
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install ruff yamllint
+      - name: Python errors only (undefined names, syntax); the code base is not reformatted
+        run: ruff check --select E9,F63,F7,F82 .
+      - run: |
+          printf 'extends: relaxed\nrules: {line-length: disable}\n' > /tmp/yl.yml
+          yamllint -c /tmp/yl.yml docker-compose.yml deploy .github
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install kubernetes-validate pyyaml
+      - name: Validate Kubernetes manifests against the 1.30 schema
+        run: |
+          python - <<'PY'
+          import glob, yaml, sys, kubernetes_validate as kv
+          bad = 0
+          for f in sorted(glob.glob("deploy/k8s/*.yaml")):
+              for d in yaml.safe_load_all(open(f)):
+                  if d and d["kind"] != "Kustomization":
+                      try: kv.validate(d, "1.30", strict=True)
+                      except Exception as e: bad += 1; print(f, d["kind"], e)
+          sys.exit(bad)
+          PY
+      - run: TBSCREEN_METRICS_TOKEN=x docker compose config -q
+
+  image:
+    needs: [test, lint, manifests]
+    runs-on: ubuntu-latest
+    permissions: {contents: read, packages: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=sha
+            type=raw,value=latest,enable={{is_default_branch}}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    # Runs only if you set the secret KUBE_CONFIG (base64 kubeconfig) and push to main. Without it the job is skipped, nothing deploys.
+    needs: image
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Roll out
+        env: {KUBE_CONFIG: "${{ secrets.KUBE_CONFIG }}"}
+        run: |
+          if [ -z "$KUBE_CONFIG" ]; then echo "KUBE_CONFIG not set: skipping deploy"; exit 0; fi
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          cd deploy/k8s && kubectl kustomize . | sed "s#tb-tech-v2:latest#tb-tech-v2:sha-${GITHUB_SHA::7}#" | kubectl apply -f -
+          kubectl -n tbtech rollout status deploy/api --timeout=300s && kubectl -n tbtech rollout status deploy/worker --timeout=300s

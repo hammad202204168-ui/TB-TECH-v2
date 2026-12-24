@@ -1,8 +1,71 @@
-# docker compose up --build   ->  http://localhost:8000
+# Full stack on one machine:  cp .env.example .env  (edit the secrets)  &&  docker compose up --build -d
+#   http://localhost            app (nginx load balancer -> 2 API replicas)
+#   http://localhost:3000       Grafana (dashboard "TB TECH")      http://localhost:9090  Prometheus
+# Scale the API:  docker compose up -d --scale api=4        Several replicas share the SQLite file on the `data` volume (same machine only).
+name: tbtech
+x-app: &app
+  build: .
+  image: tbtech:local
+  restart: unless-stopped
+  environment: &env
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    TBSCREEN_WORKER: external
+    TBSCREEN_TRUST_PROXY: "1"
+    TBSCREEN_ADMIN_USER: ${TBSCREEN_ADMIN_USER:-}
+    TBSCREEN_ADMIN_PASSWORD: ${TBSCREEN_ADMIN_PASSWORD:-}
+    TBSCREEN_JWT_SECRET: ${TBSCREEN_JWT_SECRET:-}
+    TBSCREEN_METRICS_TOKEN: ${TBSCREEN_METRICS_TOKEN:?set TBSCREEN_METRICS_TOKEN in .env}
+    TBSCREEN_WEBHOOK_SECRET: ${TBSCREEN_WEBHOOK_SECRET:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost}
+  volumes: ["data:/srv/data"]
+  depends_on:
+    redis: {condition: service_healthy}
+    qdrant: {condition: service_started}
+
 services:
-  tbscreen:
-    build: .
-    ports: ["8000:8000"]
-    environment:
-      - TBSCREEN_API_KEY=${TBSCREEN_API_KEY:-}
-    volumes: ["./model:/app/model"]
+  api:
+    <<: *app
+    deploy: {replicas: 2}
+    expose: ["8000"]
+  worker:
+    <<: *app
+    command: ["python", "-m", "tbscreen.worker"]
+    healthcheck: {disable: true}
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]   # the queue lives here: never evict keys
+    volumes: ["redis:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    volumes: ["qdrant:/qdrant/storage"]
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["80:80"]
+    volumes: ["./deploy/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [api]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    ports: ["9090:9090"]
+    volumes: ["./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro", "prom:/prometheus"]
+    configs: [{source: metrics_token, target: /etc/prometheus/metrics_token}]
+    depends_on: [api]
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment: {GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-change-me-now}", GF_USERS_ALLOW_SIGN_UP: "false"}
+    volumes: ["./deploy/grafana/provisioning:/etc/grafana/provisioning:ro", "./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro", "grafana:/var/lib/grafana"]
+    depends_on: [prometheus]
+
+configs:
+  metrics_token:
+    content: ${TBSCREEN_METRICS_TOKEN:?set TBSCREEN_METRICS_TOKEN in .env}
+volumes: {data: {}, redis: {}, qdrant: {}, prom: {}, grafana: {}}

@@ -18,7 +18,11 @@ from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def lifespan(_app):
-    db.conn(); jobs.start(); obs.log("startup", version=__version__)
+    from tbscreen import auth as _auth, queueing, kb_jobs  # noqa: F401  (kb_jobs registers the knowledge-base and bulk-screening job handlers)
+    db.conn(); _auth.bootstrap(); jobs.start(); obs.log("startup", version=__version__)
+    if os.environ.get("TBSCREEN_KB_AUTOLOAD", "1") != "0":
+        try: queueing.enqueue("kb_sync", {})                                           # index the shipped knowledge documents in the background
+        except Exception as e: obs.log("kb_autoload_failed", error=type(e).__name__)
     yield
     jobs.stop(); obs.log("shutdown")
 
@@ -33,8 +37,12 @@ def auth(x_api_key: Optional[str] = Header(default=None)):
 
 from api.screen import build as _build_screen
 from api.admin import router as _admin
+from api.auth import router as _auth_router
+from api.assistant import router as _assistant
 app.include_router(_build_screen(auth))
 app.include_router(_admin)
+app.include_router(_auth_router)
+app.include_router(_assistant)
 
 
 @app.middleware("http")
@@ -51,13 +59,13 @@ async def platform(request, call_next):
         from fastapi.responses import JSONResponse
         return JSONResponse(dict(detail="file_too_large"), status_code=413, headers={"X-Request-ID": rid})
     ip = ratelimit.client_ip(request)
-    if request.headers.get("x-pin") is not None and ratelimit.auth_blocked(ip):          # too many wrong PINs from one address: slow the guessing down
+    if (request.headers.get("x-pin") is not None or request.headers.get("authorization") is not None) and ratelimit.auth_blocked(ip):          # too many wrong PINs from one address: slow the guessing down
         from fastapi.responses import JSONResponse
         obs.observe("AUTH", "pin_throttled", 429, 0); return JSONResponse(dict(detail="rate_limited"), status_code=429, headers={"Retry-After": "300", "X-Request-ID": rid})
     try: resp = await call_next(request)
     except Exception as e:
         obs.log("unhandled", rid=rid, path=getattr(request.scope.get("route"), "path", "unmatched"), error=type(e).__name__); obs.observe(request.method, "error", 500, _time.perf_counter() - t0); raise
-    if resp.status_code in (401, 403) and request.headers.get("x-pin") is not None: ratelimit.auth_failed(ip)
+    if resp.status_code in (401, 403) and (request.headers.get("x-pin") is not None or request.headers.get("authorization") is not None) and not request.url.path.startswith("/api/auth/login"): ratelimit.auth_failed(ip)
     dt_ = _time.perf_counter() - t0; rt = request.scope.get("route"); route = getattr(rt, "path", None) or ("static" if request.url.path.startswith(("/static", "/assets")) else "unmatched")
     resp.headers["X-Request-ID"] = rid; resp.headers["Server-Timing"] = f"app;dur={dt_ * 1000:.1f}"; obs.observe(request.method if request.method in ("GET", "POST", "DELETE", "PUT", "HEAD", "OPTIONS") else "OTHER", route, resp.status_code, dt_)
     if not request.url.path.startswith(("/static", "/assets", "/api/health", "/api/ready")): obs.log("request", rid=rid, method=request.method, path=route, status=resp.status_code, ms=round(dt_ * 1000, 1))
@@ -96,8 +104,8 @@ def health(): return dict(status="ok", version=__version__, xray_module=xray.ava
 
 
 @app.post("/predict", dependencies=[Depends(auth)])
-def predict(p: Person, x_pin: Optional[str] = Header(default=None)):
-    if p.save: pin_ok(x_pin)
+def predict(p: Person, x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
+    if p.save: pin_ok(x_pin, authorization)
     if p.on_tb_treatment: raise HTTPException(422, "Person is already on TB treatment; screening does not apply.")
     x = p.model_dump(); r = E.score(x); out = pack(r)
     if p.save: out["id"] = store.save(r, {k: v for k, v in x.items() if k not in ("save", "site", "ref")}, p.site, p.ref)

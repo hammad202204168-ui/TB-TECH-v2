@@ -1,27 +1,70 @@
-<p align="center"><img src="assets/molecunova_logo.png" width="260" alt="MolecuNova"></p>
+<p align="center"><img src="assets/tbtech.png" width="96" alt="TB TECH"></p>
 
 # TB TECH v2
 
-Clinical and chest X-ray screening for tuberculosis, with explanations and a printable report. English and Urdu.
-Maintainer: Hammad Anwar, MolecuNova.
+**TB screening with honest statistics.** Clinical and chest X-ray screening for tuberculosis in adults and children, a cited guidelines assistant, accounts, background jobs and a deployable stack. English and Urdu. Maintainer: Hammad Anwar, MolecuNova.
 
-> Screening support, not a diagnosis. Only a laboratory test and a doctor can confirm or exclude TB. Results can differ between people and settings, so check the tool against your own laboratory results before relying on it.
+![version](https://img.shields.io/badge/version-8.0.0-8b2fff) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-ff2fa6) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-ff8a2b)
 
-## What it does
-| You give | You get |
+![Home](docs/screenshots/01_home.png)
+
+> Screening support, not a diagnosis. Only a laboratory test (Xpert or culture) and a doctor can confirm or exclude TB. Research software: real patient use needs your own validation and ethics approval.
+
+## What is complete, and what needs your machine
+
+| Capability | Status |
 |---|---|
-| **Clinical data** (age, sex, TB history, symptoms, optional CRP and CAD score) | a result (Lower / Indeterminate / Higher) shown on an animated dial, an impression, SHAP explanation |
-| **Chest X-ray** picture (PNG/JPG) | an X-ray result, a map of where the reading looked, a picture-quality check |
-| **Both** | the higher of the two levels as the overall result |
+| Clinical model (4 tiers: symptoms, + CRP, + X-ray CAD score, + both), conformal certainty, calibrated probability, SHAP explanation, what-if predictor | ✅ done and tested |
+| Chest X-ray module (small CNN, quality check, heat map) | ✅ done and tested (needs the bundled model files) |
+| **Assistant**: hybrid retrieval over 34 open-licence documents with citations; Claude tool-use agent; MCP server | ✅ done and tested; hybrid hit@5 = 1.00 on 30 questions ([RAG_EVAL](docs/RAG_EVAL.md)) |
+| Accounts (JWT, roles, refresh rotation), rate limits, Redis cache and queue, background worker | ✅ done and tested with a real Redis |
+| Docker image, Compose stack (nginx, replicas, Redis, Qdrant, Prometheus, Grafana) | ✅ image built and run; Compose file validated |
+| Kubernetes manifests, GitHub Actions workflow | 🟡 schema-validated, not run on a real cluster / on GitHub yet |
+| Live Claude answers | 🟡 code tested against a stand-in client; needs `ANTHROPIC_API_KEY` to try |
+| Windows double-click launcher (`TB-TECH.bat`) | 🟡 launcher logic tested on Linux; the `.bat` / shortcut scripts not run on Windows |
+| LoRA fine-tune of a small open model on the citation format | 🔵 dataset builder tested; trainer needs a GPU and was not run. Claude itself cannot be fine-tuned |
 
-Every result comes with **suggested tests and precautions that depend on that patient's result** (level, symptoms, TB history, X-ray finding and picture quality), and a **PDF report** with the SHAP chart and the X-ray map.
+Details: [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/FEATURE_AUDIT.md](docs/FEATURE_AUDIT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Why
+
+- Only **117 TB cases** in the open training data (1,777 people): simple, inspectable, sign-constrained models beat anything fancier when tested on an unseen country.
+- Symptom-only screening transfers poorly (AUC 0.61 on an unseen country); adding an X-ray CAD score and CRP lifts it to 0.78. The app shows this instead of hiding it.
+- Only age, sex and the X-ray CAD score clearly matter in the audit; single symptoms are not distinguishable from noise at this sample size.
+
+## Features
+
+| | |
+|---|---|
+| 🩺 **Clinical screening** | Lower / Intermediate / Higher result with reasons, suggested tests and precautions that depend on the result |
+| 🫁 **Chest X-ray** | CNN reading with a quality check and a map of where it looked |
+| 🎚️ **Certainty** | Conformal prediction at 95 / 90 / 80 %, calibrated probability, SHAP waterfall |
+| 💬 **Assistant** | Ask about guidelines; every answer shows its sources and licence; phone numbers, e-mails and CNICs are stripped first (names are not detected) |
+| 🔐 **Accounts** | admin / staff / viewer, lock-out, refresh-token reuse detection |
+| ⚡ **Jobs** | Bulk CSV screening and knowledge-base sync through a Redis queue |
+| 📈 **Monitoring** | Prometheus metrics, Grafana dashboard, alerts |
+| 🧩 **MCP server** | `search_guidelines`, `screen_patient`, `model_facts` for Claude Desktop |
+| 🌍 **English and Urdu** | Right-to-left layout, printable report |
+
+| Screening | Result | Assistant | Validation |
+|---|---|---|---|
+| ![](docs/screenshots/02_screen_form.png) | ![](docs/screenshots/03_result.png) | ![](docs/screenshots/04_assistant.png) | ![](docs/screenshots/05_validation.png) |
+
+| Dark | Mobile |
+|---|---|
+| ![](docs/screenshots/06_dark.png) | <img src="docs/screenshots/07_mobile.png" width="260"> |
+
+## What is new in 8.0
+**Assistant** tab (RAG over 34 open-licence TB documents, citations, Claude tool-use agent, MCP server) · accounts with roles and refresh tokens · optional Redis (cache, shared rate limit, job queue) · background jobs and worker · Prometheus + Grafana · Docker Compose, Kubernetes and CI · caramel / white / sky-blue theme · Windows double-click launcher. See [CHANGELOG](CHANGELOG.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/ASSISTANT.md](docs/ASSISTANT.md).
 
 ## Run
+**Windows:** double-click `TB-TECH.bat`.  **Everyone else:**
 ```bash
 pip install -r requirements.txt
 python -m uvicorn app.main:app --port 8000        # open http://localhost:8000   (or ./run.sh, or docker compose up --build)
 ```
-Use `app.main:app` (not `app:app`). Interactive API docs: `/docs`. Set `TBSCREEN_API_KEY` to require an `X-API-Key` header on the API.
+Use `app.main:app` (not `app:app`). Interactive API docs: `/docs`. For a server others can reach, set `TBSCREEN_ADMIN_USER` + `TBSCREEN_ADMIN_PASSWORD` first (see docs/DEPLOYMENT.md).
+Full stack: `cp .env.example .env && docker compose up --build -d`.
 
 ## Add your X-ray model (train on your own computer)
 ```bash

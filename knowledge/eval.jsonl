@@ -1,0 +1,30 @@
+{"q": "How well did C-reactive protein perform for screening children for TB in Kenya?", "expect": ["PMC12872367"]}
+{"q": "Which deep learning systems were compared for reading chest radiographs for TB in Nepal?", "expect": ["PMC6802077"]}
+{"q": "Is preventive treatment safe for children under five years old?", "expect": ["PMC13674191"]}
+{"q": "What were the treatment outcomes after mobile chest X-ray active case finding in Pakistan?", "expect": ["PMC13502497"]}
+{"q": "Can AI analysis of cough sounds detect tuberculosis?", "expect": ["PMC13337634"]}
+{"q": "What is the preventive treatment care cascade for household contacts in southern Africa?", "expect": ["PMC13723798"]}
+{"q": "How common is diabetes among TB patients in Central India and what are their outcomes?", "expect": ["PMC13880929"]}
+{"q": "How can diabetes care be integrated into TB services in Pakistan?", "expect": ["PMC13748932"]}
+{"q": "How accurate is Xpert Ultra on induced sputum in infants and malnourished children?", "expect": ["PMC13630226"]}
+{"q": "Does sputum pooling combined with chest X-ray reduce Xpert cartridge use in prisons?", "expect": ["PMC13785893"]}
+{"q": "What proportion of TB in the Namibia prevalence survey was asymptomatic?", "expect": ["PMC13727701"]}
+{"q": "What is the status of systematic TB screening policies in high-burden countries after the 2021 WHO update?", "expect": ["PMC12699962"]}
+{"q": "What did WHO recommend in the 2020 update on treating multidrug-resistant TB?", "expect": ["PMC8176349"]}
+{"q": "Did personalised risk predictions change preventive treatment initiation in a London clinic?", "expect": ["PMC13774736"]}
+{"q": "Why does threshold calibration and subgroup performance matter for computer-aided detection on chest radiographs?", "expect": ["PMC13714600"]}
+{"q": "Why is local validation of AI chest X-ray needed for silicosis in South African miners?", "expect": ["PMC12904126"]}
+{"q": "How is active case finding for TB done in India and how is its quality measured?", "expect": ["PMC12574901"]}
+{"q": "Are there sex differences in TB screening results among people living with HIV not yet on ART?", "expect": ["PMC11963461"]}
+{"q": "Is a prediction scoring model for community TB screening cost-effective in Zambia and South Africa?", "expect": ["PMC11586587"]}
+{"q": "How effective is chest radiography screening in health facilities in Viet Nam?", "expect": ["PMC13318374"]}
+{"q": "What is the international consensus classification of early tuberculosis states?", "expect": ["PMC7616323"]}
+{"q": "What new shorter treatment regimens for tuberculosis are in clinical trials?", "expect": ["PMC12854055"]}
+{"q": "What regimens does CDC list for treating latent tuberculosis infection?", "expect": ["cdc-hcp-treatment-latent-tuberculosis-infection"]}
+{"q": "How is drug-susceptible TB disease treated according to CDC?", "expect": ["cdc-hcp-treatment-tuberculosis-disease"]}
+{"q": "Do child household contacts of TB patients complete preventive therapy in Pakistan?", "expect": ["PMC13819314", "PMC13525531"]}
+{"q": "How is AI-assisted chest X-ray used for TB case finding in low- and middle-income countries?", "expect": ["PMC13020908", "PMC13114820", "PMC13714600"]}
+{"q": "Why is TB preventive treatment important for TB control in Pakistan?", "expect": ["PMC13525531"]}
+{"q": "What advances are there in diagnosing and treating tuberculosis in children?", "expect": ["PMC13724530"]}
+{"q": "What does CDC say about the clinical overview of drug-resistant TB disease?", "expect": ["cdc-hcp-clinical-overview-drug-resistant-tuberculosis-disease", "cdc-hcp-treatment-drug-resistant-tuberculosis-disease"]}
+{"q": "How does drug-resistant TB spread and how is it diagnosed and managed?", "expect": ["PMC9538507", "PMC8176349", "cdc-hcp-clinical-overview-drug-resistant-tuberculosis-disease"]}

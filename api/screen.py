@@ -5,7 +5,7 @@ from fastapi import Body, BackgroundTasks, APIRouter, HTTPException, UploadFile,
 from fastapi.responses import Response, HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 import time, hashlib, contextvars
-from tbscreen import analytics, jobs, db, obs, share, pathway, monitor, store, engine as E, advice, patients, supporting, extract, settings, evidence, paediatric, __version__
+from tbscreen import analytics, jobs, db, obs, share, pathway, monitor, store, engine as E, advice, patients, supporting, extract, settings, auth, evidence, paediatric, __version__
 from tbscreen.i18n import T, tr, APP_NAME
 from tbscreen.modules import xray
 
@@ -48,7 +48,7 @@ def i18n(): return T
 
 
 @router.get("/api/info")
-def info(): return dict(xray_available=xray.available(), name=APP_NAME, pin_required=bool(os.environ.get("TBSCREEN_PIN") or os.environ.get("TBSCREEN_STAFF_PIN")), version=__version__)
+def info(): return dict(xray_available=xray.available(), name=APP_NAME, pin_required=bool(os.environ.get("TBSCREEN_PIN") or os.environ.get("TBSCREEN_STAFF_PIN")), accounts=auth.has_users(), version=__version__)
 
 
 @router.get("/api/mascot/{level}", include_in_schema=False)
@@ -162,26 +162,29 @@ async def extract_report(file: UploadFile = File(...)):
     except Exception: raise HTTPException(422, "unreadable_file")
 
 
-def role_of(x_pin):
-    """'admin' (TBSCREEN_PIN), 'staff' (TBSCREEN_STAFF_PIN) or None. With no PIN set at all the app is open (development) and everyone is admin."""
-    import hmac
-    a, s = os.environ.get("TBSCREEN_PIN", ""), os.environ.get("TBSCREEN_STAFF_PIN", "")
-    if not a and not s: return "admin"
-    if a and hmac.compare_digest(a.encode(), (x_pin or "").encode()): return "admin"
-    if s and hmac.compare_digest(s.encode(), (x_pin or "").encode()): return "staff"
-    return None
+def role_of(x_pin, authorization=None):
+    """'admin', 'staff', 'viewer' or None: PINs (TBSCREEN_PIN / TBSCREEN_STAFF_PIN), or a login token (Authorization: Bearer ...). With no PIN and no user the app is open (development) and everyone is admin."""
+    from tbscreen import auth
+    return auth.role_for(x_pin, authorization)
 
 
-def pin_ok(x_pin: Optional[str] = Header(default=None)):
+def pin_ok(x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
     """Staff or admin: saving visits, records, follow-ups."""
-    if role_of(x_pin) is None: raise HTTPException(401, "pin_required")
+    r = role_of(x_pin, authorization)
+    if r is None: raise HTTPException(401, "pin_required", headers={"WWW-Authenticate": "Bearer"})
+    if r == "viewer": raise HTTPException(403, "staff_required")
 
 
-def admin_ok(x_pin: Optional[str] = Header(default=None)):
-    """Admin only: deleting patients, thresholds, revoking links, backups, exports, webhook."""
-    r = role_of(x_pin)
-    if r is None: raise HTTPException(401, "pin_required")
+def admin_ok(x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
+    """Admin only: deleting patients, thresholds, revoking links, backups, exports, webhook, users."""
+    r = role_of(x_pin, authorization)
+    if r is None: raise HTTPException(401, "pin_required", headers={"WWW-Authenticate": "Bearer"})
     if r != "admin": raise HTTPException(403, "admin_required")
+
+
+def viewer_ok(x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
+    """Any signed-in role (viewer, staff, admin): assistant and read-only pages."""
+    if role_of(x_pin, authorization) is None: raise HTTPException(401, "pin_required", headers={"WWW-Authenticate": "Bearer"})
 
 
 async def read_image(image):
@@ -210,8 +213,8 @@ def _make_share(request, req, res, inner, phone, bg):
 
 def build(auth):
     @router.post("/api/screen", dependencies=[Depends(auth)])
-    async def screen(request: HttpRequest, bg: BackgroundTasks, data: str = Form(...), image: Optional[UploadFile] = File(None), x_pin: Optional[str] = Header(default=None), idempotency_key: Optional[str] = Header(default=None)):
-        raw = await read_image(image); _HIST.set(role_of(x_pin) is not None)
+    async def screen(request: HttpRequest, bg: BackgroundTasks, data: str = Form(...), image: Optional[UploadFile] = File(None), x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None), idempotency_key: Optional[str] = Header(default=None)):
+        raw = await read_image(image); _HIST.set(role_of(x_pin, authorization) is not None)
         req = parse(data)
         phone = None
         if req.whatsapp.strip():
@@ -219,9 +222,9 @@ def build(auth):
             if not req.consent: raise HTTPException(422, "consent_required")
             try: phone = patients.valid_phone(req.whatsapp)
             except ValueError: raise HTTPException(422, "phone_format")
-        if req.save: pin_ok(x_pin)
+        if req.save: pin_ok(x_pin, authorization)
         idem = idempotency_key if (idempotency_key and req.save and obs.RID.match(idempotency_key)) else None
-        fp = hashlib.sha256((data + "|" + str(role_of(x_pin)) + "|" + str(len(raw))).encode()).hexdigest()
+        fp = hashlib.sha256((data + "|" + str(role_of(x_pin, authorization)) + "|" + str(len(raw))).encode()).hexdigest()
         if idem:                                                          # a retried save (flaky network) returns the first answer instead of creating a second visit
             hit = db.conn().execute("SELECT response FROM idempotency WHERE key=? AND route='/api/screen'", (idem,)).fetchone()
             if hit:
@@ -276,9 +279,9 @@ def build(auth):
         return Response(s["pdf"], media_type="application/pdf", headers={"Content-Disposition": 'inline; filename="%s.pdf"' % s["visit"]["report_no"], "Cache-Control": "no-store"})
 
     @router.post("/api/report", dependencies=[Depends(auth)])
-    async def report(request: HttpRequest, data: str = Form(...), image: Optional[UploadFile] = File(None), x_pin: Optional[str] = Header(default=None)):
+    async def report(request: HttpRequest, data: str = Form(...), image: Optional[UploadFile] = File(None), x_pin: Optional[str] = Header(default=None), authorization: Optional[str] = Header(default=None)):
         from tbscreen.clinical_report import make_report
-        raw = await read_image(image); _HIST.set(role_of(x_pin) is not None)
+        raw = await read_image(image); _HIST.set(role_of(x_pin, authorization) is not None)
         req = parse(data); res, inner = analyze(req, raw)
         sh = patients.share_of_visit(req.visit_id) if req.visit_id else None
         if sh: inner["verify_url"] = share.verify_url(share.public_base(request), sh["token"])

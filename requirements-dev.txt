@@ -1,5 +1,9 @@
 -r requirements.txt
+# tests
 pytest>=8
 httpx>=0.27
+# model training / audits / knowledge download
 shap>=0.45
-onnxruntime>=1.17
+scipy>=1.11
+requests>=2.31
+pypdf>=4.0

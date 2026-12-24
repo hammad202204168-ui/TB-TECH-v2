@@ -1,0 +1,32 @@
+groups:
+  - name: tbtech
+    rules:
+      - alert: ApiDown
+        expr: up{job="tbtech-api"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "A TB TECH API replica is not answering"}
+      - alert: HighErrorRate
+        expr: sum(rate(tbtech_http_requests_total{status=~"5.."}[5m])) / sum(rate(tbtech_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "More than 5% of requests fail"}
+      - alert: SlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(tbtech_http_request_seconds_bucket{route!~"/api/assistant/chat"}[5m]))) > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "p95 latency above 2 s"}
+      - alert: JobsBacklog
+        expr: max(tbtech_jobs_pending) > 100
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "Background jobs are piling up: is a worker running?"}
+      - alert: JobsFailing
+        expr: increase(tbtech_jobs_total{result="failed"}[15m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "A background job exhausted its retries"}
+      - alert: RedisDown
+        expr: min(tbtech_redis_up) == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Redis is unreachable: cache, shared rate limit and queue fell back to per-process memory / SQLite"}
