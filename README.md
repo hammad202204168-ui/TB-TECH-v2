@@ -79,23 +79,11 @@ Class comes from folder or file names (Tuberculosis / TB, Normal). The script tr
 ## Tests
 `pip install -r requirements-dev.txt && python -m pytest tests -q`
 
-## Cite this project
-GitHub shows a **Cite this repository** button (right-hand side of the repo page) from [`CITATION.cff`](CITATION.cff). Or copy:
+## Cite
+See [`CITATION.cff`](CITATION.cff) (Anwar, 2026). Please also cite the training dataset, the TREATS CRP screening data (doi:10.17037/DATA.00005150).
 
-```bibtex
-@software{anwar_tbtech_2026,
-  author  = {Anwar, Hammad},
-  title   = {{TB TECH v2: TB screening, guideline assistant and follow-up tracking}},
-  year    = {2026},
-  version = {8.1.0},
-  url     = {https://github.com/hammad202204168-ui/TB-TECH-v2},
-  license = {MIT}
-}
-```
-
-APA: Anwar, H. (2026). *TB TECH v2: TB screening, guideline assistant and follow-up tracking* (Version 8.1.0) [Computer software]. MolecuNova. https://github.com/hammad202204168-ui/TB-TECH-v2
-
-Please also cite the training dataset (doi:10.17037/DATA.00005150).
+## Licence
+MIT. Data remain under their original licences (see [DATA_LICENSES.md](DATA_LICENSES.md)).
 
 ## Data and licences
 See [DATA_LICENSES.md](DATA_LICENSES.md) and [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Code: MIT.
