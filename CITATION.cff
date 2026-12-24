@@ -1,9 +1,19 @@
 cff-version: 1.2.0
-message: "If you use TB-Screen, please cite it and the training dataset (doi:10.17037/DATA.00005150)."
-title: "TB-Screen: TB risk screening for adults"
+message: "If you use TB TECH, please cite it and the training dataset (doi:10.17037/DATA.00005150)."
+type: software
+title: "TB TECH v2: TB screening, guideline assistant and follow-up tracking"
+abstract: "Screening support for adult tuberculosis (clinical model plus chest X-ray) with SHAP explanations, conformal certainty, a retrieval-augmented guideline assistant with citations, accounts, background jobs and deployment files. Screening support only, not a diagnosis."
 version: 8.1.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/hammad202204168-ui/TB-TECH-v2"
 authors:
   - family-names: Anwar
     given-names: Hammad
     affiliation: MolecuNova
-license: MIT
+keywords:
+  - tuberculosis
+  - screening
+  - fastapi
+  - retrieval-augmented generation
+  - conformal prediction
