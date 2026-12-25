@@ -140,7 +140,7 @@ class KnowledgeBase:
         def hits(terms):  # distinct question words (or phrases) that match, so 'screen' and 'screening' do not count twice for the word 'screening'
             found = {w for w in words if any(w.startswith(t) for t in terms if " " not in t)}
             return sorted(found | {t for t in terms if " " in t and (" " + t) in q})
-        st, wk = hits(strong), hits(weak); topic = st + wk; on_topic = bool(st) or len(wk) >= 2
+        st, wk = hits(strong), hits(weak); topic = st + wk; on_topic = bool(st) or len(wk) >= 2 or not (strong or weak)   # no word list found: the gate is off, never 'refuse everything'
         bm = self._bm25(); n = len(bm["ids"]); terms = [t for t in dict.fromkeys(tokens(query)) if t not in self.ASK]
         w, unknown = {}, []
         for t in terms:

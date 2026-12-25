@@ -239,3 +239,8 @@ def test_scope_eval_files_are_well_formed():
     rows = [json.loads(x) for x in (pathlib.Path(__file__).resolve().parent.parent / "knowledge" / "eval_oos.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     assert len(rows) >= 250 and {r["split"] for r in rows} >= {"dev", "test3"} and len({r["q"] for r in rows}) == len(rows)          # no duplicate questions
     assert all((r["category"] == "in_scope" or r["category"] == "in_scope_roman_urdu") == bool(r["expect"]) for r in rows)
+
+
+def test_gate_is_off_not_closed_when_the_word_list_is_missing(kb, monkeypatch):
+    load(kb); monkeypatch.setattr(type(kb), "topic_terms", lambda self: ((), (), ()))
+    assert kb.support("Who won the cricket world cup?")["on_topic"] and kb.support("tuberculosis contacts")["supported"]
