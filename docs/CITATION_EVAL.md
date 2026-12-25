@@ -2,6 +2,8 @@
 
 The user-facing goal: for a TB question the first 34 sources could not answer, the assistant should cite a passage that actually contains the answer.
 
+![Unseen TB questions: answer-bearing citation, 34 vs 163 sources](unseen_results.png)
+
 ## Method
 - `knowledge/eval_tb_unseen.jsonl`: 46 questions (set A) written before the knowledge base was expanded, and 30 questions (set B) written afterwards on different sub-topics. Each lists 2-3 regular expressions; a passage is **answer-bearing** only if all of them match inside one 300-character window (`scripts/eval_citations.py`). This is automatic and approximate: it checks that the right text is cited, not that a written answer is correct.
 - Knowledge base grown with `scripts/discover_knowledge.py` (Europe PMC query per topic, open-access, plain CC BY licence, 2018+) and `scripts/fetch_knowledge.py`: 34 -> 163 documents, 971 -> 5,408 passages. Papers under other licences (e.g. MDPI wording) are refused by the fetcher. Three obviously off-topic hits were removed by hand.
