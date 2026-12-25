@@ -4,7 +4,7 @@
 
 **TB screening with honest statistics.** Clinical and chest X-ray screening for tuberculosis in adults and children, a cited guidelines assistant, accounts, background jobs and a deployable stack. English and Urdu. Maintainer: Hammad Anwar, MolecuNova.
 
-![version](https://img.shields.io/badge/version-8.1.1-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![cite](https://img.shields.io/badge/cite-CITATION.cff-38A6E0) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
+![version](https://img.shields.io/badge/version-8.2.0-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![cite](https://img.shields.io/badge/cite-CITATION.cff-38A6E0) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
 
 ![Home](docs/screenshots/01_home.png)
 
@@ -16,7 +16,7 @@
 |---|---|
 | Clinical model (4 tiers: symptoms, + CRP, + X-ray CAD score, + both), conformal certainty, calibrated probability, SHAP explanation, what-if predictor | ✅ done and tested |
 | Chest X-ray module (small CNN, quality check, heat map) | ✅ done and tested (needs the bundled model files) |
-| **Assistant**: hybrid retrieval over 34 open-licence documents with citations; Claude tool-use agent; MCP server | ✅ done and tested; hybrid hit@5 = 1.00 on 30 questions ([RAG_EVAL](docs/RAG_EVAL.md)); out-of-scope gate refuses 45 of 55 unseen off-topic questions, keeps 25 of 25 in-scope ([SCOPE_EVAL](docs/SCOPE_EVAL.md)) |
+| **Assistant**: hybrid retrieval over 163 open-licence documents (5,408 passages) with citations; Claude tool-use agent; MCP server | ✅ done and tested; answer-bearing passage in the top 5 for 87% of 46 + 83-87% of 30 unseen TB questions ([CITATION_EVAL](docs/CITATION_EVAL.md)); out-of-scope gate refuses 45 of 55 unseen off-topic questions, keeps 24 of 25 in-scope ([SCOPE_EVAL](docs/SCOPE_EVAL.md)) |
 | Accounts (JWT, roles, refresh rotation), rate limits, Redis cache and queue, background worker | ✅ done and tested with a real Redis |
 | Docker image, Compose stack (nginx, replicas, Redis, Qdrant, Prometheus, Grafana) | ✅ image built and run; Compose file validated |
 | Kubernetes manifests, GitHub Actions workflow | 🟡 schema-validated, not run on a real cluster / on GitHub yet |
@@ -55,7 +55,7 @@ Details: [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/FEATURE_AUDIT.md](docs/
 | ![](docs/screenshots/06_dark.png) | <img src="docs/screenshots/07_mobile.png" width="260"> |
 
 ## What is new in 8.0
-**Assistant** tab (RAG over 34 open-licence TB documents, citations, Claude tool-use agent, MCP server) · accounts with roles and refresh tokens · optional Redis (cache, shared rate limit, job queue) · background jobs and worker · Prometheus + Grafana · Docker Compose, Kubernetes and CI · caramel / white / sky-blue theme · Windows double-click launcher. See [CHANGELOG](CHANGELOG.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/ASSISTANT.md](docs/ASSISTANT.md).
+**Assistant** tab (RAG over 163 open-licence TB documents, citations, Claude tool-use agent, MCP server) · accounts with roles and refresh tokens · optional Redis (cache, shared rate limit, job queue) · background jobs and worker · Prometheus + Grafana · Docker Compose, Kubernetes and CI · caramel / white / sky-blue theme · Windows double-click launcher. See [CHANGELOG](CHANGELOG.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/ASSISTANT.md](docs/ASSISTANT.md).
 
 ## Run
 **Windows:** double-click `TB-TECH.bat`.  **Everyone else:**
@@ -80,7 +80,7 @@ Class comes from folder or file names (Tuberculosis / TB, Normal). The script tr
 `pip install -r requirements-dev.txt && python -m pytest tests -q`
 
 ## Reproduce the assistant's scope results
-Anyone who downloads the project gets the same numbers: the gate is keyword statistics over the shipped 34 documents, so it does not depend on your machine, your embedder or an API key.
+Anyone who downloads the project gets the same numbers: the gate is keyword statistics over the shipped 163 documents, so it does not depend on your machine, your embedder or an API key.
 
 ```bash
 pip install -r requirements-dev.txt

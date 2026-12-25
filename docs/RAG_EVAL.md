@@ -1,6 +1,6 @@
 # Retrieval evaluation
 
-30 questions written from the abstracts of the shipped documents (34 documents, 971 passages). Embedder: `fastembed-bge-small-en-v1.5`; vector index: `qdrant`.
+30 questions written from the abstracts of the shipped documents (the first 34 documents, 971 passages; the knowledge base now has 163, see CITATION_EVAL.md). Embedder: `fastembed-bge-small-en-v1.5`; vector index: `qdrant`.
 
 | search | hit@1 | hit@3 | hit@5 | MRR |
 |---|---|---|---|---|

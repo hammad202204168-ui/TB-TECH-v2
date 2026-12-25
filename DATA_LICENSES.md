@@ -8,7 +8,7 @@ The software is MIT-licensed. The trained model in `model/` is derived from the 
 This is not legal advice; check the original terms before commercial use.
 
 ## Knowledge base of the assistant (`knowledge/docs/`)
-34 documents, all downloaded by `scripts/fetch_knowledge.py` from the sources listed in `knowledge/sources.json`. Each file starts with a header giving its title, source URL, licence, DOI and retrieval date.
+163 documents (about 5 MB; plain CC BY papers from Europe PMC and CDC pages), all downloaded by `scripts/fetch_knowledge.py` from the sources listed in `knowledge/sources.json`. Each file starts with a header giving its title, source URL, licence, DOI and retrieval date.
 
 | Source | Count | Terms |
 |---|---|---|

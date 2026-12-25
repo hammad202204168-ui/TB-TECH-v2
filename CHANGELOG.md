@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.2.0 - a bigger knowledge base and a citation test
+- **Knowledge base 34 -> 163 open-licence documents (5,408 passages)** from Europe PMC (plain CC BY) and CDC; `scripts/discover_knowledge.py` finds them by topic, `scripts/fetch_knowledge.py` downloads and licence-checks them.
+- `scripts/eval_citations.py`, `knowledge/eval_tb_unseen.jsonl`: unseen TB questions scored on whether an answer-bearing passage is cited. 54% -> 87% (set A), 83% on held-out set B. `docs/CITATION_EVAL.md` lists the limits (not 100%).
+- Scope gate: passage-level coverage test, hyphenated words split ('post-TB'), more topic words (Mantoux, DOT, IGRA). Out-of-scope refusal on unseen test3 stays 45/55; in-scope kept 24/25.
+
 ## 8.1.1 - the assistant admits what it does not know
 - **Scope gate** in front of the knowledge base (`KnowledgeBase.support`, `knowledge/topic_terms.txt`): off-topic questions get no passages and `in_scope: false` instead of "the nearest TB paragraph". English and Urdu topic words; refuses price/salary/university/app-style intents even with TB words. Unseen test: 45 of 55 out-of-scope questions refused (100 % of unrelated and other-medicine questions, 60 % of TB-flavoured ones), 25 of 25 in-scope kept. Before: 0 % refused. See `docs/SCOPE_EVAL.md`.
 - `scripts/eval_scope.py` and `knowledge/eval_oos.jsonl` (about 250 questions, dev/unseen split).
