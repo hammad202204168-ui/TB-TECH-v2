@@ -122,7 +122,7 @@ def retrieval_only(question, kb, run):
     lines = []
     for h in hits[:4]:
         lab = run.label(h); first = _lead(h["text"]); lines.append(f"- {first} [{lab}]")
-    ans = "Best matching passages (no AI model is connected, so these are quotes, not a written answer):\n" + "\n".join(lines)
+    ans = "Best matching passages (no AI model is connected, so these are quotes, not a written answer). They match the words of your question and may not answer it, so check the source:\n" + "\n".join(lines)
     return dict(answer=ans, citations=citations(run, list(run.sources)[:4]), mode="retrieval_only", grounded=True)
 
 

@@ -50,6 +50,10 @@ preventive therap
 preventive medic
 crp
 c-reactive
+ٹی بی
+تپ دق
+ٹیوبرکلوسس
+تپدق
 [weak]
 latent
 preventive
@@ -72,3 +76,52 @@ risk tier
 risk score
 hiv
 antiretroviral
+کھانسی
+ایکس رے
+ایکسرے
+بلغم
+[off_topic]
+# Intents the knowledge base can never answer (shopping, jobs, travel, media, money, organisations), whatever TB words surround them. A word matches when it STARTS with an
+# entry; an entry that ends with "=" must match the whole word. Examples: "price of a GeneXpert machine", "TB nurse salary", "best TB movie".
+price
+prices
+earn
+salar
+insur
+sponsor
+charit
+donat
+poster
+website
+webpage
+flight
+hotel
+movie
+univers
+colleg
+career
+invest
+restaurant
+recipe
+app=
+apps=
+download
+song
+songs=
+film=
+films=
+story=
+stories=
+novel=
+school=
+schools=
+job=
+jobs=
+buy=
+shop=
+online=
+market=
+markets=
+stock=
+stocks=
+waiting=

@@ -220,3 +220,22 @@ def test_off_topic_search_tool_call_returns_no_passages_to_claude(kb):
     r = agent.answer("Who won the cricket world cup in 2011?", model=m, kb=kb)
     seen = json.dumps(m.calls[1]["messages"]); assert "<source" not in seen and "does not look like it is about tuberculosis" in seen
     assert r["in_scope"] is False and r["citations"] == [] and r["tools"][0]["in_scope"] is False
+
+
+def test_off_topic_intents_are_refused_even_with_tb_words(kb):
+    load(kb)
+    for q in ("What is the price of a tuberculosis test?", "Which university has the best tuberculosis department?", "tuberculosis nurse salary", "best tuberculosis movie"):
+        s = kb.support(q); assert not s["supported"] and s["off_topic"], q
+    assert kb.support("What do the apps used for tuberculosis screening do?")["off_topic"] == ["apps"]
+    assert kb.support("approach to tuberculosis screening")["off_topic"] == []                    # 'app=' means the whole word, not 'approach'
+
+
+def test_urdu_tb_words_count_as_on_topic(kb):
+    load(kb); assert kb.support("ٹی بی کی علامات کیا ہیں؟")["on_topic"] and not kb.support("بریانی کیسے بنائیں؟")["on_topic"]
+
+
+def test_scope_eval_files_are_well_formed():
+    import pathlib
+    rows = [json.loads(x) for x in (pathlib.Path(__file__).resolve().parent.parent / "knowledge" / "eval_oos.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(rows) >= 250 and {r["split"] for r in rows} >= {"dev", "test3"} and len({r["q"] for r in rows}) == len(rows)          # no duplicate questions
+    assert all((r["category"] == "in_scope" or r["category"] == "in_scope_roman_urdu") == bool(r["expect"]) for r in rows)

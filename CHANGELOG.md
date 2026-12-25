@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.1.1 - the assistant admits what it does not know
+- **Scope gate** in front of the knowledge base (`KnowledgeBase.support`, `knowledge/topic_terms.txt`): off-topic questions get no passages and `in_scope: false` instead of "the nearest TB paragraph". English and Urdu topic words; refuses price/salary/university/app-style intents even with TB words. Unseen test: 45 of 55 out-of-scope questions refused (100 % of unrelated and other-medicine questions, 60 % of TB-flavoured ones), 25 of 25 in-scope kept. Before: 0 % refused. See `docs/SCOPE_EVAL.md`.
+- `scripts/eval_scope.py` and `knowledge/eval_oos.jsonl` (about 250 questions, dev/unseen split).
+- No-API-key answers now say the passages "may not answer it, so check the source".
+
 ## 8.1.0 - gold edition
 - **Palette:** bright caramel brown, gold, black, white and sky blue replace the violet/pink/orange look (`effector.css`, last block). Black text on gold buttons and the active tab, black-to-caramel-to-gold hero, new app icon and `theme-color`. Risk colours (green / amber / red) and the mascot's per-level colours keep their meaning.
 - **More motion (`alive.js`, `alive.css`):** the lungs mascot is rigged on every screen (breathing lobes with GSAP, floating, lub-dub heartbeat, random blinking, pupils that follow the pointer, sparkles twinkling with anime.js, squish on click); facts ticker; floating crosses; cursor glow; magnetic buttons; tilting stat cards; headings that draw their underline on scroll; staggered entrance of cards when a tab or the result page opens; ripple and spring on checkboxes; button shine. Everything is skipped under `prefers-reduced-motion`.

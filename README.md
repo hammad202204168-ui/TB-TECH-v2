@@ -4,7 +4,7 @@
 
 **TB screening with honest statistics.** Clinical and chest X-ray screening for tuberculosis in adults and children, a cited guidelines assistant, accounts, background jobs and a deployable stack. English and Urdu. Maintainer: Hammad Anwar, MolecuNova.
 
-![version](https://img.shields.io/badge/version-8.1.0-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![cite](https://img.shields.io/badge/cite-CITATION.cff-38A6E0) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
+![version](https://img.shields.io/badge/version-8.1.1-C8832C) ![tests](https://img.shields.io/badge/tests-359%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![cite](https://img.shields.io/badge/cite-CITATION.cff-38A6E0) ![license](https://img.shields.io/badge/license-MIT-F6C44F) ![api](https://img.shields.io/badge/API-FastAPI%20%2B%20Uvicorn-38A6E0)
 
 ![Home](docs/screenshots/01_home.png)
 
@@ -16,7 +16,7 @@
 |---|---|
 | Clinical model (4 tiers: symptoms, + CRP, + X-ray CAD score, + both), conformal certainty, calibrated probability, SHAP explanation, what-if predictor | ✅ done and tested |
 | Chest X-ray module (small CNN, quality check, heat map) | ✅ done and tested (needs the bundled model files) |
-| **Assistant**: hybrid retrieval over 34 open-licence documents with citations; Claude tool-use agent; MCP server | ✅ done and tested; hybrid hit@5 = 1.00 on 30 questions ([RAG_EVAL](docs/RAG_EVAL.md)) |
+| **Assistant**: hybrid retrieval over 34 open-licence documents with citations; Claude tool-use agent; MCP server | ✅ done and tested; hybrid hit@5 = 1.00 on 30 questions ([RAG_EVAL](docs/RAG_EVAL.md)); out-of-scope gate refuses 45 of 55 unseen off-topic questions, keeps 25 of 25 in-scope ([SCOPE_EVAL](docs/SCOPE_EVAL.md)) |
 | Accounts (JWT, roles, refresh rotation), rate limits, Redis cache and queue, background worker | ✅ done and tested with a real Redis |
 | Docker image, Compose stack (nginx, replicas, Redis, Qdrant, Prometheus, Grafana) | ✅ image built and run; Compose file validated |
 | Kubernetes manifests, GitHub Actions workflow | 🟡 schema-validated, not run on a real cluster / on GitHub yet |

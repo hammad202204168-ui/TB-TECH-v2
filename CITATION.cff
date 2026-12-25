@@ -3,8 +3,8 @@ message: "If you use TB TECH, please cite it and the training dataset (doi:10.17
 type: software
 title: "TB TECH v2: TB screening, guideline assistant and follow-up tracking"
 abstract: "Screening support for adult tuberculosis (clinical model plus chest X-ray) with SHAP explanations, conformal certainty, a retrieval-augmented guideline assistant with citations, accounts, background jobs and deployment files. Screening support only, not a diagnosis."
-version: 8.1.0
-date-released: 2026-12-24
+version: 8.1.1
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/hammad202204168-ui/TB-TECH-v2"
 authors:
