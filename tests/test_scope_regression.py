@@ -33,16 +33,30 @@ def rate(res, split, cats):
 
 
 def test_the_document_set_is_the_one_the_results_were_measured_on(scores):
-    assert scores["stats"] == (34, 971)
+    assert scores["stats"] == (163, 5408)
 
 
 def test_unseen_split_keeps_its_published_results(scores):
-    assert rate(scores, "test3", ["unrelated", "other_medicine"]) == 1.0                                   # 30 of 30
-    assert rate(scores, "test3", ["in_scope"]) >= 0.96                                                    # 25 of 25 published
+    assert rate(scores, "test3", ["unrelated", "other_medicine"]) >= 0.96                                  # 29 of 30 published
+    assert rate(scores, "test3", ["in_scope"]) >= 0.95                                                    # 24 of 25 published
     assert rate(scores, "test3", ["unrelated", "other_medicine", "tb_adjacent"]) >= 0.80                  # 45 of 55 published
-    assert rate(scores, "test3", ["tb_adjacent"]) >= 0.55                                                 # 15 of 25 published: the known weak spot
+    assert rate(scores, "test3", ["tb_adjacent"]) >= 0.60                                                 # 16 of 25 published: the known weak spot
 
 
 def test_dev_split_keeps_its_published_results(scores):
     assert rate(scores, "dev", ["unrelated", "other_medicine"]) == 1.0
-    assert rate(scores, "dev", ["in_scope"]) >= 0.95 and rate(scores, "dev", ["unrelated", "other_medicine", "tb_adjacent"]) >= 0.90
+    assert rate(scores, "dev", ["in_scope"]) >= 0.90 and rate(scores, "dev", ["unrelated", "other_medicine", "tb_adjacent"]) >= 0.94
+
+
+def test_unseen_tb_questions_get_an_answer_bearing_citation(scores):
+    """knowledge/eval_tb_unseen.jsonl: TB questions the first 34 sources could not answer. A question counts when it is not refused AND one of the top 5 passages
+    contains the answer (two or three evidence patterns together in one 300-character window; scripts/eval_citations.py). Measured with keyword search only (no vectors in this test): 87% and 87%."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("eval_citations", ROOT / "scripts" / "eval_citations.py"); src = (ROOT / "scripts" / "eval_citations.py").read_text(encoding="utf-8")
+    ns = {"__name__": "eval_citations_lib", "__file__": str(ROOT / "scripts" / "eval_citations.py")}; exec(compile(src.replace("\nmain()\n", "\n"), "eval_citations", "exec"), ns)
+    k = K.get(); rows = [json.loads(x) for x in (ROOT / "knowledge" / "eval_tb_unseen.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    got = defaultdict(lambda: [0, 0])
+    for r in rows:
+        sup = k.support(r["q"])["supported"]; hits = k.search(r["q"], 5, per_doc=2, use_cache=False)
+        ok = sup and any(ns["answer_bearing"](r["evidence"], h["text"]) for h in hits); got[r["split"]][0] += ok; got[r["split"]][1] += 1
+    assert got["A"][0] / got["A"][1] >= 0.80 and got["B"][0] / got["B"][1] >= 0.78                       # 87% and 87% published

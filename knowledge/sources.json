@@ -112,6 +112,538 @@
     {
       "id": "PMC13337634",
       "topic": "AI cough sounds for TB detection"
+    },
+    {
+      "id": "PMC13754188",
+      "topic": "tuberculosis pregnancy treatment safety"
+    },
+    {
+      "id": "PMC13824764",
+      "topic": "tuberculosis pregnancy treatment safety"
+    },
+    {
+      "id": "PMC13829702",
+      "topic": "tuberculous meningitis treatment"
+    },
+    {
+      "id": "PMC13829920",
+      "topic": "tuberculous meningitis treatment"
+    },
+    {
+      "id": "PMC13847334",
+      "topic": "HIV tuberculosis antiretroviral therapy timing"
+    },
+    {
+      "id": "PMC13426861",
+      "topic": "HIV tuberculosis antiretroviral therapy timing"
+    },
+    {
+      "id": "PMC13627945",
+      "topic": "interferon gamma release assay tuberculin skin test latent tuberculosis"
+    },
+    {
+      "id": "PMC13632901",
+      "topic": "interferon gamma release assay tuberculin skin test latent tuberculosis"
+    },
+    {
+      "id": "PMC13785065",
+      "topic": "Xpert MTB/RIF Ultra diagnostic accuracy"
+    },
+    {
+      "id": "PMC13853234",
+      "topic": "BCG vaccine efficacy"
+    },
+    {
+      "id": "PMC13709725",
+      "topic": "BCG vaccine efficacy"
+    },
+    {
+      "id": "PMC13708461",
+      "topic": "tuberculosis vaccine candidates M72"
+    },
+    {
+      "id": "PMC13832308",
+      "topic": "malnutrition nutrition tuberculosis"
+    },
+    {
+      "id": "PMC13778081",
+      "topic": "malnutrition nutrition tuberculosis"
+    },
+    {
+      "id": "PMC13799145",
+      "topic": "adverse events hepatotoxicity anti-tuberculosis drugs"
+    },
+    {
+      "id": "PMC13847316",
+      "topic": "tuberculosis infection control health facilities"
+    },
+    {
+      "id": "PMC13708080",
+      "topic": "tuberculosis infection control health facilities"
+    },
+    {
+      "id": "PMC13760141",
+      "topic": "digital adherence technology tuberculosis treatment"
+    },
+    {
+      "id": "PMC13778771",
+      "topic": "digital adherence technology tuberculosis treatment"
+    },
+    {
+      "id": "PMC13870036",
+      "topic": "tuberculosis stigma"
+    },
+    {
+      "id": "PMC13828766",
+      "topic": "tuberculosis stigma"
+    },
+    {
+      "id": "PMC13665056",
+      "topic": "tuberculosis prisons incarceration"
+    },
+    {
+      "id": "PMC13715389",
+      "topic": "tuberculosis older adults elderly"
+    },
+    {
+      "id": "PMC13877058",
+      "topic": "extrapulmonary tuberculosis"
+    },
+    {
+      "id": "PMC13829707",
+      "topic": "extrapulmonary tuberculosis"
+    },
+    {
+      "id": "PMC13812710",
+      "topic": "pleural tuberculosis diagnosis"
+    },
+    {
+      "id": "PMC13728468",
+      "topic": "pleural tuberculosis diagnosis"
+    },
+    {
+      "id": "PMC13869694",
+      "topic": "spinal tuberculosis"
+    },
+    {
+      "id": "PMC13851015",
+      "topic": "bedaquiline pretomanid linezolid regimen drug-resistant tuberculosis"
+    },
+    {
+      "id": "PMC13657021",
+      "topic": "rifapentine isoniazid 3HP preventive treatment"
+    },
+    {
+      "id": "PMC13626073",
+      "topic": "rifapentine isoniazid 3HP preventive treatment"
+    },
+    {
+      "id": "PMC13632020",
+      "topic": "COVID-19 impact on tuberculosis services"
+    },
+    {
+      "id": "PMC13795852",
+      "topic": "COVID-19 impact on tuberculosis services"
+    },
+    {
+      "id": "PMC13882923",
+      "topic": "urine lipoarabinomannan LAM tuberculosis HIV"
+    },
+    {
+      "id": "PMC13834244",
+      "topic": "urine lipoarabinomannan LAM tuberculosis HIV"
+    },
+    {
+      "id": "PMC13808313",
+      "topic": "post-tuberculosis lung disease"
+    },
+    {
+      "id": "PMC13820497",
+      "topic": "post-tuberculosis lung disease"
+    },
+    {
+      "id": "PMC13688436",
+      "topic": "smoking tobacco tuberculosis"
+    },
+    {
+      "id": "PMC13737233",
+      "topic": "smoking tobacco tuberculosis"
+    },
+    {
+      "id": "PMC13743022",
+      "topic": "alcohol use tuberculosis outcomes"
+    },
+    {
+      "id": "PMC13867494",
+      "topic": "alcohol use tuberculosis outcomes"
+    },
+    {
+      "id": "PMC13618889",
+      "topic": "mental health depression tuberculosis"
+    },
+    {
+      "id": "PMC13660881",
+      "topic": "mental health depression tuberculosis"
+    },
+    {
+      "id": "PMC13849988",
+      "topic": "immune reconstitution inflammatory syndrome tuberculosis"
+    },
+    {
+      "id": "PMC13875722",
+      "topic": "immune reconstitution inflammatory syndrome tuberculosis"
+    },
+    {
+      "id": "PMC13600441",
+      "topic": "tuberculosis children treatment dosing"
+    },
+    {
+      "id": "PMC13740820",
+      "topic": "health care workers tuberculosis prevention"
+    },
+    {
+      "id": "PMC13691879",
+      "topic": "health care workers tuberculosis prevention"
+    },
+    {
+      "id": "PMC13639152",
+      "topic": "airborne transmission tuberculosis ventilation ultraviolet"
+    },
+    {
+      "id": "PMC13516106",
+      "topic": "airborne transmission tuberculosis ventilation ultraviolet"
+    },
+    {
+      "id": "PMC13638038",
+      "topic": "multidrug-resistant tuberculosis XDR definitions"
+    },
+    {
+      "id": "PMC13839341",
+      "topic": "multidrug-resistant tuberculosis XDR definitions"
+    },
+    {
+      "id": "PMC13761750",
+      "topic": "catastrophic costs tuberculosis social protection"
+    },
+    {
+      "id": "PMC13541142",
+      "topic": "catastrophic costs tuberculosis social protection"
+    },
+    {
+      "id": "PMC13689636",
+      "topic": "vitamin D tuberculosis"
+    },
+    {
+      "id": "PMC13829229",
+      "topic": "global tuberculosis mortality burden"
+    },
+    {
+      "id": "PMC13852785",
+      "topic": "global tuberculosis mortality burden"
+    },
+    {
+      "id": "PMC13708276",
+      "topic": "End TB Strategy targets"
+    },
+    {
+      "id": "PMC13779924",
+      "topic": "End TB Strategy targets"
+    },
+    {
+      "id": "PMC13854374",
+      "topic": "people who inject drugs tuberculosis"
+    },
+    {
+      "id": "PMC13895595",
+      "topic": "people who inject drugs tuberculosis"
+    },
+    {
+      "id": "PMC13659590",
+      "topic": "stool Xpert children tuberculosis diagnosis"
+    },
+    {
+      "id": "PMC13708696",
+      "topic": "stool Xpert children tuberculosis diagnosis"
+    },
+    {
+      "id": "PMC13797393",
+      "topic": "point-of-care ultrasound tuberculosis"
+    },
+    {
+      "id": "PMC13886218",
+      "topic": "ocular tuberculosis"
+    },
+    {
+      "id": "PMC13865298",
+      "topic": "ocular tuberculosis"
+    },
+    {
+      "id": "PMC13881778",
+      "topic": "loss to follow-up tuberculosis treatment"
+    },
+    {
+      "id": "PMC13817275",
+      "topic": "loss to follow-up tuberculosis treatment"
+    },
+    {
+      "id": "PMC13647112",
+      "topic": "tuberculosis HIV diagnosis smear-negative"
+    },
+    {
+      "id": "PMC13829934",
+      "topic": "tuberculosis HIV diagnosis smear-negative"
+    },
+    {
+      "id": "PMC13738073",
+      "topic": "tuberculous pericarditis"
+    },
+    {
+      "id": "PMC13858712",
+      "topic": "tuberculous pericarditis"
+    },
+    {
+      "id": "PMC13547665",
+      "topic": "host blood transcriptional signature tuberculosis progression biomarker"
+    },
+    {
+      "id": "PMC13778789",
+      "topic": "host blood transcriptional signature tuberculosis progression biomarker"
+    },
+    {
+      "id": "PMC13865146",
+      "topic": "delays care-seeking tuberculosis"
+    },
+    {
+      "id": "PMC13863826",
+      "topic": "delays care-seeking tuberculosis"
+    },
+    {
+      "id": "PMC13806816",
+      "topic": "congenital neonatal tuberculosis"
+    },
+    {
+      "id": "PMC13844042",
+      "topic": "whole genome sequencing drug resistance tuberculosis"
+    },
+    {
+      "id": "PMC13844595",
+      "topic": "whole genome sequencing drug resistance tuberculosis"
+    },
+    {
+      "id": "PMC13587593",
+      "topic": "community health worker tuberculosis screening"
+    },
+    {
+      "id": "PMC13823383",
+      "topic": "community health worker tuberculosis screening"
+    },
+    {
+      "id": "PMC13792290",
+      "topic": "tuberculosis contact investigation"
+    },
+    {
+      "id": "PMC13862842",
+      "topic": "tuberculosis contact investigation"
+    },
+    {
+      "id": "PMC13881341",
+      "topic": "tuberculosis case finding migrants refugees"
+    },
+    {
+      "id": "PMC13132166",
+      "topic": "tuberculosis case finding migrants refugees"
+    },
+    {
+      "id": "PMC13829769",
+      "topic": "latent tuberculosis infection treatment adherence completion"
+    },
+    {
+      "id": "PMC13840673",
+      "topic": "latent tuberculosis infection treatment adherence completion"
+    },
+    {
+      "id": "PMC13749079",
+      "topic": "tuberculosis sputum smear microscopy culture"
+    },
+    {
+      "id": "PMC13856637",
+      "topic": "tuberculosis sputum smear microscopy culture"
+    },
+    {
+      "id": "PMC13776836",
+      "topic": "chest radiography tuberculosis interpretation"
+    },
+    {
+      "id": "PMC13775674",
+      "topic": "tuberculosis in people with HIV preventive therapy"
+    },
+    {
+      "id": "PMC13845741",
+      "topic": "tuberculosis in people with HIV preventive therapy"
+    },
+    {
+      "id": "PMC13710887",
+      "topic": "tuberculosis and silicosis occupational"
+    },
+    {
+      "id": "PMC13601359",
+      "topic": "tuberculosis and silicosis occupational"
+    },
+    {
+      "id": "PMC13577493",
+      "topic": "tuberculosis women gender"
+    },
+    {
+      "id": "PMC13894882",
+      "topic": "tuberculosis women gender"
+    },
+    {
+      "id": "PMC13787801",
+      "topic": "tuberculosis adolescents"
+    },
+    {
+      "id": "PMC13655485",
+      "topic": "tuberculosis adolescents"
+    },
+    {
+      "id": "PMC13844171",
+      "topic": "tuberculosis lymph node"
+    },
+    {
+      "id": "PMC13889193",
+      "topic": "tuberculosis lymph node"
+    },
+    {
+      "id": "PMC13829303",
+      "topic": "abdominal tuberculosis"
+    },
+    {
+      "id": "PMC13833550",
+      "topic": "tuberculosis genitourinary"
+    },
+    {
+      "id": "PMC13693055",
+      "topic": "tuberculosis genitourinary"
+    },
+    {
+      "id": "PMC13581796",
+      "topic": "tuberculosis treatment shortening four-month regimen"
+    },
+    {
+      "id": "PMC13224853",
+      "topic": "tuberculosis treatment shortening four-month regimen"
+    },
+    {
+      "id": "PMC13829585",
+      "topic": "rifampicin-resistant tuberculosis all-oral regimens"
+    },
+    {
+      "id": "PMC13840470",
+      "topic": "tuberculosis kidney disease dialysis"
+    },
+    {
+      "id": "PMC13609231",
+      "topic": "tuberculosis immunosuppression biologics TNF"
+    },
+    {
+      "id": "PMC13838532",
+      "topic": "tuberculosis and cancer"
+    },
+    {
+      "id": "PMC13645701",
+      "topic": "tuberculosis housing crowding social determinants"
+    },
+    {
+      "id": "PMC13356661",
+      "topic": "tuberculosis private sector engagement"
+    },
+    {
+      "id": "PMC13657026",
+      "topic": "tuberculosis private sector engagement"
+    },
+    {
+      "id": "PMC13851574",
+      "topic": "tuberculosis notification reporting surveillance"
+    },
+    {
+      "id": "PMC13886566",
+      "topic": "tuberculosis notification reporting surveillance"
+    },
+    {
+      "id": "PMC13792467",
+      "topic": "tuberculosis modelling elimination"
+    },
+    {
+      "id": "PMC13755382",
+      "topic": "tuberculosis diagnostics point-of-care"
+    },
+    {
+      "id": "PMC13831147",
+      "topic": "tuberculosis drug-drug interactions"
+    },
+    {
+      "id": "PMC13859869",
+      "topic": "tuberculosis drug-drug interactions"
+    },
+    {
+      "id": "PMC13763412",
+      "topic": "tuberculosis treatment monitoring sputum culture conversion"
+    },
+    {
+      "id": "PMC13707954",
+      "topic": "tuberculosis treatment monitoring sputum culture conversion"
+    },
+    {
+      "id": "PMC13806667",
+      "topic": "tuberculosis relapse recurrence"
+    },
+    {
+      "id": "PMC13764048",
+      "topic": "tuberculosis relapse recurrence"
+    },
+    {
+      "id": "PMC13572787",
+      "topic": "tuberculosis mortality early deaths hospitalised"
+    },
+    {
+      "id": "PMC13660697",
+      "topic": "tuberculosis mortality early deaths hospitalised"
+    },
+    {
+      "id": "PMC13516705",
+      "topic": "tuberculosis nutritional support food"
+    },
+    {
+      "id": "PMC13731247",
+      "topic": "tuberculosis pharmacovigilance"
+    },
+    {
+      "id": "PMC13639562",
+      "topic": "tuberculosis pharmacovigilance"
+    },
+    {
+      "id": "PMC13807505",
+      "topic": "tuberculosis pediatric formulations"
+    },
+    {
+      "id": "PMC13329843",
+      "topic": "tuberculosis pediatric formulations"
+    },
+    {
+      "id": "PMC12656276",
+      "topic": "tuberculosis airborne infection control masks respirators"
+    },
+    {
+      "id": "PMC13797363",
+      "topic": "tuberculosis cough monitoring digital"
+    },
+    {
+      "id": "PMC13787709",
+      "topic": "artificial intelligence tuberculosis diagnosis"
+    },
+    {
+      "id": "PMC13829536",
+      "topic": "artificial intelligence tuberculosis diagnosis"
     }
   ],
   "cdc": [
@@ -138,6 +670,42 @@
     {
       "url": "https://www.cdc.gov/tb/hcp/treatment/drug-resistant-tuberculosis-disease.html",
       "topic": "Treatment of drug-resistant TB"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-guidance/index.html",
+      "topic": "hcp - clinical-guidance - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-overview/index.html",
+      "topic": "hcp - clinical-overview - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/clinical-signs-and-symptoms/index.html",
+      "topic": "hcp - clinical-signs-and-symptoms - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/education/index.html",
+      "topic": "hcp - education - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/index.html",
+      "topic": "hcp - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/mantoux/index.html",
+      "topic": "hcp - mantoux - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/testing-diagnosis/index.html",
+      "topic": "hcp - testing-diagnosis - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/treatment/index.html",
+      "topic": "hcp - treatment - index"
+    },
+    {
+      "url": "https://www.cdc.gov/tb/hcp/vaccines/index.html",
+      "topic": "hcp - vaccines - index"
     }
   ],
   "who": [

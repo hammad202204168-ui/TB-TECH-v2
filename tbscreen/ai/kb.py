@@ -9,7 +9,8 @@ from .. import db, kv, obs
 STOP = set("a an and are as at be but by for from has have in into is it its of on or that the their there these this to was were which with not can may also than then they been being such when who how what where does do did if we our us more most other any all some".split())
 _tok = re.compile(r"[a-z0-9][a-z0-9\-]*")
 K1, B, RRF = 1.5, 0.75, 60
-DOC_COVER_MIN = 0.45  # share (by rarity) of the non-topic words of a question that one document must contain
+DOC_COVER_MIN = 0.45   # share (by rarity) of the non-topic words of a question that one document must contain
+PASSAGE_COVER_MIN = 0.5   # share (by rarity) of the non-topic question words that ONE passage must contain; documents are whole papers now, so the document test alone is too easy
 UNKNOWN_MAX = 0.5   # share of the question made of words found nowhere in the knowledge base; set from the dev split of knowledge/eval_oos.jsonl
 
 
@@ -134,8 +135,9 @@ class KnowledgeBase:
           topic      - does the question use one strong or two weak words from knowledge/topic_terms.txt (tuberculosis, sputum, radiograph; screening + symptoms ...)?
           unknown    - how much of the question (weighted by rarity) is made of words that appear nowhere in the knowledge base?
         -> dict(supported, topic [matched words], unknown [words], unknown_share 0..1)."""
+        pcov = 1.0
         q = " " + re.sub(r"[^\w\-]+", " ", (query or "").lower()) + " "
-        strong, weak, off = self.topic_terms(); words = q.split()
+        strong, weak, off = self.topic_terms(); words = q.replace("-", " ").split()  # 'post-TB' counts as 'post' and 'TB'
         blocked = sorted({w for w in words for e in off if (w == e[:-1] if e.endswith("=") else w.startswith(e))})
         def hits(terms):  # distinct question words (or phrases) that match, so 'screen' and 'screening' do not count twice for the word 'screening'
             found = {w for w in words if any(w.startswith(t) for t in terms if " " not in t)}
@@ -156,7 +158,11 @@ class KnowledgeBase:
             for t in rest:
                 for i in {bm["docs"][j] for j, _f in bm["post"].get(t, ())}: per[i] = per.get(i, 0.0) + wr[t]
             cov = (max(per.values()) if per else 0.0) / sum(wr.values())
-        return dict(supported=on_topic and not blocked and share <= UNKNOWN_MAX and cov >= DOC_COVER_MIN, on_topic=on_topic, off_topic=blocked, topic=topic, unknown=unknown, unknown_share=round(share, 3), doc_cover=round(cov, 3))
+            pp = {}
+            for t in rest:
+                for j, _f in bm["post"].get(t, ()): pp[j] = pp.get(j, 0.0) + wr[t]
+            pcov = (max(pp.values()) if pp else 0.0) / sum(wr.values())
+        return dict(supported=on_topic and not blocked and share <= UNKNOWN_MAX and cov >= DOC_COVER_MIN and pcov >= PASSAGE_COVER_MIN, on_topic=on_topic, off_topic=blocked, topic=topic, unknown=unknown, unknown_share=round(share, 3), doc_cover=round(cov, 3), passage_cover=round(pcov, 3))
 
     def dense(self, query, k=30):
         idx = self.index()

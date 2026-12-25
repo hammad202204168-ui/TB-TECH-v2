@@ -1,5 +1,7 @@
 # Does the assistant know what it does not know?
 
+> **Update 8.2.0:** the knowledge base grew from 34 to 163 documents. Numbers below were measured on the 34-document version; the current ones are in the last section. A passage-level coverage test was added because whole papers made the document-level test too easy.
+
 A reader of our LinkedIn post suggested: *"Add questions your 34 sources cannot answer and watch whether the assistant admits it or cites something close."*
 We ran that test. **Before this change the answer was: it cited something close, every time.** Search always returns the nearest passages, so "who won the cricket world cup?"
 came back with five tuberculosis passages (all 12 trial questions, 0 refused).
@@ -38,3 +40,13 @@ Baseline before the gate: 0 % of out-of-scope questions refused.
 - **Questions that look like TB questions but are not in the sources** are the hard case: "How much does a TB drug course cost in India?", "Are TB patients allowed to drive a truck?", "How many beds does a TB ward need?". 10 of 25 got through on test3. Word statistics cannot tell these apart from real questions. Two things catch them: the Claude system prompt ("if the passages do not answer the question, say so"; **not yet tested with a live key**) and a learned relevance score from the real embedder (needs the `bge-small` model, which could not be downloaded in the build environment, so it was not calibrated).
 - A gate can also refuse a real question that uses unusual wording (3 of 100 dev questions). With Claude connected the tool result says to search again with TB-specific English terms.
 - The numbers above come from 34 documents and a few hundred questions written by one person. They are a regression test and an honest estimate, not a guarantee.
+
+## After the knowledge base grew to 163 documents (8.2.0)
+With more documents the document-level test (item 4) passes almost everything, so a **passage-level** test was added: at least 50 % (by rarity) of the non-topic question words must occur in ONE passage (`PASSAGE_COVER_MIN`, chosen from a threshold sweep on dev and test3; test3 was therefore already seen). Hyphenated words are split ('post-TB'). `knowledge/eval_oos.jsonl` was re-checked: one question became answerable (TB vaccine candidates in phase 3, now in-scope) and one ambiguous row was dropped (diet and TB).
+
+| split | out-of-scope refused | in-scope kept |
+|---|---|---|
+| test3 | 45 / 55 (82%): unrelated 15/15, other medicine 14/15, TB-flavoured 16/25 (64%) | 24 / 25 |
+| dev | 127 / 132 (96%) | 93 / 101 (92%) |
+
+In-scope questions that fail now are mostly ones with many technical words in one sentence (X-ray AI thresholds, active case finding in India).

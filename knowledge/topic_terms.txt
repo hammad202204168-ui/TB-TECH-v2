@@ -26,6 +26,11 @@ drug-susceptib
 tpt
 igra
 tuberculin
+mantoux
+directly observed
+dots=
+dot=
+igra
 bcg
 case-finding
 case finding

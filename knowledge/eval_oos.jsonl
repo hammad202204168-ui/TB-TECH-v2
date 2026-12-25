@@ -122,7 +122,7 @@
 {"q": "Which university has the best TB research department?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "How much does a chest X-ray cost in Karachi?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "Does TB affect fish or marine animals?", "expect": [], "split": "dev", "category": "tb_adjacent"}
-{"q": "Which TB vaccine candidates are in phase 3 trials?", "expect": [], "split": "dev", "category": "tb_adjacent"}
+{"q": "Which TB vaccine candidates are in phase 3 trials?", "expect": ["PMC13755382"], "split": "dev", "category": "in_scope"}
 {"q": "What is the stock price of TB drug manufacturers?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "Which risk factors are linked to TB infection among child household contacts in Pakistan?", "expect": ["PMC13819314"], "split": "dev", "category": "in_scope"}
 {"q": "How common is diabetes among people with TB and what are their treatment outcomes?", "expect": ["PMC13880929"], "split": "dev", "category": "in_scope"}
@@ -201,7 +201,6 @@
 {"q": "What does the TB bacterium look like under an electron microscope?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "How do I get health insurance that covers TB treatment?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "Is there a TB vaccine for adults that works as well as for babies?", "expect": [], "split": "dev", "category": "tb_adjacent"}
-{"q": "What is the best diet to prevent TB infection?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "How many TB deaths happened in Pakistan in 1950?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "Who sponsors the World TB Day campaign?", "expect": [], "split": "dev", "category": "tb_adjacent"}
 {"q": "Can pets like dogs catch TB from owners?", "expect": [], "split": "dev", "category": "tb_adjacent"}
