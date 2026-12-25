@@ -63,7 +63,12 @@ class Run:
 def _tool(run, name, args, kb, patient_tools):
     try:
         if name == "search_guidelines":
-            k = max(1, min(int(args.get("k", 5)), 8)); hits = kb.search(str(args.get("query", "")), k); run.trace.append(dict(tool=name, query=str(args.get("query", ""))[:200], results=len(hits)))
+            k = max(1, min(int(args.get("k", 5)), 8)); query = str(args.get("query", "")); sup = kb.support(query)
+            if not sup["supported"]:
+                run.trace.append(dict(tool=name, query=query[:200], results=0, in_scope=False))
+                return ("No passages returned: this query does not look like it is about tuberculosis (no TB topic words, or most of its words appear nowhere in the knowledge base). "
+                        "Tell the user the knowledge base cannot answer it. Do not answer from memory. If the question really is about TB, search again with TB-specific English terms.")
+            hits = kb.search(query, k); run.trace.append(dict(tool=name, query=query[:200], results=len(hits)))
             if not hits: return "No passages found."
             return "\n\n".join(f'<source id="{run.label(h)}" title={json.dumps(h["title"])} section={json.dumps(h["section"])}>\n{h["text"][:1400]}\n</source>' for h in hits)
         if name == "screen_patient":
@@ -103,7 +108,15 @@ def _lead(text, limit=420):
     return t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + " ..."
 
 
+OUT_OF_SCOPE = ("This question does not look like it is about tuberculosis screening, testing, treatment or prevention, so the knowledge base cannot answer it "
+                "and I will not show unrelated passages. Try asking about TB symptoms, screening tools such as chest X-ray or CRP, preventive treatment, or how this app's risk result works.")
+
+
 def retrieval_only(question, kb, run):
+    sup = kb.support(question)
+    if not sup["supported"]:
+        run.trace.append(dict(tool="search_guidelines", query=question[:200], results=0, in_scope=False))
+        return dict(answer=OUT_OF_SCOPE, citations=[], mode="retrieval_only", grounded=False, in_scope=False)
     hits = kb.search(question, 5); run.trace.append(dict(tool="search_guidelines", query=question[:200], results=len(hits)))
     if not hits: return dict(answer="No matching passages were found in the knowledge base.", citations=[], mode="retrieval_only", grounded=False)
     lines = []
@@ -137,4 +150,4 @@ def answer(question, history=None, model=None, kb=None, patient_tools=True):
     text, used = ground(text, run)
     cited_sources = bool(used); searched = any(t["tool"] == "search_guidelines" for t in run.trace)
     obs.count("assistant", mode="claude")
-    return dict(base, answer=text or "I could not produce an answer.", citations=citations(run, used), mode="claude", grounded=cited_sources or not searched, tools=run.trace, usage=usage)
+    return dict(base, answer=text or "I could not produce an answer.", citations=citations(run, used), mode="claude", grounded=cited_sources or not searched, in_scope=not any(t.get("in_scope") is False for t in run.trace), tools=run.trace, usage=usage)

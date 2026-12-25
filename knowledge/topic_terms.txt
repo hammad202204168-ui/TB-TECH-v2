@@ -1,0 +1,74 @@
+# Words that make a question "about this knowledge base". A word of the question matches an entry when it STARTS with it (so "tubercul" matches tuberculosis,
+# tuberculous). Lower case; lines starting with # are comments. A question counts as on topic with ONE strong word or TWO different weak words (everyday
+# medical words such as "screening" or "symptoms" also occur in questions about dengue or breast cancer). Edit when you add documents on a new topic.
+[strong]
+tubercul
+tb
+mycobacter
+mtb
+sputum
+xpert
+genexpert
+rifampi
+isoniazid
+bedaquilin
+pretomanid
+linezolid
+ethambutol
+pyrazinamid
+rifapentin
+fluoroquinolon
+mdr
+xdr
+rr-tb
+drug-resistan
+drug-susceptib
+tpt
+igra
+tuberculin
+bcg
+case-finding
+case finding
+casefinding
+radiograph
+x-ray
+xray
+chest x
+cxr
+cad4tb
+qure
+lunit
+computer-aided
+hemoptysis
+haemoptysis
+night sweat
+silicosis
+this app
+the app
+preventive treat
+preventive therap
+preventive medic
+crp
+c-reactive
+[weak]
+latent
+preventive
+contact
+cad
+cough
+triage
+screening
+screen
+symptom
+household
+notification
+prevalence survey
+diagnos
+shap
+conformal
+the model
+this model
+risk tier
+risk score
+hiv
+antiretroviral

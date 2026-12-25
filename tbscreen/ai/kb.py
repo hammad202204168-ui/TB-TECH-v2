@@ -9,6 +9,7 @@ from .. import db, kv, obs
 STOP = set("a an and are as at be but by for from has have in into is it its of on or that the their there these this to was were which with not can may also than then they been being such when who how what where does do did if we our us more most other any all some".split())
 _tok = re.compile(r"[a-z0-9][a-z0-9\-]*")
 K1, B, RRF = 1.5, 0.75, 60
+UNKNOWN_MAX = 0.5   # share of the question made of words found nowhere in the knowledge base; set from the dev split of knowledge/eval_oos.jsonl
 
 
 def tokens(s):
@@ -110,6 +111,42 @@ class KnowledgeBase:
             idf = math.log(1 + (n - len(pl) + 0.5) / (len(pl) + 0.5))
             for i, f in pl: sc[i] = sc.get(i, 0.0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * bm["dl"][i] / bm["avg"]))
         return [(bm["ids"][i], s) for i, s in sorted(sc.items(), key=lambda x: -x[1])[:k]]
+
+    # ---- is the question covered at all? -------------------------------------------------------------------------------
+    ASK = set("what how who which when where why does do did use used using i my me you your should would could will about between after before during get got make need give tell explain best good way ways recommended recommend".split())
+
+    def topic_terms(self):
+        """-> (strong, weak) tuples read from knowledge/topic_terms.txt"""
+        if getattr(self, "_topic", None) is None:
+            f = Path(__file__).resolve().parent.parent.parent / "knowledge" / "topic_terms.txt"; sec = {"strong": [], "weak": []}; cur = None
+            for l in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []):
+                l = l.strip().lower()
+                if not l or l.startswith("#"): continue
+                if l in ("[strong]", "[weak]"): cur = l[1:-1]
+                elif cur: sec[cur].append(l)
+            self._topic = (tuple(sec["strong"]), tuple(sec["weak"]))
+        return self._topic
+
+    def support(self, query):
+        """Is this question about what the knowledge base contains? Search always returns the nearest passages, even for 'who won the cricket world cup?'.
+        Two keyword checks, independent of the embedder:
+          topic      - does the question use one strong or two weak words from knowledge/topic_terms.txt (tuberculosis, sputum, radiograph; screening + symptoms ...)?
+          unknown    - how much of the question (weighted by rarity) is made of words that appear nowhere in the knowledge base?
+        -> dict(supported, topic [matched words], unknown [words], unknown_share 0..1)."""
+        q = " " + re.sub(r"[^a-z0-9\-]+", " ", (query or "").lower()) + " "
+        strong, weak = self.topic_terms(); words = q.split()
+        def hits(terms):  # distinct question words (or phrases) that match, so 'screen' and 'screening' do not count twice for the word 'screening'
+            found = {w for w in words if any(w.startswith(t) for t in terms if " " not in t)}
+            return sorted(found | {t for t in terms if " " in t and (" " + t) in q})
+        st, wk = hits(strong), hits(weak); topic = st + wk; on_topic = bool(st) or len(wk) >= 2
+        bm = self._bm25(); n = len(bm["ids"]); terms = [t for t in dict.fromkeys(tokens(query)) if t not in self.ASK]
+        w, unknown = {}, []
+        for t in terms:
+            pl = bm["post"].get(t)
+            if pl: w[t] = math.log(1 + (n - len(pl) + 0.5) / (len(pl) + 0.5))
+            else: w[t] = math.log(1 + n); unknown.append(t)
+        tot = sum(w.values()) or 1.0; share = sum(w[t] for t in unknown) / tot
+        return dict(supported=on_topic and share <= UNKNOWN_MAX, topic=topic, unknown=unknown, unknown_share=round(share, 3))
 
     def dense(self, query, k=30):
         idx = self.index()
