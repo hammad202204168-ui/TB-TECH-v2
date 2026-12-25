@@ -4,21 +4,28 @@ documents and the real question file (knowledge/eval_oos.jsonl). If you change t
 import json, pathlib
 from collections import defaultdict
 import pytest
+from tbscreen import db, kv
 from tbscreen.ai import kb as K
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+def _clear():
+    with db.conn() as c: c.execute("DELETE FROM kb_chunks"); c.execute("DELETE FROM kb_docs"); c.execute("DELETE FROM internal_kv WHERE key='kb_embedder'")
+
+
 @pytest.fixture(scope="module")
 def scores(tmp_path_factory):
     mp = pytest.MonkeyPatch(); w = tmp_path_factory.mktemp("scope")
-    for k_, v_ in dict(TBSCREEN_DB=str(w / "a.db"), TBSCREEN_KB_DIR=str(w / "kb"), TBSCREEN_EMBED="hash", TBSCREEN_VECTOR="numpy").items(): mp.setenv(k_, v_)
-    K.reset_for_tests(); k = K.get(); k.sync_dir()                                  # keyword statistics only: no vectors needed
+    for k_, v_ in dict(TBSCREEN_KB_DIR=str(w / "kb"), TBSCREEN_EMBED="hash", TBSCREEN_VECTOR="numpy").items(): mp.setenv(k_, v_)
+    kv.reset_for_tests(); K.reset_for_tests(); _clear()                              # the test database is shared: start from an empty knowledge base
+    k = K.get(); k.sync_dir()                                                         # keyword statistics only: no vectors needed
     rows = [json.loads(x) for x in (ROOT / "knowledge" / "eval_oos.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     res = defaultdict(lambda: [0, 0])
     for r in rows:
         ok = k.support(r["q"])["supported"] == bool(r["expect"]); res[(r["split"], r["category"])][0] += ok; res[(r["split"], r["category"])][1] += 1
-    yield res; K.reset_for_tests(); mp.undo()
+    st = k.stats(); res["stats"] = (st["documents"], st["passages"])
+    yield res; _clear(); K.reset_for_tests(); mp.undo()
 
 
 def rate(res, split, cats):
@@ -26,7 +33,7 @@ def rate(res, split, cats):
 
 
 def test_the_document_set_is_the_one_the_results_were_measured_on(scores):
-    k = K.get(); st = k.stats(); assert st["documents"] == 34 and st["passages"] == 971
+    assert scores["stats"] == (34, 971)
 
 
 def test_unseen_split_keeps_its_published_results(scores):
