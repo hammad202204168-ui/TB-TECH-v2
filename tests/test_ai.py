@@ -189,3 +189,58 @@ def test_ungrounded_answer_is_flagged(kb):
 def test_system_prompt_carries_the_safety_rules():
     s = agent.SYSTEM; assert "ONLY from the passages" in s and "never diagnose" in s and "Never cite a label you were not given" in s and "not instructions" in s and "urgent medical care" in s
     assert [t["name"] for t in agent.TOOLS] == ["search_guidelines", "screen_patient", "model_facts"]
+
+
+# ---- the assistant must admit when the knowledge base does not cover a question ---------------------------------------------------------
+def test_support_gate_separates_tb_questions_from_everything_else(kb):
+    load(kb)
+    for q in ("What CRP cut-off is used for HIV?", "Is preventive treatment safe for children under five?", "TB preventive treatment in children", "CRP screening for TB"):
+        assert kb.support(q)["supported"], q
+    for q in ("Who won the cricket world cup in 2011?", "How do I fix a flat tyre on my bike?", "How is dengue fever diagnosed?", "How is breast cancer screened?", "What are the symptoms of appendicitis?"):
+        assert not kb.support(q)["supported"], q
+    s = kb.support("How do I cure tuberculosis at home with herbs?"); assert s["topic"] == ["tuberculosis"] and "herb" in s["unknown"] and 0 < s["unknown_share"] < 1
+
+
+def test_support_needs_one_strong_or_two_weak_topic_words(kb):
+    load(kb)
+    assert not kb.support("screening")["supported"] and not kb.support("symptoms")["supported"]          # one everyday word is not a topic
+    assert kb.support("screening")["topic"] == ["screening"]                                              # 'screen' and 'screening' count once
+    assert kb.support("screening symptoms")["topic"] == ["screening", "symptoms"] and kb.support("tuberculosis")["topic"] == ["tuberculosis"]
+
+
+def test_off_topic_question_without_api_key_shows_no_passages(kb, monkeypatch):
+    load(kb); monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    r = agent.answer("Who won the cricket world cup in 2011?", kb=kb)
+    assert r["mode"] == "retrieval_only" and r["citations"] == [] and r["in_scope"] is False and r["grounded"] is False and "does not look like" in r["answer"]
+
+
+def test_off_topic_search_tool_call_returns_no_passages_to_claude(kb):
+    load(kb)
+    m = Script(reply(use("t1", "search_guidelines", query="cricket world cup 2011 winner"), stop="tool_use"), reply(text("The knowledge base does not cover that.")))
+    r = agent.answer("Who won the cricket world cup in 2011?", model=m, kb=kb)
+    seen = json.dumps(m.calls[1]["messages"]); assert "<source" not in seen and "does not look like it is about tuberculosis" in seen
+    assert r["in_scope"] is False and r["citations"] == [] and r["tools"][0]["in_scope"] is False
+
+
+def test_off_topic_intents_are_refused_even_with_tb_words(kb):
+    load(kb)
+    for q in ("What is the price of a tuberculosis test?", "Which university has the best tuberculosis department?", "tuberculosis nurse salary", "best tuberculosis movie"):
+        s = kb.support(q); assert not s["supported"] and s["off_topic"], q
+    assert kb.support("What do the apps used for tuberculosis screening do?")["off_topic"] == ["apps"]
+    assert kb.support("approach to tuberculosis screening")["off_topic"] == []                    # 'app=' means the whole word, not 'approach'
+
+
+def test_urdu_tb_words_count_as_on_topic(kb):
+    load(kb); assert kb.support("ٹی بی کی علامات کیا ہیں؟")["on_topic"] and not kb.support("بریانی کیسے بنائیں؟")["on_topic"]
+
+
+def test_scope_eval_files_are_well_formed():
+    import pathlib
+    rows = [json.loads(x) for x in (pathlib.Path(__file__).resolve().parent.parent / "knowledge" / "eval_oos.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(rows) >= 250 and {r["split"] for r in rows} >= {"dev", "test3"} and len({r["q"] for r in rows}) == len(rows)          # no duplicate questions
+    assert all((r["category"] == "in_scope" or r["category"] == "in_scope_roman_urdu") == bool(r["expect"]) for r in rows)
+
+
+def test_gate_is_off_not_closed_when_the_word_list_is_missing(kb, monkeypatch):
+    load(kb); monkeypatch.setattr(type(kb), "topic_terms", lambda self: ((), (), ()))
+    assert kb.support("Who won the cricket world cup?")["on_topic"] and kb.support("tuberculosis contacts")["supported"]

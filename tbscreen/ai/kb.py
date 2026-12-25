@@ -9,6 +9,8 @@ from .. import db, kv, obs
 STOP = set("a an and are as at be but by for from has have in into is it its of on or that the their there these this to was were which with not can may also than then they been being such when who how what where does do did if we our us more most other any all some".split())
 _tok = re.compile(r"[a-z0-9][a-z0-9\-]*")
 K1, B, RRF = 1.5, 0.75, 60
+DOC_COVER_MIN = 0.45  # share (by rarity) of the non-topic words of a question that one document must contain
+UNKNOWN_MAX = 0.5   # share of the question made of words found nowhere in the knowledge base; set from the dev split of knowledge/eval_oos.jsonl
 
 
 def tokens(s):
@@ -94,13 +96,13 @@ class KnowledgeBase:
         c = db.conn(); ver = tuple(c.execute("SELECT COUNT(*), COALESCE(MAX(id),0) FROM kb_chunks").fetchone())
         with self.lock:
             if self._bm_ver == ver and self._bm is not None: return self._bm
-            post, dl, ids = {}, [], []
-            for r in c.execute("SELECT id, section, text FROM kb_chunks ORDER BY id"):
-                tk = tokens((r["section"] or "") + " " + r["text"]); ids.append(r["id"]); dl.append(len(tk))
+            post, dl, ids, docs = {}, [], [], []
+            for r in c.execute("SELECT id, doc_id, section, text FROM kb_chunks ORDER BY id"):
+                tk = tokens((r["section"] or "") + " " + r["text"]); ids.append(r["id"]); docs.append(r["doc_id"]); dl.append(len(tk))
                 tf = {}
                 for t in tk: tf[t] = tf.get(t, 0) + 1
                 for t, f in tf.items(): post.setdefault(t, []).append((len(ids) - 1, f))
-            self._bm = dict(post=post, dl=np.array(dl or [1], dtype=np.float32), ids=ids, avg=float(np.mean(dl)) if dl else 1.0); self._bm_ver = ver; return self._bm
+            self._bm = dict(post=post, dl=np.array(dl or [1], dtype=np.float32), ids=ids, docs=docs, avg=float(np.mean(dl)) if dl else 1.0); self._bm_ver = ver; return self._bm
 
     def bm25(self, query, k=30):
         bm = self._bm25(); n = len(bm["ids"]); sc = {}
@@ -110,6 +112,51 @@ class KnowledgeBase:
             idf = math.log(1 + (n - len(pl) + 0.5) / (len(pl) + 0.5))
             for i, f in pl: sc[i] = sc.get(i, 0.0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * bm["dl"][i] / bm["avg"]))
         return [(bm["ids"][i], s) for i, s in sorted(sc.items(), key=lambda x: -x[1])[:k]]
+
+    # ---- is the question covered at all? -------------------------------------------------------------------------------
+    ASK = set("what how who which when where why does do did use used using i my me you your should would could will about between after before during get got make need give tell explain best good way ways recommended recommend say says said show shows showed learn learned found find finds project achieve overview ka ke ki ko se mein me hai hain hy kya kitni kitna kitne liye aur ya par ho hota hoti kaise kyun kab kahan".split())  # + common Roman-Urdu function words
+
+    def topic_terms(self):
+        """-> (strong, weak, off_topic) tuples read from knowledge/topic_terms.txt"""
+        if getattr(self, "_topic", None) is None:
+            f = Path(__file__).resolve().parent.parent.parent / "knowledge" / "topic_terms.txt"; sec = {"strong": [], "weak": [], "off_topic": []}; cur = None
+            for l in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []):
+                l = l.strip().lower()
+                if not l or l.startswith("#"): continue
+                if l in ("[strong]", "[weak]", "[off_topic]"): cur = l[1:-1]
+                elif cur: sec[cur].append(l)
+            self._topic = (tuple(sec["strong"]), tuple(sec["weak"]), tuple(sec["off_topic"]))
+        return self._topic
+
+    def support(self, query):
+        """Is this question about what the knowledge base contains? Search always returns the nearest passages, even for 'who won the cricket world cup?'.
+        Two keyword checks, independent of the embedder:
+          topic      - does the question use one strong or two weak words from knowledge/topic_terms.txt (tuberculosis, sputum, radiograph; screening + symptoms ...)?
+          unknown    - how much of the question (weighted by rarity) is made of words that appear nowhere in the knowledge base?
+        -> dict(supported, topic [matched words], unknown [words], unknown_share 0..1)."""
+        q = " " + re.sub(r"[^\w\-]+", " ", (query or "").lower()) + " "
+        strong, weak, off = self.topic_terms(); words = q.split()
+        blocked = sorted({w for w in words for e in off if (w == e[:-1] if e.endswith("=") else w.startswith(e))})
+        def hits(terms):  # distinct question words (or phrases) that match, so 'screen' and 'screening' do not count twice for the word 'screening'
+            found = {w for w in words if any(w.startswith(t) for t in terms if " " not in t)}
+            return sorted(found | {t for t in terms if " " in t and (" " + t) in q})
+        st, wk = hits(strong), hits(weak); topic = st + wk; on_topic = bool(st) or len(wk) >= 2 or not (strong or weak)   # no word list found: the gate is off, never 'refuse everything'
+        bm = self._bm25(); n = len(bm["ids"]); terms = [t for t in dict.fromkeys(tokens(query)) if t not in self.ASK]
+        w, unknown = {}, []
+        for t in terms:
+            pl = bm["post"].get(t)
+            if pl: w[t] = math.log(1 + (n - len(pl) + 0.5) / (len(pl) + 0.5))
+            else: w[t] = math.log(1 + n); unknown.append(t)
+        tot = sum(w.values()) or 1.0; share = sum(w[t] for t in unknown) / tot
+        # the rest of the question (words that are not topic words) should be found together in ONE document; 'website', 'stock price' and 'market size' are
+        # not, however many TB words surround them
+        rest = [t for t in terms if not any(t.startswith(x) for x in strong + weak if " " not in x)]; cov = 1.0
+        if rest:
+            wr = {t: w[t] for t in rest}; per = {}
+            for t in rest:
+                for i in {bm["docs"][j] for j, _f in bm["post"].get(t, ())}: per[i] = per.get(i, 0.0) + wr[t]
+            cov = (max(per.values()) if per else 0.0) / sum(wr.values())
+        return dict(supported=on_topic and not blocked and share <= UNKNOWN_MAX and cov >= DOC_COVER_MIN, on_topic=on_topic, off_topic=blocked, topic=topic, unknown=unknown, unknown_share=round(share, 3), doc_cover=round(cov, 3))
 
     def dense(self, query, k=30):
         idx = self.index()
