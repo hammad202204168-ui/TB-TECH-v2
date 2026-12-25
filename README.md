@@ -79,6 +79,16 @@ Class comes from folder or file names (Tuberculosis / TB, Normal). The script tr
 ## Tests
 `pip install -r requirements-dev.txt && python -m pytest tests -q`
 
+## Reproduce the assistant's scope results
+Anyone who downloads the project gets the same numbers: the gate is keyword statistics over the shipped 34 documents, so it does not depend on your machine, your embedder or an API key.
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/eval_scope.py          # prints the table in docs/SCOPE_EVAL.md
+python -m pytest tests/test_scope_regression.py   # fails if the published numbers get worse (also runs in CI)
+python scripts/eval_rag.py            # retrieval quality (hit@5), needs the embedding model for the full result
+```
+
 ## Cite
 See [`CITATION.cff`](CITATION.cff) (Anwar, 2026). Please also cite the training dataset, the TREATS CRP screening data (doi:10.17037/DATA.00005150).
 
